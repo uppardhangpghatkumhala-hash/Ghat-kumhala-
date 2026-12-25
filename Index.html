@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ग्राम पंचायत घाट कुम्हाला</title>
+  <meta name="theme-color" content="#065f46" />
+  <style>
+    :root {
+      --primary: #047857;
+      --primary-dark: #064e3b;
+      --accent: #f59e0b;
+      --text: #0f172a;
+      --muted: #475569;
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --info: #2563eb;
+      --warn: #d97706;
+      --success: #16a34a;
+      --danger: #dc2626;
+    }
+
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      padding-bottom: 84px;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(167, 243, 208, 0.45), transparent 45%),
+        radial-gradient(circle at 88% 18%, rgba(186, 230, 253, 0.45), transparent 45%),
+        linear-gradient(160deg, #064e3b 0%, #047857 38%, #0f766e 70%, #134e4a 100%);
+      background-attachment: fixed;
+    }
+
+    header {
+      background: rgba(6, 78, 59, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: white;
+      padding: 16px 14px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.22);
+      user-select: none;
+    }
+    header h1 { margin: 0; font-size: 1.28rem; cursor: pointer; }
+    header p { margin: 4px 0 0; font-size: 0.82rem; color: #d1fae5; }
+    .live-dot { display: inline-flex; align-items: center; gap: 6px; font-size: 0.72rem; color: #a7f3d0; margin-top: 4px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 8px #34d399; }
+
+    .container { max-width: 600px; margin: 0 auto; padding: 14px; }
+    .section { display: none; animation: fadeIn 0.25s ease; }
+    .section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 13px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.14);
+      border: 1px solid rgba(255,255,255,0.65);
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1.02rem; color: var(--primary-dark); }
+    .muted { color: var(--muted); font-size: 0.86rem; margin: 4px 0; line-height: 1.45; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .stat-box {
+      background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+      border: 1px solid #6ee7b7;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-box h2 { margin: 0; font-size: 1.55rem; color: var(--primary-dark); }
+    .stat-box span { font-size: 0.78rem; color: #065f46; font-weight: 600; }
+
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 0.72rem; font-weight: 700; color: white; margin-bottom: 6px; }
+    .b-approved { background: var(--info); }
+    .b-ongoing { background: var(--warn); }
+    .b-done { background: var(--success); }
+
+    .notice-item {
+      background: #fffbeb;
+      border-left: 4px solid var(--accent);
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+    }
+
+    .btn {
+      display: block; width: 100%; padding: 12px; border: none; border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white; font-size: 0.94rem; font-weight: 600; cursor: pointer;
+      text-align: center; text-decoration: none; margin-top: 8px;
+    }
+    .btn-wa { background: linear-gradient(135deg, #16a34a, #15803d); }
+    .btn-danger { background: var(--danger); }
+    .btn-sm { padding: 7px 12px; font-size: 0.8rem; display: inline-block; width: auto; margin-right: 6px; }
+
+    input, select, textarea {
+      width: 100%; padding: 11px; border: 1px solid #cbd5e1;
+      border-radius: 10px; margin: 5px 0 11px; font-size: 0.92rem; background: #fff;
+    }
+    label { font-size: 0.84rem; font-weight: 600; color: #1e293b; }
+
+    .admin-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 8px 0;
+      font-size: 0.84rem;
+    }
+
+    nav {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(0,0,0,0.08);
+      display: flex; justify-content: space-around; padding: 8px 2px; z-index: 25;
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.1);
+    }
+    nav button {
+      background: none; border: none; color: #64748b; font-size: 0.7rem; font-weight: 600;
+      display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; padding: 4px 6px;
+    }
+    nav button.active { color: var(--primary-dark); }
+    nav button span { font-size: 1.2rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1 id="secretTrigger">ग्राम पंचायत घाट कुम्हाला</h1>
+  <p>विकास खंड कंडाघाट, जिला सोलन (हि.प्र.)</p>
+  <div class="live-dot"><span class="dot"></span> लाइव डिजिटल पोर्टल</div>
+</header>
+
+<div class="container">
+
+  <!-- HOME -->
+  <div id="home" class="section active">
+    <div class="card">
+      <h3>🏔️ स्वागत है</h3>
+      <p class="muted">आपकी पंचायत के विकास कार्यों, ग्राम सभा सूचनाओं, सरकारी योजनाओं, वार्ड संपर्कों और शिकायत/सुझाव का आधिकारिक लाइव पोर्टल।</p>
+      <div class="grid-2">
+        <div class="stat-box"><h2 id="stat-total">0</h2><span>कुल विकास कार्य</span></div>
+        <div class="stat-box"><h2 id="stat-done">0</h2><span>पूर्ण हुए कार्य</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>📢 ताज़ा सूचना एवं ग्राम सभा</h3>
+      <div id="noticeList"><p class="muted">सूचनाएं लोड हो रही हैं...</p></div>
+    </div>
+
+    <div class="card">
+      <h3>⚡ त्वरित सेवाएं</h3>
+      <button class="btn" onclick="showTab('works')">विकास कार्य देखें</button>
+      <button class="btn btn-wa" onclick="showTab('complaint')">शिकायत / सुझाव भेजें</button>
+    </div>
+  </div>
+
+  <!-- WORKS -->
+  <div id="works" class="section">
+    <div class="card">
+      <h3>🏗️ विकास कार्यों की सूची</h3>
+      <select id="workFilter" onchange="renderWorks()">
+        <option value="all">सभी कार्य</option>
+        <option value="Approved">स्वीकृत (Approved)</option>
+        <option value="Ongoing">प्रगति पर (Ongoing)</option>
+        <option value="Completed">पूर्ण (Completed)</option>
+      </select>
+    </div>
+    <div id="worksList"></div>
+  </div>
+
+  <!-- SCHEMES -->
+  <div id="schemes" class="section">
+    <div class="card">
+      <h3>🏛️ प्रमुख सरकारी योजनाएं</h3>
+      <div class="notice-item"><strong>VB-G RAM G योजना:</strong> जॉब कार्ड, 125 दिन का रोजगार और निजी भूमि पर विकास कार्य।</div>
+      <div class="notice-item"><strong>आवास एवं पेंशन योजनाएं:</strong> पात्र परिवारों के लिए आवास सहायता एवं सामाजिक सुरक्षा पेंशन।</div>
+      <div class="notice-item"><strong>आयुष्मान भारत / हिमकेयर:</strong> स्वास्थ्य बीमा कार्ड और मुफ्त इलाज की सुविधा।</div>
+    </div>
+    <div class="card">
+      <h3>🔗 उपयोगी सरकारी पोर्टल</h3>
+      <a class="btn" href="https://esamadhan.nic.in/" target="_blank">eSamadhan (शिकायत पोर्टल)</a>
+      <a class="btn" href="tel:1100">CM Helpline (1100)</a>
+    </div>
+  </div>
+
+  <!-- COMPLAINT -->
+  <div id="complaint" class="section">
+    <div class="card">
+      <h3>📝 शिकायत / सुझाव दर्ज करें</h3>
+      <p class="muted">आपकी शिकायत सीधे उप-प्रधान जी के WhatsApp (8219041518) पर जाएगी। फोटो/वीडियो WhatsApp में जोड़ सकते हैं।</p>
+      <label>आपका नाम</label>
+      <input type="text" id="cName" placeholder="अपना पूरा नाम लिखें" />
+      <label>वार्ड नंबर</label>
+      <select id="cWard">
+        <option value="वार्ड 1">वार्ड 1</option>
+        <option value="वार्ड 2">वार्ड 2</option>
+        <option value="वार्ड 3">वार्ड 3</option>
+        <option value="वार्ड 4">वार्ड 4</option>
+        <option value="वार्ड 5">वार्ड 5</option>
+      </select>
+      <label>मोबाइल नंबर</label>
+      <input type="tel" id="cPhone" placeholder="10 अंकों का नंबर" />
+      <label>प्रकार</label>
+      <select id="cType">
+        <option value="शिकायत">शिकायत (Complaint)</option>
+        <option value="नए कार्य की मांग">नए कार्य की मांग</option>
+        <option value="सुझाव">सुझाव (Suggestion)</option>
+      </select>
+      <label>विवरण लिखें</label>
+      <textarea id="cDesc" rows="4" placeholder="समस्या या सुझाव विस्तार से लिखें..."></textarea>
+      <button class="btn btn-wa" onclick="sendWhatsApp()">📲 WhatsApp पर भेजें</button>
+    </div>
+  </div>
+
+  <!-- CONTACTS -->
+  <div id="contacts" class="section">
+    <div class="card">
+      <h3>उप-प्रधान</h3>
+      <p class="muted"><strong>श्री रणजीत कुमार</strong></p>
+      <p class="muted">ग्राम पंचायत घाट कुम्हाला</p>
+      <a class="btn btn-sm" href="tel:+918219041518">📞 कॉल करें (8219041518)</a>
+      <a class="btn btn-sm btn-wa" href="https://wa.me/918219041518" target="_blank">💬 WhatsApp</a>
+    </div>
+    <div class="card">
+      <h3>🚨 आपातकालीन नंबर</h3>
+      <a class="btn btn-sm" href="tel:112">पुलिस (112)</a>
+      <a class="btn btn-sm" href="tel:108">एम्बुलेंस (108)</a>
+      <a class="btn btn-sm" href="tel:101">फायर (101)</a>
+    </div>
+    <div id="wardContacts"></div>
+  </div>
+
+  <!-- HIDDEN ADMIN (5 taps on header title) -->
+  <div id="admin" class="section">
+    <div class="card" id="adminLoginBox">
+      <h3>🔐 अधिकृत एडमिन लॉगिन</h3>
+      <p class="muted">यह पैनल केवल अधिकृत एडमिन के लिए सुरक्षित है।</p>
+      <label>एडमिन ईमेल</label>
+      <input type="email" id="adminEmail" placeholder="ईमेल डालें" autocomplete="off" />
+      <label>पासवर्ड</label>
+      <input type="password" id="adminPass" placeholder="पासवर्ड डालें" autocomplete="off" />
+      <button class="btn" id="loginBtn">लॉगिन करें</button>
+      <p id="authMsg" class="muted" style="color:#dc2626;"></p>
+    </div>
+
+    <div id="adminPanel" style="display:none;">
+      <div class="card">
+        <h3>📢 नई सूचना लाइव करें</h3>
+        <input type="text" id="nText" placeholder="जैसे: ग्राम सभा की बैठक..." />
+        <button class="btn" id="addNoticeBtn">+ सूचना जोड़ें</button>
+        <div id="adminNoticesList" style="margin-top:10px;"></div>
+      </div>
+
+      <div class="card">
+        <h3>🏗️ नया विकास कार्य लाइव करें</h3>
+        <input type="text" id="wTitle" placeholder="कार्य का नाम" />
+        <input type="text" id="wLocation" placeholder="वार्ड / स्थान" />
+        <input type="text" id="wBudget" placeholder="राशि / योजना" />
+        <select id="wStatus">
+          <option value="Approved">स्वीकृत (Approved)</option>
+          <option value="Ongoing">प्रगति पर (Ongoing)</option>
+          <option value="Completed">पूर्ण (Completed)</option>
+        </select>
+        <button class="btn" id="addWorkBtn">+ कार्य जोड़ें</button>
+        <div id="adminWorksList" style="margin-top:10px;"></div>
+      </div>
+
+      <div class="card">
+        <h3>📞 वार्ड सदस्य / संपर्क जोड़ें</h3>
+        <select id="ctRole">
+          <option value="वार्ड 1 सदस्य">वार्ड 1 सदस्य</option>
+          <option value="वार्ड 2 सदस्य">वार्ड 2 सदस्य</option>
+          <option value="वार्ड 3 सदस्य">वार्ड 3 सदस्य</option>
+          <option value="वार्ड 4 सदस्य">वार्ड 4 सदस्य</option>
+          <option value="वार्ड 5 सदस्य">वार्ड 5 सदस्य</option>
+          <option value="प्रधान">प्रधान</option>
+          <option value="पंचायत सचिव">पंचायत सचिव</option>
+        </select>
+        <input type="text" id="ctName" placeholder="सदस्य का पूरा नाम" />
+        <input type="tel" id="ctPhone" placeholder="10 अंकों का मोबाइल नंबर" />
+        <button class="btn" id="addContactBtn">+ संपर्क लाइव करें</button>
+        <div id="adminContactsList" style="margin-top:10px;"></div>
+      </div>
+
+      <div class="card">
+        <button class="btn btn-danger" id="logoutBtn">लॉगआउट करें</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Public Bottom Navigation -->
+<nav>
+  <button class="active" onclick="showTab('home', this)"><span>🏠</span>होम</button>
+  <button onclick="showTab('works', this)"><span>🏗️</span>कार्य</button>
+  <button onclick="showTab('schemes', this)"><span>🏛️</span>योजना</button>
+  <button onclick="showTab('complaint', this)"><span>📝</span>शिकायत</button>
+  <button onclick="showTab('contacts', this)"><span>📞</span>संपर्क</button>
+</nav>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+  import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCgelGonNhOl4RBBfYMIn20uH4LZOlECj4",
+    authDomain: "ghat-kumhala.firebaseapp.com",
+    projectId: "ghat-kumhala",
+    storageBucket: "ghat-kumhala.firebasestorage.app",
+    messagingSenderId: "227901026223",
+    appId: "1:227901026223:web:31cd560b7f6a44ae8c095a",
+    measurementId: "G-L86752PSXX"
+  };
+
+  const WA_NUMBER = "918219041518";
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const auth = getAuth(app);
+
+  let worksData = [];
+  let noticesData = [];
+  let contactsData = [];
+
+  onSnapshot(query(collection(db, "works"), orderBy("createdAt", "desc")), (snap) => {
+    worksData = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderWorks(); updateStats(); renderAdminWorks();
+  });
+
+  onSnapshot(query(collection(db, "notices"), orderBy("createdAt", "desc")), (snap) => {
+    noticesData = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderNotices(); renderAdminNotices();
+  });
+
+  onSnapshot(query(collection(db, "contacts"), orderBy("createdAt", "asc")), (snap) => {
+    contactsData = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderContacts(); renderAdminContacts();
+  });
+
+  onAuthStateChanged(auth, (user) => {
+    document.getElementById("adminLoginBox").style.display = user ? "none" : "block";
+    document.getElementById("adminPanel").style.display = user ? "block" : "none";
+    if (user) { renderAdminWorks(); renderAdminNotices(); renderAdminContacts(); }
+  });
+
+  let tapCount = 0, tapTimer;
+  document.getElementById("secretTrigger").addEventListener("click", () => {
+    tapCount++; clearTimeout(tapTimer);
+    if (tapCount >= 5) { tapCount = 0; window.showTab("admin"); }
+    tapTimer = setTimeout(() => { tapCount = 0; }, 1500);
+  });
+
+  window.showTab = function(id, btn) {
+    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+    if (btn) {
+      document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+    if (id === "works") renderWorks();
+  };
+
+  function updateStats() {
+    document.getElementById("stat-total").textContent = worksData.length;
+    document.getElementById("stat-done").textContent = worksData.filter(w => w.status === "Completed").length;
+  }
+
+  function renderNotices() {
+    document.getElementById("noticeList").innerHTML = noticesData.length
+      ? noticesData.map(n => `<div class="notice-item">${n.text}</div>`).join("")
+      : `<p class="muted">अभी कोई सूचना नहीं है।</p>`;
+  }
+
+  function renderAdminNotices() {
+    const box = document.getElementById("adminNoticesList");
+    if (!box) return;
+    box.innerHTML = noticesData.map(n => `
+      <div class="admin-row">
+        <span>${n.text}</span>
+        <button class="btn btn-sm btn-danger" onclick="window.deleteItem('notices','${n.id}')">हटाएं</button>
+      </div>
+    `).join("");
+  }
+
+  window.renderWorks = function() {
+    const filter = document.getElementById("workFilter").value;
+    const filtered = worksData.filter(w => filter === "all" || w.status === filter);
+    const badgeMap = { Approved: ["b-approved", "स्वीकृत"], Ongoing: ["b-ongoing", "प्रगति पर"], Completed: ["b-done", "पूर्ण"] };
+    document.getElementById("worksList").innerHTML = filtered.length
+      ? filtered.map(w => {
+          const [cls, txt] = badgeMap[w.status] || ["b-approved", w.status];
+          return `<div class="card"><span class="badge ${cls}">${txt}</span><h3>${w.title}</h3><p class="muted">📍 ${w.location}</p><p class="muted">💰 ${w.budget}</p></div>`;
+        }).join("")
+      : `<div class="card"><p class="muted">इस श्रेणी में अभी कोई कार्य नहीं है।</p></div>`;
+  };
+
+  function renderAdminWorks() {
+    const box = document.getElementById("adminWorksList");
+    if (!box) return;
+    box.innerHTML = worksData.map(w => `
+      <div class="admin-row">
+        <span>${w.title}</span>
+        <button class="btn btn-sm btn-danger" onclick="window.deleteItem('works','${w.id}')">हटाएं</button>
+      </div>
+    `).join("");
+  }
+
+  function renderContacts() {
+    const box = document.getElementById("wardContacts");
+    if (!contactsData.length) {
+      box.innerHTML = `<div class="card"><p class="muted">वार्ड 1–5 के सदस्यों के नंबर जल्द जोड़े जाएंगे।</p></div>`;
+      return;
+    }
+    box.innerHTML = contactsData.map(c => `
+      <div class="card">
+        <h3>${c.role}</h3>
+        <p class="muted"><strong>${c.name}</strong></p>
+        <a class="btn btn-sm" href="tel:+91${c.phone}">📞 कॉल करें (${c.phone})</a>
+        <a class="btn btn-sm btn-wa" href="https://wa.me/91${c.phone}" target="_blank">💬 WhatsApp</a>
+      </div>
+    `).join("");
+  }
+
+  function renderAdminContacts() {
+    const box = document.getElementById("adminContactsList");
+    if (!box) return;
+    box.innerHTML = contactsData.map(c => `
+      <div class="admin-row">
+        <span><strong>${c.role}:</strong> ${c.name} (${c.phone})</span>
+        <button class="btn btn-sm btn-danger" onclick="window.deleteItem('contacts','${c.id}')">हटाएं</button>
+      </div>
+    `).join("");
+  }
+
+  window.deleteItem = async (col, id) => {
+    if (auth.currentUser) await deleteDoc(doc(db, col, id));
+  };
+
+  window.sendWhatsApp = function() {
+    const name = document.getElementById("cName").value.trim();
+    const ward = document.getElementById("cWard").value;
+    const phone = document.getElementById("cPhone").value.trim();
+    const type = document.getElementById("cType").value;
+    const desc = document.getElementById("cDesc").value.trim();
+    if (!name || !desc) { alert("कृपया अपना नाम और विवरण लिखें।"); return; }
+    const msg = `नमस्कार उप-प्रधान जी,\n*ग्राम पंचायत घाट कुम्हाला ऐप*\n\n*प्रकार:* ${type}\n*नाम:* ${name}\n*वार्ड:* ${ward}\n*मोबाइल:* ${phone || "—"}\n*विवरण:* ${desc}`;
+    window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+  };
+
+  document.getElementById("loginBtn").onclick = async () => {
+    try {
+      await signInWithEmailAndPassword(auth, document.getElementById("adminEmail").value.trim(), document.getElementById("adminPass").value);
+      document.getElementById("authMsg").textContent = "";
+    } catch {
+      document.getElementById("authMsg").textContent = "गलत ईमेल या पासवर्ड!";
+    }
+  };
+
+  document.getElementById("logoutBtn").onclick = () => signOut(auth);
+
+  document.getElementById("addNoticeBtn").onclick = async () => {
+    const text = document.getElementById("nText").value.trim();
+    if (!text) return;
+    await addDoc(collection(db, "notices"), { text, createdAt: Date.now() });
+    document.getElementById("nText").value = "";
+    alert("सूचना सभी के फोन पर लाइव हो गई!");
+  };
+
+  document.getElementById("addWorkBtn").onclick = async () => {
+    const title = document.getElementById("wTitle").value.trim();
+    if (!title) { alert("कार्य का नाम लिखें।"); return; }
+    await addDoc(collection(db, "works"), {
+      title,
+      location: document.getElementById("wLocation").value.trim() || "घाट कुम्हाला",
+      budget: document.getElementById("wBudget").value.trim() || "—",
+      status: document.getElementById("wStatus").value,
+      createdAt: Date.now()
+    });
+    document.getElementById("wTitle").value = "";
+    document.getElementById("wLocation").value = "";
+    document.getElementById("wBudget").value = "";
+    alert("नया कार्य सभी के फोन पर लाइव हो गया!");
+  };
+
+  document.getElementById("addContactBtn").onclick = async () => {
+    const role = document.getElementById("ctRole").value;
+    const name = document.getElementById("ctName").value.trim();
+    const phone = document.getElementById("ctPhone").value.trim();
+    if (!name || !phone) { alert("कृपया नाम और 10 अंकों का नंबर लिखें।"); return; }
+    await addDoc(collection(db, "contacts"), { role, name, phone, createdAt: Date.now() });
+    document.getElementById("ctName").value = "";
+    document.getElementById("ctPhone").value = "";
+    alert("संपर्क सभी के फोन पर लाइव हो गया!");
+  };
+
+  updateStats(); renderNotices(); renderWorks(); renderContacts();
+</script>
+</body>
+</html>
