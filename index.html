@@ -115,6 +115,25 @@
     .work-item { border-left-color: var(--accent); }
     .contact-item { border-left-color: var(--primary); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 
+    .helpline-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .helpline-btn {
+      display: block;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      padding: 10px 8px;
+      border-radius: 12px;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .helpline-btn span { display: block; font-size: 0.72rem; font-weight: 500; color: #7f1d1d; margin-top: 2px; }
+
     label { display: block; font-size: 0.85rem; font-weight: 600; margin: 10px 0 4px; color: var(--primary-dark); }
     input, select, textarea {
       width: 100%;
@@ -219,6 +238,13 @@
       margin-top: 6px;
       font-size: 0.85rem;
     }
+    .footer-info {
+      text-align: center;
+      color: rgba(255,255,255,0.88);
+      font-size: 0.78rem;
+      padding: 10px 8px 4px;
+      line-height: 1.5;
+    }
     .muted { font-size: 0.85rem; color: var(--muted); }
     .small { font-size: 0.78rem; color: var(--muted); }
     .wa-note {
@@ -272,6 +298,12 @@
         <h2>⚡ त्वरित सेवाएं</h2>
         <button class="btn btn-primary" onclick="openTab('works')">विकास कार्य देखें</button>
         <button class="btn btn-accent" onclick="openTab('complaints')">शिकायत / सुझाव भेजें</button>
+        <button class="btn btn-outline" onclick="sharePortal()">📲 पोर्टल / ऐप शेयर करें</button>
+      </div>
+
+      <div class="footer-info">
+        ग्राम पंचायत घाट कुम्हाला | विकास खंड कंडाघाट, जिला सोलन (हि.प्र.)<br>
+        Developed by: रणजीत कुमार (उप-प्रधान)
       </div>
     </section>
 
@@ -345,7 +377,17 @@
     <!-- CONTACTS TAB -->
     <section id="tab-contacts" class="tab-page">
       <div class="card">
-        <h2>📞 पंचायत एवं वार्ड संपर्क</h2>
+        <h2>🚨 आपातकालीन हेल्पलाइन (24x7)</h2>
+        <div class="helpline-grid">
+          <a class="helpline-btn" href="tel:108">🚑 108<span>एम्बुलेंस (फ्री)</span></a>
+          <a class="helpline-btn" href="tel:112">🚓 112<span>पुलिस / इमरजेंसी</span></a>
+          <a class="helpline-btn" href="tel:101">🚒 101<span>फायर ब्रिगेड</span></a>
+          <a class="helpline-btn" href="tel:1912">⚡ 1912<span>बिजली शिकायत</span></a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>📞 पंचायत एवं स्थानीय संपर्क</h2>
         <div id="contactsList"><p class="muted">संपर्क लोड हो रहे हैं...</p></div>
       </div>
     </section>
@@ -382,31 +424,35 @@
           <h3>📢 नई सूचना जोड़ें</h3>
           <input type="text" id="newNoticeText" placeholder="सूचना लिखें (जैसे: ग्राम सभा बैठक...)" />
           <button class="btn btn-accent" onclick="addNotice()">सूचना जोड़ें</button>
+          <div id="adminNoticesList" class="small" style="margin-top:8px;"></div>
         </div>
 
         <!-- WORKS -->
         <div class="admin-section">
-          <h3>🏗️ नया विकास कार्य जोड़ें</h3>
+          <h3>🏗️ नया विकास कार्य जोड़ें / एडिट करें</h3>
           <input type="text" id="newWorkTitle" placeholder="कार्य का नाम" />
+          <input type="text" id="newWorkBudget" placeholder="बजट / राशि (जैसे: ₹50,000)" />
+          <input type="text" id="newWorkWard" placeholder="वार्ड / स्थान (वैकल्पिक)" />
           <select id="newWorkStatus">
+            <option value="स्वीकृत">स्वीकृत</option>
             <option value="चालू">चालू</option>
             <option value="पूर्ण">पूर्ण</option>
-            <option value="स्वीकृत">स्वीकृत</option>
           </select>
           <button class="btn btn-primary" onclick="addWork()">कार्य जोड़ें</button>
+          <div id="adminWorksList" class="small" style="margin-top:8px;"></div>
         </div>
 
         <!-- EDITABLE CONTACTS -->
         <div class="admin-section">
-          <h3>📞 संपर्क नंबर एडिट करें (प्रधान, सचिव, वार्ड 1–5)</h3>
-          <p class="small" style="margin-bottom:8px;">किसी भी नाम, पद या मोबाइल नंबर को बदलकर <strong>"सेव करें"</strong> दबाएँ।</p>
+          <h3>📞 संपर्क नंबर एडिट करें</h3>
+          <p class="small" style="margin-bottom:8px;">किसी भी नाम, पद या नंबर (प्रधान, सचिव, वार्ड 1–5, PHC, Forest Guard, Lineman, Police आदि) को बदलकर <strong>"सेव करें"</strong> दबाएँ।</p>
           <div id="adminContactsList"><p class="small">लोड हो रहे हैं...</p></div>
 
           <div class="admin-contact-box" style="margin-top:10px;">
             <strong class="small">➕ नया संपर्क जोड़ें</strong>
-            <input type="text" id="addContactName" placeholder="नाम (जैसे: राम शर्मा)" />
-            <input type="text" id="addContactRole" placeholder="पद / वार्ड (जैसे: पटवारी / वार्ड 1)" />
-            <input type="tel" id="addContactPhone" placeholder="10 अंकों का मोबाइल नंबर" />
+            <input type="text" id="addContactName" placeholder="नाम (जैसे: राम शर्मा / PHC कंडाघाट)" />
+            <input type="text" id="addContactRole" placeholder="पद (जैसे: Forest Guard / Lineman / Patwari)" />
+            <input type="tel" id="addContactPhone" placeholder="मोबाइल नंबर" />
             <button class="btn btn-accent btn-sm" onclick="addNewContact()">जोड़ें</button>
           </div>
         </div>
@@ -457,7 +503,11 @@
       { id: "c5", order: 5, name: "वार्ड सदस्य - वार्ड 2", role: "वार्ड 2, घाट कुम्हाला", phone: "" },
       { id: "c6", order: 6, name: "वार्ड सदस्य - वार्ड 3", role: "वार्ड 3, घाट कुम्हाला", phone: "" },
       { id: "c7", order: 7, name: "वार्ड सदस्य - वार्ड 4", role: "वार्ड 4, घाट कुम्हाला", phone: "" },
-      { id: "c8", order: 8, name: "वार्ड सदस्य - वार्ड 5", role: "वार्ड 5, घाट कुम्हाला", phone: "" }
+      { id: "c8", order: 8, name: "वार्ड सदस्य - वार्ड 5", role: "वार्ड 5, घाट कुम्हाला", phone: "" },
+      { id: "c9", order: 9, name: "PHC / स्वास्थ्य केंद्र", role: "कंडाघाट (नज़दीकी अस्पताल)", phone: "" },
+      { id: "c10", order: 10, name: "थाना कंडाघाट", role: "पुलिस स्टेशन", phone: "" },
+      { id: "c11", order: 11, name: "Forest Guard", role: "वन रक्षक", phone: "" },
+      { id: "c12", order: 12, name: "Lineman (HPSEBL)", role: "बिजली विभाग", phone: "" }
     ];
 
     window.openTab = (name) => {
@@ -465,6 +515,15 @@
       document.querySelectorAll('nav.bottom-nav button').forEach(b => b.classList.remove('active'));
       document.getElementById('tab-' + name).classList.add('active');
       document.querySelector(`nav.bottom-nav button[data-tab="${name}"]`).classList.add('active');
+    };
+
+    window.sharePortal = () => {
+      const shareText = "ग्राम पंचायत घाट कुम्हाला का आधिकारिक डिजिटल पोर्टल देखें:\n" + window.location.href;
+      if (navigator.share) {
+        navigator.share({ title: "ग्राम पंचायत घाट कुम्हाला", text: shareText, url: window.location.href });
+      } else {
+        window.open("https://wa.me/?text=" + encodeURIComponent(shareText), "_blank");
+      }
     };
 
     // 1. Live Visitor Counter
@@ -518,7 +577,7 @@
       });
     }
 
-    // 3. Notices & Works
+    // 3. Notices & Works (Public)
     async function loadPublicData() {
       try {
         const nSnap = await getDocs(collection(db, "notices"));
@@ -528,7 +587,8 @@
         } else {
           nDiv.innerHTML = "";
           nSnap.forEach(d => {
-            nDiv.innerHTML += `<div class="notice-item">${d.data().text}</div>`;
+            const n = d.data();
+            nDiv.innerHTML += `<div class="notice-item">${n.text}${n.date ? `<div class="small" style="margin-top:4px;">📅 ${n.date}</div>` : ""}</div>`;
           });
         }
 
@@ -543,8 +603,13 @@
             const w = d.data();
             total++;
             if (w.status === "पूर्ण") done++;
-            const badgeClass = w.status === "पूर्ण" ? "done" : "progress";
-            wDiv.innerHTML += `<div class="work-item"><strong>${w.title}</strong><br><span class="badge ${badgeClass}">${w.status}</span></div>`;
+            const badgeClass = w.status === "पूर्ण" ? "done" : (w.status === "चालू" ? "progress" : "");
+            wDiv.innerHTML += `<div class="work-item">
+              <strong>${w.title}</strong><br>
+              <span class="badge ${badgeClass}">${w.status}</span>
+              ${w.budget ? `<span class="small" style="margin-left:8px;">💰 ${w.budget}</span>` : ""}
+              ${w.ward ? `<span class="small" style="margin-left:8px;">📍 ${w.ward}</span>` : ""}
+            </div>`;
           });
         }
         document.getElementById("statTotalWorks").textContent = total;
@@ -594,7 +659,7 @@
       }
     });
 
-    // 5. Track Complaint (with Action Taken)
+    // 5. Track Complaint
     window.trackComplaint = async () => {
       const id = document.getElementById("trackInput").value.trim().toUpperCase();
       const resDiv = document.getElementById("trackResult");
@@ -646,28 +711,87 @@
       document.getElementById("adminLoginBox").style.display = user ? "none" : "block";
       document.getElementById("adminPanelBox").style.display = user ? "block" : "none";
       if (user) {
+        loadAdminNotices();
+        loadAdminWorks();
         loadAdminContacts();
         loadAdminComplaints();
       }
     });
 
+    // Admin: Notices
     window.addNotice = async () => {
       const text = document.getElementById("newNoticeText").value.trim();
       if (!text) return;
-      await addDoc(collection(db, "notices"), { text });
+      const date = new Date().toLocaleDateString("en-IN");
+      await addDoc(collection(db, "notices"), { text, date });
       document.getElementById("newNoticeText").value = "";
       loadPublicData();
+      loadAdminNotices();
       alert("सूचना जुड़ गई!");
     };
 
+    async function loadAdminNotices() {
+      const snap = await getDocs(collection(db, "notices"));
+      const div = document.getElementById("adminNoticesList");
+      div.innerHTML = "";
+      snap.forEach(d => {
+        const n = d.data();
+        div.innerHTML += `<div class="notice-item">${n.text}<br>
+          <span class="small">${n.date || ''}</span>
+          <button class="btn btn-danger btn-sm" onclick="deleteNotice('${d.id}')">हटाएं</button>
+        </div>`;
+      });
+    }
+
+    window.deleteNotice = async (id) => {
+      if (!confirm("क्या आप इस सूचना को हटाना चाहते हैं?")) return;
+      await deleteDoc(doc(db, "notices", id));
+      loadPublicData();
+      loadAdminNotices();
+    };
+
+    // Admin: Works (Add, Update Status, Delete)
     window.addWork = async () => {
       const title = document.getElementById("newWorkTitle").value.trim();
+      const budget = document.getElementById("newWorkBudget").value.trim();
+      const ward = document.getElementById("newWorkWard").value.trim();
       const status = document.getElementById("newWorkStatus").value;
       if (!title) return;
-      await addDoc(collection(db, "works"), { title, status });
+      await addDoc(collection(db, "works"), { title, budget, ward, status });
       document.getElementById("newWorkTitle").value = "";
+      document.getElementById("newWorkBudget").value = "";
+      document.getElementById("newWorkWard").value = "";
       loadPublicData();
+      loadAdminWorks();
       alert("विकास कार्य जुड़ गया!");
+    };
+
+    async function loadAdminWorks() {
+      const snap = await getDocs(collection(db, "works"));
+      const div = document.getElementById("adminWorksList");
+      div.innerHTML = "";
+      snap.forEach(d => {
+        const w = d.data();
+        div.innerHTML += `<div class="work-item">
+          <strong>${w.title}</strong> (${w.status})<br>
+          <button class="btn btn-outline btn-sm" onclick="updateWorkStatus('${d.id}','चालू')">चालू</button>
+          <button class="btn btn-accent btn-sm" onclick="updateWorkStatus('${d.id}','पूर्ण')">पूर्ण</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteWork('${d.id}')">हटाएं</button>
+        </div>`;
+      });
+    }
+
+    window.updateWorkStatus = async (id, status) => {
+      await updateDoc(doc(db, "works", id), { status });
+      loadPublicData();
+      loadAdminWorks();
+    };
+
+    window.deleteWork = async (id) => {
+      if (!confirm("क्या आप इस विकास कार्य को हटाना चाहते हैं?")) return;
+      await deleteDoc(doc(db, "works", id));
+      loadPublicData();
+      loadAdminWorks();
     };
 
     // Admin: Editable Contacts
@@ -703,13 +827,9 @@
 
     window.deleteContact = async (id) => {
       if (!confirm("क्या आप इस संपर्क को हटाना चाहते हैं?")) return;
-      try {
-        await deleteDoc(doc(db, "contacts", id));
-        await loadContacts();
-        await loadAdminContacts();
-      } catch (e) {
-        alert("हटाने में समस्या: " + e.message);
-      }
+      await deleteDoc(doc(db, "contacts", id));
+      await loadContacts();
+      await loadAdminContacts();
     };
 
     window.addNewContact = async () => {
@@ -720,17 +840,13 @@
         alert("नाम और मोबाइल नंबर ज़रूर डालें।");
         return;
       }
-      try {
-        await addDoc(collection(db, "contacts"), { name, role, phone, order: 50 });
-        document.getElementById("addContactName").value = "";
-        document.getElementById("addContactRole").value = "";
-        document.getElementById("addContactPhone").value = "";
-        await loadContacts();
-        await loadAdminContacts();
-        alert("नया संपर्क जुड़ गया!");
-      } catch (e) {
-        alert("जोड़ने में समस्या: " + e.message);
-      }
+      await addDoc(collection(db, "contacts"), { name, role, phone, order: 50 });
+      document.getElementById("addContactName").value = "";
+      document.getElementById("addContactRole").value = "";
+      document.getElementById("addContactPhone").value = "";
+      await loadContacts();
+      await loadAdminContacts();
+      alert("नया संपर्क जुड़ गया!");
     };
 
     // Admin: Complaints with Action Taken & Delete
@@ -759,23 +875,15 @@
 
     window.saveComplaintAction = async (docId, newStatus) => {
       const actionTaken = document.getElementById(`caction-${docId}`).value.trim();
-      try {
-        await updateDoc(doc(db, "complaints", docId), { status: newStatus, actionTaken });
-        loadAdminComplaints();
-        alert("कार्यवाही और स्थिति सेव हो गई!");
-      } catch (e) {
-        alert("अपडेट में समस्या: " + e.message);
-      }
+      await updateDoc(doc(db, "complaints", docId), { status: newStatus, actionTaken });
+      loadAdminComplaints();
+      alert("कार्यवाही और स्थिति सेव हो गई!");
     };
 
     window.deleteComplaint = async (docId) => {
-      if (!confirm("क्या आप इस शिकायत को हटाना चाहते हैं? (जैसे पंचायत से संबंधित न हो)")) return;
-      try {
-        await deleteDoc(doc(db, "complaints", docId));
-        loadAdminComplaints();
-      } catch (e) {
-        alert("हटाने में समस्या: " + e.message);
-      }
+      if (!confirm("क्या आप इस शिकायत को हटाना चाहते हैं?")) return;
+      await deleteDoc(doc(db, "complaints", docId));
+      loadAdminComplaints();
     };
 
     // Start
