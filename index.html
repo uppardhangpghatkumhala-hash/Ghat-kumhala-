@@ -298,7 +298,6 @@
         <h2>⚡ त्वरित सेवाएं</h2>
         <button class="btn btn-primary" onclick="openTab('works')">विकास कार्य देखें</button>
         <button class="btn btn-accent" onclick="openTab('complaints')">शिकायत / सुझाव भेजें</button>
-        <button class="btn btn-outline" onclick="sharePortal()">📲 पोर्टल / ऐप शेयर करें</button>
       </div>
 
       <div class="footer-info">
@@ -517,18 +516,23 @@
       document.querySelector(`nav.bottom-nav button[data-tab="${name}"]`).classList.add('active');
     };
 
-    window.sharePortal = () => {
-      const shareText = "ग्राम पंचायत घाट कुम्हाला का आधिकारिक डिजिटल पोर्टल देखें:\n" + window.location.href;
-      if (navigator.share) {
-        navigator.share({ title: "ग्राम पंचायत घाट कुम्हाला", text: shareText, url: window.location.href });
-      } else {
-        window.open("https://wa.me/?text=" + encodeURIComponent(shareText), "_blank");
-      }
-    };
-
     // 1. Live Visitor Counter
     async function handleVisitorCount() {
       const statsRef = doc(db, "meta", "stats");
       try {
         if (!sessionStorage.getItem("gk_visited")) {
-          await setDoc(statsRef, { vi
+          await setDoc(statsRef, { visitors: increment(1) }, { merge: true });
+          sessionStorage.setItem("gk_visited", "1");
+        }
+        const snap = await getDoc(statsRef);
+        const count = snap.exists() ? (snap.data().visitors || 1) : 1;
+        document.getElementById("statVisitors").textContent = count;
+      } catch (e) {
+        console.log("Visitor error:", e);
+      }
+    }
+
+    // 2. Contacts
+    async function fetchContactsList() {
+      try {
+        const snap = await getDocs(collection(db, "contacts
