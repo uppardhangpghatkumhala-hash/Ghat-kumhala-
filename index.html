@@ -91,8 +91,18 @@
       text-decoration: none;
       margin-top: 8px;
     }
+    .btn-sm {
+      display: inline-block;
+      width: auto;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      margin-top: 6px;
+      margin-right: 6px;
+      border-radius: 8px;
+    }
     .btn-primary { background: var(--primary-dark); color: #fff; }
     .btn-accent { background: var(--accent); color: #fff; }
+    .btn-danger { background: #dc2626; color: #fff; }
     .btn-outline { background: #eef7f3; color: var(--primary-dark); border: 1px solid var(--border); }
 
     .notice-item, .work-item, .contact-item {
@@ -108,11 +118,12 @@
     label { display: block; font-size: 0.85rem; font-weight: 600; margin: 10px 0 4px; color: var(--primary-dark); }
     input, select, textarea {
       width: 100%;
-      padding: 10px;
+      padding: 9px 10px;
       border: 1px solid var(--border);
       border-radius: 10px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       background: #fff;
+      margin-top: 4px;
     }
     textarea { min-height: 80px; resize: vertical; }
 
@@ -182,11 +193,23 @@
     .modal {
       background: #fff;
       width: 100%;
-      max-width: 480px;
+      max-width: 500px;
       max-height: 90vh;
       overflow-y: auto;
       border-radius: 16px;
       padding: 16px;
+    }
+    .admin-section {
+      border-top: 1px solid var(--border);
+      margin-top: 14px;
+      padding-top: 12px;
+    }
+    .admin-contact-box {
+      background: #f4faf7;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 8px;
     }
     .muted { font-size: 0.85rem; color: var(--muted); }
     .small { font-size: 0.78rem; color: var(--muted); }
@@ -315,47 +338,7 @@
     <section id="tab-contacts" class="tab-page">
       <div class="card">
         <h2>📞 पंचायत एवं वार्ड संपर्क</h2>
-        <div id="contactsList">
-          <div class="contact-item">
-            <div><strong>प्रधान (Pradhan)</strong><div class="small">ग्राम पंचायत घाट कुम्हाला</div></div>
-            <a class="btn btn-accent" style="width:auto;margin:0;padding:8px 12px;" href="tel:98XXXXXXXX">कॉल करें</a>
-          </div>
-
-          <div class="contact-item">
-            <div><strong>रणजीत कुमार</strong><div class="small">उप-प्रधान / डेवलपर, ग्राम पंचायत घाट कुम्हाला</div></div>
-            <a class="btn btn-accent" style="width:auto;margin:0;padding:8px 12px;" href="tel:8219041518">कॉल करें</a>
-          </div>
-
-          <div class="contact-item">
-            <div><strong>पंचायत सचिव (Secretary)</strong><div class="small">ग्राम पंचायत घाट कुम्हाला</div></div>
-            <a class="btn btn-accent" style="width:auto;margin:0;padding:8px 12px;" href="tel:98XXXXXXXX">कॉल करें</a>
-          </div>
-
-          <div class="contact-item">
-            <div><strong>वार्ड सदस्य - वार्ड 1</strong><div class="small">वार्ड 1, घाट कुम्हाला</div></div>
-            <a class="btn btn-accent" style="width:auto;margin:0;padding:8px 12px;" href="tel:98XXXXXXXX">कॉल करें</a>
-          </div>
-
-          <div class="contact-item">
-            <div><strong>वार्ड सदस्य - वार्ड 2</strong><div class="small">वार्ड 2, घाट कुम्हाला</div></div>
-            <a class="btn btn-accent" style="width:auto;margin:0;padding:8px 12px;" href="tel:98XXXXXXXX">कॉल करें</a>
-          </div>
-
-          <div class="contact-item">
-            <div><strong>वार्ड सदस्य - वार्ड 3</strong><div class="small">वार्ड 3, घाट कुम्हाला</div></div>
-            <a class="btn btn-accent" style="width:auto;margin:0;padding:8px 12px;" href="tel:98XXXXXXXX">कॉल करें</a>
-          </div>
-
-          <div class="contact-item">
-            <div><strong>वार्ड सदस्य - वार्ड 4</strong><div class="small">वार्ड 4, घाट कुम्हाला</div></div>
-            <a class="btn btn-accent" style="width:auto;margin:0;padding:8px 12px;" href="tel:98XXXXXXXX">कॉल करें</a>
-          </div>
-
-          <div class="contact-item">
-            <div><strong>वार्ड सदस्य - वार्ड 5</strong><div class="small">वार्ड 5, घाट कुम्हाला</div></div>
-            <a class="btn btn-accent" style="width:auto;margin:0;padding:8px 12px;" href="tel:98XXXXXXXX">कॉल करें</a>
-          </div>
-        </div>
+        <div id="contactsList"><p class="muted">संपर्क लोड हो रहे हैं...</p></div>
       </div>
     </section>
   </main>
@@ -386,33 +369,57 @@
       </div>
 
       <div id="adminPanelBox" style="display:none;">
-        <h3>नई सूचना जोड़ें</h3>
-        <input type="text" id="newNoticeText" placeholder="सूचना लिखें (जैसे: ग्राम सभा बैठक...)" />
-        <button class="btn btn-accent" onclick="addNotice()">सूचना जोड़ें</button>
+        <!-- NOTICES -->
+        <div>
+          <h3>📢 नई सूचना जोड़ें</h3>
+          <input type="text" id="newNoticeText" placeholder="सूचना लिखें (जैसे: ग्राम सभा बैठक...)" />
+          <button class="btn btn-accent" onclick="addNotice()">सूचना जोड़ें</button>
+        </div>
 
-        <h3 style="margin-top:14px;">नया विकास कार्य जोड़ें</h3>
-        <input type="text" id="newWorkTitle" placeholder="कार्य का नाम" />
-        <select id="newWorkStatus">
-          <option value="चालू">चालू</option>
-          <option value="पूर्ण">पूर्ण</option>
-          <option value="स्वीकृत">स्वीकृत</option>
-        </select>
-        <button class="btn btn-primary" onclick="addWork()">कार्य जोड़ें</button>
+        <!-- WORKS -->
+        <div class="admin-section">
+          <h3>🏗️ नया विकास कार्य जोड़ें</h3>
+          <input type="text" id="newWorkTitle" placeholder="कार्य का नाम" />
+          <select id="newWorkStatus">
+            <option value="चालू">चालू</option>
+            <option value="पूर्ण">पूर्ण</option>
+            <option value="स्वीकृत">स्वीकृत</option>
+          </select>
+          <button class="btn btn-primary" onclick="addWork()">कार्य जोड़ें</button>
+        </div>
 
-        <h3 style="margin-top:14px;">आने वाली शिकायतें</h3>
-        <div id="adminComplaintsList" class="small">लोड हो रही हैं...</div>
+        <!-- EDITABLE CONTACTS -->
+        <div class="admin-section">
+          <h3>📞 संपर्क नंबर एडिट करें (प्रधान, सचिव, वार्ड 1–5)</h3>
+          <p class="small" style="margin-bottom:8px;">किसी भी नाम, पद या मोबाइल नंबर को बदलकर <strong>"सेव करें"</strong> दबाएँ।</p>
+          <div id="adminContactsList"><p class="small">लोड हो रहे हैं...</p></div>
+
+          <div class="admin-contact-box" style="margin-top:10px;">
+            <strong class="small">➕ नया संपर्क जोड़ें</strong>
+            <input type="text" id="addContactName" placeholder="नाम (जैसे: राम शर्मा)" />
+            <input type="text" id="addContactRole" placeholder="पद / वार्ड (जैसे: पटवारी / वार्ड 1)" />
+            <input type="tel" id="addContactPhone" placeholder="10 अंकों का मोबाइल नंबर" />
+            <button class="btn btn-accent btn-sm" onclick="addNewContact()">जोड़ें</button>
+          </div>
+        </div>
+
+        <!-- COMPLAINTS -->
+        <div class="admin-section">
+          <h3>📝 आने वाली शिकायतें</h3>
+          <div id="adminComplaintsList" class="small">लोड हो रही हैं...</div>
+        </div>
 
         <button class="btn btn-outline" style="margin-top:14px;" onclick="adminLogout()">लॉगआउट करें</button>
       </div>
     </div>
   </div>
 
-  <!-- Firebase SDK (No Storage Required - Free Spark Plan) -->
+  <!-- Firebase SDK (Free Spark Plan) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
     import {
-      getFirestore, collection, addDoc, getDocs, doc, getDoc, setDoc, updateDoc,
+      getFirestore, collection, addDoc, getDocs, doc, getDoc, setDoc, updateDoc, deleteDoc,
       increment, query, where
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
     import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -433,6 +440,18 @@
     const auth = getAuth(app);
 
     const WHATSAPP_NUMBER = "918219041518";
+
+    // Default contacts (first time agar Firestore khali ho to ye dikhenge)
+    const DEFAULT_CONTACTS = [
+      { id: "c1", order: 1, name: "प्रधान (Pradhan)", role: "ग्राम पंचायत घाट कुम्हाला", phone: "" },
+      { id: "c2", order: 2, name: "रणजीत कुमार", role: "उप-प्रधान / डेवलपर, ग्राम पंचायत घाट कुम्हाला", phone: "8219041518" },
+      { id: "c3", order: 3, name: "पंचायत सचिव (Secretary)", role: "ग्राम पंचायत घाट कुम्हाला", phone: "" },
+      { id: "c4", order: 4, name: "वार्ड सदस्य - वार्ड 1", role: "वार्ड 1, घाट कुम्हाला", phone: "" },
+      { id: "c5", order: 5, name: "वार्ड सदस्य - वार्ड 2", role: "वार्ड 2, घाट कुम्हाला", phone: "" },
+      { id: "c6", order: 6, name: "वार्ड सदस्य - वार्ड 3", role: "वार्ड 3, घाट कुम्हाला", phone: "" },
+      { id: "c7", order: 7, name: "वार्ड सदस्य - वार्ड 4", role: "वार्ड 4, घाट कुम्हाला", phone: "" },
+      { id: "c8", order: 8, name: "वार्ड सदस्य - वार्ड 5", role: "वार्ड 5, घाट कुम्हाला", phone: "" }
+    ];
 
     // Tab switching
     window.openTab = (name) => {
@@ -458,7 +477,43 @@
       }
     }
 
-    // 2. Load Notices & Works
+    // 2. Load Public Contacts from Firestore
+    async function fetchContactsList() {
+      try {
+        const snap = await getDocs(collection(db, "contacts"));
+        if (snap.empty) return DEFAULT_CONTACTS;
+        const list = [];
+        snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+        list.sort((a, b) => (a.order || 99) - (b.order || 99));
+        return list;
+      } catch (e) {
+        console.log("Contacts fetch error:", e);
+        return DEFAULT_CONTACTS;
+      }
+    }
+
+    async function loadContacts() {
+      const list = await fetchContactsList();
+      const cDiv = document.getElementById("contactsList");
+      cDiv.innerHTML = "";
+      list.forEach(c => {
+        const phoneClean = (c.phone || "").trim();
+        const callBtn = phoneClean
+          ? `<a class="btn btn-accent" style="width:auto;margin:0;padding:8px 12px;white-space:nowrap;" href="tel:${phoneClean}">कॉल करें</a>`
+          : `<span class="small">नंबर अपडेट नहीं</span>`;
+        cDiv.innerHTML += `
+          <div class="contact-item">
+            <div>
+              <strong>${c.name || ""}</strong>
+              <div class="small">${c.role || ""}</div>
+              ${phoneClean ? `<div class="small" style="color:#074f38;font-weight:600;">${phoneClean}</div>` : ""}
+            </div>
+            ${callBtn}
+          </div>`;
+      });
+    }
+
+    // 3. Load Notices & Works
     async function loadPublicData() {
       try {
         const nSnap = await getDocs(collection(db, "notices"));
@@ -494,7 +549,7 @@
       }
     }
 
-    // 3. Submit Complaint + Tracking ID + WhatsApp Button
+    // 4. Submit Complaint + Tracking ID + WhatsApp
     document.getElementById("complaintForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const btn = document.getElementById("compSubmitBtn");
@@ -533,7 +588,7 @@
       }
     });
 
-    // 4. Track Complaint
+    // 5. Track Complaint
     window.trackComplaint = async () => {
       const id = document.getElementById("trackInput").value.trim().toUpperCase();
       const resDiv = document.getElementById("trackResult");
@@ -552,7 +607,7 @@
       }
     };
 
-    // 5. Hidden Admin Trigger (5 taps on header)
+    // 6. Hidden Admin Trigger (5 taps on header)
     let tapCount = 0, tapTimer;
     document.getElementById("appHeader").addEventListener("click", () => {
       tapCount++;
@@ -579,9 +634,13 @@
     onAuthStateChanged(auth, (user) => {
       document.getElementById("adminLoginBox").style.display = user ? "none" : "block";
       document.getElementById("adminPanelBox").style.display = user ? "block" : "none";
-      if (user) loadAdminComplaints();
+      if (user) {
+        loadAdminContacts();
+        loadAdminComplaints();
+      }
     });
 
+    // Admin: Add Notice
     window.addNotice = async () => {
       const text = document.getElementById("newNoticeText").value.trim();
       if (!text) return;
@@ -591,6 +650,7 @@
       alert("सूचना जुड़ गई!");
     };
 
+    // Admin: Add Work
     window.addWork = async () => {
       const title = document.getElementById("newWorkTitle").value.trim();
       const status = document.getElementById("newWorkStatus").value;
@@ -601,17 +661,85 @@
       alert("विकास कार्य जुड़ गया!");
     };
 
+    // Admin: Editable Contacts
+    async function loadAdminContacts() {
+      const list = await fetchContactsList();
+      const div = document.getElementById("adminContactsList");
+      div.innerHTML = "";
+      list.forEach(c => {
+        div.innerHTML += `
+          <div class="admin-contact-box">
+            <input type="text" id="cname-${c.id}" value="${(c.name || '').replace(/"/g, '&quot;')}" placeholder="नाम" />
+            <input type="text" id="crole-${c.id}" value="${(c.role || '').replace(/"/g, '&quot;')}" placeholder="पद / वार्ड" />
+            <input type="tel" id="cphone-${c.id}" value="${(c.phone || '').replace(/"/g, '&quot;')}" placeholder="मोबाइल नंबर" />
+            <button class="btn btn-primary btn-sm" onclick="saveContact('${c.id}', ${c.order || 99})">सेव करें</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteContact('${c.id}')">हटाएं</button>
+          </div>`;
+      });
+    }
+
+    window.saveContact = async (id, order) => {
+      const name = document.getElementById(`cname-${id}`).value.trim();
+      const role = document.getElementById(`crole-${id}`).value.trim();
+      const phone = document.getElementById(`cphone-${id}`).value.trim();
+      try {
+        await setDoc(doc(db, "contacts", id), { name, role, phone, order }, { merge: true });
+        await loadContacts();
+        await loadAdminContacts();
+        alert("नंबर सेव हो गया!");
+      } catch (e) {
+        alert("सेव नहीं हुआ: " + e.message);
+      }
+    };
+
+    window.deleteContact = async (id) => {
+      if (!confirm("क्या आप इस संपर्क को हटाना चाहते हैं?")) return;
+      try {
+        await deleteDoc(doc(db, "contacts", id));
+        await loadContacts();
+        await loadAdminContacts();
+      } catch (e) {
+        alert("हटाने में समस्या: " + e.message);
+      }
+    };
+
+    window.addNewContact = async () => {
+      const name = document.getElementById("addContactName").value.trim();
+      const role = document.getElementById("addContactRole").value.trim();
+      const phone = document.getElementById("addContactPhone").value.trim();
+      if (!name || !phone) {
+        alert("नाम और मोबाइल नंबर ज़रूर डालें।");
+        return;
+      }
+      try {
+        await addDoc(collection(db, "contacts"), { name, role, phone, order: 50 });
+        document.getElementById("addContactName").value = "";
+        document.getElementById("addContactRole").value = "";
+        document.getElementById("addContactPhone").value = "";
+        await loadContacts();
+        await loadAdminContacts();
+        alert("नया संपर्क जुड़ गया!");
+      } catch (e) {
+        alert("जोड़ने में समस्या: " + e.message);
+      }
+    };
+
+    // Admin: Complaints
     async function loadAdminComplaints() {
       const snap = await getDocs(collection(db, "complaints"));
       const div = document.getElementById("adminComplaintsList");
+      if (snap.empty) {
+        div.innerHTML = `<p class="small">अभी कोई शिकायत नहीं है।</p>`;
+        return;
+      }
       div.innerHTML = "";
       snap.forEach(d => {
         const c = d.data();
         div.innerHTML += `<div class="notice-item">
           <strong>${c.trackId}</strong> (${c.ward}) - ${c.name}<br>
           ${c.text}<br>
-          <button onclick="updateStatus('${d.id}','In Progress')">चालू करें</button>
-          <button onclick="updateStatus('${d.id}','Resolved')">पूर्ण करें</button>
+          <button class="btn btn-primary btn-sm" onclick="updateStatus('${d.id}','In Progress')">चालू करें</button>
+          <button class="btn btn-accent btn-sm" onclick="updateStatus('${d.id}','Resolved')">पूर्ण करें</button>
         </div>`;
       });
     }
@@ -625,6 +753,7 @@
     // Start
     handleVisitorCount();
     loadPublicData();
+    loadContacts();
   </script>
 </body>
 </html>
