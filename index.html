@@ -4,512 +4,592 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ग्राम पंचायत घाट कुम्हाला</title>
-  <meta name="theme-color" content="#065f46" />
+  <meta name="theme-color" content="#0b6e4f" />
   <style>
     :root {
-      --primary: #047857;
-      --primary-dark: #064e3b;
-      --accent: #f59e0b;
-      --text: #0f172a;
-      --muted: #475569;
-      --card-bg: rgba(255, 255, 255, 0.94);
-      --info: #2563eb;
-      --warn: #d97706;
-      --success: #16a34a;
-      --danger: #dc2626;
+      --primary: #0b6e4f;
+      --primary-dark: #074f38;
+      --accent: #18a558;
+      --bg: #eef7f3;
+      --card: #ffffff;
+      --text: #163026;
+      --muted: #527065;
+      --border: #d4e8df;
     }
-
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body {
-      margin: 0;
-      min-height: 100vh;
+      background: linear-gradient(180deg, #0b6e4f 0%, #0d7a58 40%, #0a5f45 100%);
       color: var(--text);
-      padding-bottom: 84px;
-      background:
-        radial-gradient(circle at 12% 8%, rgba(167, 243, 208, 0.45), transparent 45%),
-        radial-gradient(circle at 88% 18%, rgba(186, 230, 253, 0.45), transparent 45%),
-        linear-gradient(160deg, #064e3b 0%, #047857 38%, #0f766e 70%, #134e4a 100%);
-      background-attachment: fixed;
+      min-height: 100vh;
+      padding-bottom: 85px;
     }
-
     header {
-      background: rgba(6, 78, 59, 0.88);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      color: white;
-      padding: 16px 14px;
+      background: rgba(7, 79, 56, 0.92);
+      color: #fff;
       text-align: center;
+      padding: 18px 14px 14px;
       position: sticky;
       top: 0;
-      z-index: 20;
-      border-bottom: 1px solid rgba(255,255,255,0.2);
-      box-shadow: 0 4px 20px rgba(0,0,0,0.22);
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.18);
       user-select: none;
+      cursor: pointer;
     }
-    header h1 { margin: 0; font-size: 1.28rem; cursor: pointer; }
-    header p { margin: 4px 0 0; font-size: 0.82rem; color: #d1fae5; }
-    .live-dot { display: inline-flex; align-items: center; gap: 6px; font-size: 0.72rem; color: #a7f3d0; margin-top: 4px; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 8px #34d399; }
+    header h1 { font-size: 1.35rem; margin-bottom: 4px; }
+    header p { font-size: 0.85rem; opacity: 0.92; }
+    .live-badge {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.78rem;
+      background: rgba(255,255,255,0.14);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .dot {
+      display: inline-block; width: 8px; height: 8px;
+      background: #4ade80; border-radius: 50%; margin-right: 5px;
+    }
 
-    .container { max-width: 600px; margin: 0 auto; padding: 14px; }
-    .section { display: none; animation: fadeIn 0.25s ease; }
-    .section.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    main { max-width: 680px; margin: 0 auto; padding: 14px; }
+    .tab-page { display: none; }
+    .tab-page.active { display: block; }
 
     .card {
-      background: var(--card-bg);
+      background: var(--card);
       border-radius: 16px;
-      padding: 15px;
-      margin-bottom: 13px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.14);
-      border: 1px solid rgba(255,255,255,0.65);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
     }
-    .card h3 { margin: 0 0 8px; font-size: 1.02rem; color: var(--primary-dark); }
-    .muted { color: var(--muted); font-size: 0.86rem; margin: 4px 0; line-height: 1.45; }
-
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .card h2 { font-size: 1.08rem; margin-bottom: 10px; color: var(--primary-dark); }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
     .stat-box {
-      background: linear-gradient(135deg, #ecfdf5, #d1fae5);
-      border: 1px solid #6ee7b7;
+      background: #e6f7ef;
+      border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px;
+      padding: 10px 6px;
       text-align: center;
     }
-    .stat-box h2 { margin: 0; font-size: 1.55rem; color: var(--primary-dark); }
-    .stat-box span { font-size: 0.78rem; color: #065f46; font-weight: 600; }
+    .stat-box .num { font-size: 1.45rem; font-weight: 800; color: var(--primary-dark); }
+    .stat-box .lbl { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
 
-    .badge { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 0.72rem; font-weight: 700; color: white; margin-bottom: 6px; }
-    .b-approved { background: var(--info); }
-    .b-ongoing { background: var(--warn); }
-    .b-done { background: var(--success); }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 12px 14px;
+      border: none;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      margin-top: 8px;
+    }
+    .btn-primary { background: var(--primary-dark); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-outline { background: #eef7f3; color: var(--primary-dark); border: 1px solid var(--border); }
 
-    .notice-item {
-      background: #fffbeb;
-      border-left: 4px solid var(--accent);
+    .notice-item, .work-item, .contact-item {
+      background: #f8fbf9;
+      border-left: 4px solid #f59e0b;
       padding: 10px 12px;
       border-radius: 8px;
       margin-bottom: 8px;
-      font-size: 0.88rem;
     }
+    .work-item { border-left-color: var(--accent); }
+    .contact-item { border-left-color: var(--primary); display: flex; justify-content: space-between; align-items: center; }
 
-    .btn {
-      display: block; width: 100%; padding: 12px; border: none; border-radius: 10px;
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: white; font-size: 0.94rem; font-weight: 600; cursor: pointer;
-      text-align: center; text-decoration: none; margin-top: 8px;
-    }
-    .btn-wa { background: linear-gradient(135deg, #16a34a, #15803d); }
-    .btn-danger { background: var(--danger); }
-    .btn-sm { padding: 7px 12px; font-size: 0.8rem; display: inline-block; width: auto; margin-right: 6px; }
-
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin: 10px 0 4px; color: var(--primary-dark); }
     input, select, textarea {
-      width: 100%; padding: 11px; border: 1px solid #cbd5e1;
-      border-radius: 10px; margin: 5px 0 11px; font-size: 0.92rem; background: #fff;
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      background: #fff;
     }
-    label { font-size: 0.84rem; font-weight: 600; color: #1e293b; }
+    textarea { min-height: 80px; resize: vertical; }
 
-    .admin-row {
+    .portal-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .portal-link {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      border-bottom: 1px solid #e2e8f0;
-      padding: 8px 0;
-      font-size: 0.84rem;
+      padding: 12px 14px;
+      background: #f0faf5;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
     }
 
-    nav {
-      position: fixed; bottom: 0; left: 0; right: 0;
-      background: rgba(255,255,255,0.96);
-      backdrop-filter: blur(10px);
-      border-top: 1px solid rgba(0,0,0,0.08);
-      display: flex; justify-content: space-around; padding: 8px 2px; z-index: 25;
-      box-shadow: 0 -4px 16px rgba(0,0,0,0.1);
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      background: #fef3c7;
+      color: #92400e;
     }
-    nav button {
-      background: none; border: none; color: #64748b; font-size: 0.7rem; font-weight: 600;
-      display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; padding: 4px 6px;
+    .badge.done { background: #dcfce7; color: #166534; }
+    .badge.progress { background: #dbeafe; color: #1e40af; }
+
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      z-index: 60;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.08);
     }
-    nav button.active { color: var(--primary-dark); }
-    nav button span { font-size: 1.2rem; }
+    nav.bottom-nav button {
+      background: none;
+      border: none;
+      padding: 8px 4px 10px;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    nav.bottom-nav button.active { color: var(--primary-dark); }
+    nav.bottom-nav .ico { display: block; font-size: 1.2rem; margin-bottom: 2px; }
+
+    .modal-bg {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .muted { font-size: 0.85rem; color: var(--muted); }
+    .small { font-size: 0.78rem; color: var(--muted); }
+    .wa-note {
+      background: #e6f7ef;
+      border: 1px dashed var(--accent);
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      color: var(--primary-dark);
+      margin-top: 10px;
+    }
   </style>
 </head>
 <body>
 
-<header>
-  <h1 id="secretTrigger">ग्राम पंचायत घाट कुम्हाला</h1>
-  <p>विकास खंड कंडाघाट, जिला सोलन (हि.प्र.)</p>
-  <div class="live-dot"><span class="dot"></span> लाइव डिजिटल पोर्टल</div>
-</header>
+  <!-- Header: 5 baar tap karne par Hidden Admin Panel khulega -->
+  <header id="appHeader">
+    <h1>ग्राम पंचायत घाट कुम्हाला</h1>
+    <p>विकास खंड कंडाघाट, जिला सोलन (हि.प्र.)</p>
+    <div class="live-badge"><span class="dot"></span>लाइव डिजिटल पोर्टल</div>
+  </header>
 
-<div class="container">
-
-  <!-- HOME -->
-  <div id="home" class="section active">
-    <div class="card">
-      <h3>🏔️ स्वागत है</h3>
-      <p class="muted">आपकी पंचायत के विकास कार्यों, ग्राम सभा सूचनाओं, सरकारी योजनाओं, वार्ड संपर्कों और शिकायत/सुझाव का आधिकारिक लाइव पोर्टल।</p>
-      <div class="grid-2">
-        <div class="stat-box"><h2 id="stat-total">0</h2><span>कुल विकास कार्य</span></div>
-        <div class="stat-box"><h2 id="stat-done">0</h2><span>पूर्ण हुए कार्य</span></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3>📢 ताज़ा सूचना एवं ग्राम सभा</h3>
-      <div id="noticeList"><p class="muted">सूचनाएं लोड हो रही हैं...</p></div>
-    </div>
-
-    <div class="card">
-      <h3>⚡ त्वरित सेवाएं</h3>
-      <button class="btn" onclick="showTab('works')">विकास कार्य देखें</button>
-      <button class="btn btn-wa" onclick="showTab('complaint')">शिकायत / सुझाव भेजें</button>
-    </div>
-  </div>
-
-  <!-- WORKS -->
-  <div id="works" class="section">
-    <div class="card">
-      <h3>🏗️ विकास कार्यों की सूची</h3>
-      <select id="workFilter" onchange="renderWorks()">
-        <option value="all">सभी कार्य</option>
-        <option value="Approved">स्वीकृत (Approved)</option>
-        <option value="Ongoing">प्रगति पर (Ongoing)</option>
-        <option value="Completed">पूर्ण (Completed)</option>
-      </select>
-    </div>
-    <div id="worksList"></div>
-  </div>
-
-  <!-- SCHEMES -->
-  <div id="schemes" class="section">
-    <div class="card">
-      <h3>🏛️ प्रमुख सरकारी योजनाएं</h3>
-      <div class="notice-item"><strong>VB-G RAM G योजना:</strong> जॉब कार्ड, 125 दिन का रोजगार और निजी भूमि पर विकास कार्य।</div>
-      <div class="notice-item"><strong>आवास एवं पेंशन योजनाएं:</strong> पात्र परिवारों के लिए आवास सहायता एवं सामाजिक सुरक्षा पेंशन।</div>
-      <div class="notice-item"><strong>आयुष्मान भारत / हिमकेयर:</strong> स्वास्थ्य बीमा कार्ड और मुफ्त इलाज की सुविधा।</div>
-    </div>
-    <div class="card">
-      <h3>🔗 उपयोगी सरकारी पोर्टल</h3>
-      <a class="btn" href="https://esamadhan.nic.in/" target="_blank">eSamadhan (शिकायत पोर्टल)</a>
-      <a class="btn" href="tel:1100">CM Helpline (1100)</a>
-    </div>
-  </div>
-
-  <!-- COMPLAINT -->
-  <div id="complaint" class="section">
-    <div class="card">
-      <h3>📝 शिकायत / सुझाव दर्ज करें</h3>
-      <p class="muted">आपकी शिकायत सीधे उप-प्रधान जी के WhatsApp (8219041518) पर जाएगी। फोटो/वीडियो WhatsApp में जोड़ सकते हैं।</p>
-      <label>आपका नाम</label>
-      <input type="text" id="cName" placeholder="अपना पूरा नाम लिखें" />
-      <label>वार्ड नंबर</label>
-      <select id="cWard">
-        <option value="वार्ड 1">वार्ड 1</option>
-        <option value="वार्ड 2">वार्ड 2</option>
-        <option value="वार्ड 3">वार्ड 3</option>
-        <option value="वार्ड 4">वार्ड 4</option>
-        <option value="वार्ड 5">वार्ड 5</option>
-      </select>
-      <label>मोबाइल नंबर</label>
-      <input type="tel" id="cPhone" placeholder="10 अंकों का नंबर" />
-      <label>प्रकार</label>
-      <select id="cType">
-        <option value="शिकायत">शिकायत (Complaint)</option>
-        <option value="नए कार्य की मांग">नए कार्य की मांग</option>
-        <option value="सुझाव">सुझाव (Suggestion)</option>
-      </select>
-      <label>विवरण लिखें</label>
-      <textarea id="cDesc" rows="4" placeholder="समस्या या सुझाव विस्तार से लिखें..."></textarea>
-      <button class="btn btn-wa" onclick="sendWhatsApp()">📲 WhatsApp पर भेजें</button>
-    </div>
-  </div>
-
-  <!-- CONTACTS -->
-  <div id="contacts" class="section">
-    <div class="card">
-      <h3>उप-प्रधान</h3>
-      <p class="muted"><strong>श्री रणजीत कुमार</strong></p>
-      <p class="muted">ग्राम पंचायत घाट कुम्हाला</p>
-      <a class="btn btn-sm" href="tel:+918219041518">📞 कॉल करें (8219041518)</a>
-      <a class="btn btn-sm btn-wa" href="https://wa.me/918219041518" target="_blank">💬 WhatsApp</a>
-    </div>
-    <div class="card">
-      <h3>🚨 आपातकालीन नंबर</h3>
-      <a class="btn btn-sm" href="tel:112">पुलिस (112)</a>
-      <a class="btn btn-sm" href="tel:108">एम्बुलेंस (108)</a>
-      <a class="btn btn-sm" href="tel:101">फायर (101)</a>
-    </div>
-    <div id="wardContacts"></div>
-  </div>
-
-  <!-- HIDDEN ADMIN (5 taps on header title) -->
-  <div id="admin" class="section">
-    <div class="card" id="adminLoginBox">
-      <h3>🔐 अधिकृत एडमिन लॉगिन</h3>
-      <p class="muted">यह पैनल केवल अधिकृत एडमिन के लिए सुरक्षित है।</p>
-      <label>एडमिन ईमेल</label>
-      <input type="email" id="adminEmail" placeholder="ईमेल डालें" autocomplete="off" />
-      <label>पासवर्ड</label>
-      <input type="password" id="adminPass" placeholder="पासवर्ड डालें" autocomplete="off" />
-      <button class="btn" id="loginBtn">लॉगिन करें</button>
-      <p id="authMsg" class="muted" style="color:#dc2626;"></p>
-    </div>
-
-    <div id="adminPanel" style="display:none;">
+  <main>
+    <!-- HOME TAB -->
+    <section id="tab-home" class="tab-page active">
       <div class="card">
-        <h3>📢 नई सूचना लाइव करें</h3>
-        <input type="text" id="nText" placeholder="जैसे: ग्राम सभा की बैठक..." />
-        <button class="btn" id="addNoticeBtn">+ सूचना जोड़ें</button>
-        <div id="adminNoticesList" style="margin-top:10px;"></div>
+        <h2>🙏 स्वागत है</h2>
+        <p class="muted">आपकी पंचायत के विकास कार्यों, ग्राम सभा सूचनाओं, सरकारी योजनाओं, वार्ड संपर्कों और शिकायत/सुझाव का आधिकारिक लाइव पोर्टल।</p>
+        <div class="stats">
+          <div class="stat-box">
+            <div class="num" id="statTotalWorks">0</div>
+            <div class="lbl">कुल विकास कार्य</div>
+          </div>
+          <div class="stat-box">
+            <div class="num" id="statDoneWorks">0</div>
+            <div class="lbl">पूर्ण हुए कार्य</div>
+          </div>
+          <div class="stat-box">
+            <div class="num" id="statVisitors">0</div>
+            <div class="lbl">कुल विज़िटर</div>
+          </div>
+        </div>
       </div>
 
       <div class="card">
-        <h3>🏗️ नया विकास कार्य लाइव करें</h3>
-        <input type="text" id="wTitle" placeholder="कार्य का नाम" />
-        <input type="text" id="wLocation" placeholder="वार्ड / स्थान" />
-        <input type="text" id="wBudget" placeholder="राशि / योजना" />
-        <select id="wStatus">
-          <option value="Approved">स्वीकृत (Approved)</option>
-          <option value="Ongoing">प्रगति पर (Ongoing)</option>
-          <option value="Completed">पूर्ण (Completed)</option>
+        <h2>📢 ताज़ा सूचना एवं ग्राम सभा</h2>
+        <div id="homeNoticesList"><p class="muted">अभी कोई सूचना नहीं है।</p></div>
+      </div>
+
+      <div class="card">
+        <h2>⚡ त्वरित सेवाएं</h2>
+        <button class="btn btn-primary" onclick="openTab('works')">विकास कार्य देखें</button>
+        <button class="btn btn-accent" onclick="openTab('complaints')">शिकायत / सुझाव भेजें</button>
+      </div>
+    </section>
+
+    <!-- WORKS TAB -->
+    <section id="tab-works" class="tab-page">
+      <div class="card">
+        <h2>🏗️ पंचायत विकास कार्य</h2>
+        <div id="worksList"><p class="muted">डेटा लोड हो रहा है...</p></div>
+      </div>
+    </section>
+
+    <!-- SCHEMES & GOVT PORTALS TAB -->
+    <section id="tab-schemes" class="tab-page">
+      <div class="card">
+        <h2>🏛️ सरकारी पोर्टल (सीधा लिंक)</h2>
+        <p class="muted" style="margin-bottom:10px;">पंचायत के आधिकारिक रिकॉर्ड, फंड और मस्टर रोल देखने के लिए नीचे क्लिक करें:</p>
+        <div class="portal-grid">
+          <a class="portal-link" href="https://egramswaraj.gov.in/" target="_blank">
+            <span>📊 e-GramSwaraj पोर्टल</span><span>खोलें ↗</span>
+          </a>
+          <a class="portal-link" href="https://meripanchayat.gov.in/" target="_blank">
+            <span>📱 मेरी पंचायत (Meri Panchayat)</span><span>खोलें ↗</span>
+          </a>
+          <a class="portal-link" href="https://nrega.nic.in/" target="_blank">
+            <span>👷 VB-G RAM G / MGNREGA</span><span>खोलें ↗</span>
+          </a>
+          <a class="portal-link" href="https://edistrict.hp.gov.in/" target="_blank">
+            <span>📄 e-District HP (प्रमाण पत्र)</span><span>खोलें ↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPLAINTS TAB -->
+    <section id="tab-complaints" class="tab-page">
+      <div class="card">
+        <h2>📝 शिकायत / सुझाव दर्ज करें</h2>
+        <form id="complaintForm">
+          <label>आपका नाम *</label>
+          <input type="text" id="compName" required placeholder="पूरा नाम लिखें" />
+
+          <label>मोबाइल नंबर *</label>
+          <input type="tel" id="compPhone" required placeholder="10 अंकों का नंबर" />
+
+          <label>वार्ड चुनें *</label>
+          <select id="compWard">
+            <option>वार्ड 1</option><option>वार्ड 2</option><option>वार्ड 3</option>
+            <option>वार्ड 4</option><option>वार्ड 5</option>
+          </select>
+
+          <label>समस्या / सुझाव का विवरण *</label>
+          <textarea id="compText" required placeholder="अपनी समस्या या सुझाव साफ़ शब्दों में लिखें"></textarea>
+
+          <div class="wa-note">
+            📎 अगर आपके पास कोई <strong>फ़ोटो या वीडियो</strong> है, तो सबमिट करने के बाद <strong>"WhatsApp पर भेजें"</strong> बटन दबाकर वहाँ सीधे अटैच करके भेज दें।
+          </div>
+
+          <button type="submit" class="btn btn-accent" id="compSubmitBtn">शिकायत दर्ज करें</button>
+        </form>
+        <div id="compResult" style="margin-top:12px;"></div>
+      </div>
+
+      <div class="card">
+        <h2>🔍 शिकायत ट्रैक करें</h2>
+        <input type="text" id="trackInput" placeholder="अपनी Complaint ID डालें (जैसे GK-1234)" />
+        <button class="btn btn-primary" onclick="trackComplaint()">स्थिति देखें</button>
+        <div id="trackResult" style="margin-top:10px;"></div>
+      </div>
+    </section>
+
+    <!-- CONTACTS TAB -->
+    <section id="tab-contacts" class="tab-page">
+      <div class="card">
+        <h2>📞 पंचायत एवं वार्ड संपर्क</h2>
+        <div id="contactsList">
+          <div class="contact-item">
+            <div><strong>रणजीत कुमार (बिकू)</strong><div class="small">उप-प्रधान, ग्राम पंचायत घाट कुम्हाला</div></div>
+            <a class="btn btn-accent" style="width:auto;margin:0;padding:8px 12px;" href="tel:8219041518">कॉल करें</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="active" data-tab="home" onclick="openTab('home')"><span class="ico">🏠</span>होम</button>
+    <button data-tab="works" onclick="openTab('works')"><span class="ico">🏗️</span>कार्य</button>
+    <button data-tab="schemes" onclick="openTab('schemes')"><span class="ico">🏛️</span>योजना</button>
+    <button data-tab="complaints" onclick="openTab('complaints')"><span class="ico">📝</span>शिकायत</button>
+    <button data-tab="contacts" onclick="openTab('contacts')"><span class="ico">📞</span>संपर्क</button>
+  </nav>
+
+  <!-- Hidden Admin Modal -->
+  <div class="modal-bg" id="adminModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2>🔐 एडमिन पैनल</h2>
+        <button onclick="closeAdmin()" style="border:none;background:none;font-size:1.3rem;cursor:pointer;">✖</button>
+      </div>
+
+      <div id="adminLoginBox">
+        <label>ईमेल</label>
+        <input type="email" id="adminEmail" placeholder="Admin email" />
+        <label>पासवर्ड</label>
+        <input type="password" id="adminPass" placeholder="Password" />
+        <button class="btn btn-primary" onclick="adminLogin()">लॉगिन करें</button>
+      </div>
+
+      <div id="adminPanelBox" style="display:none;">
+        <h3>नई सूचना जोड़ें</h3>
+        <input type="text" id="newNoticeText" placeholder="सूचना लिखें (जैसे: ग्राम सभा बैठक...)" />
+        <button class="btn btn-accent" onclick="addNotice()">सूचना जोड़ें</button>
+
+        <h3 style="margin-top:14px;">नया विकास कार्य जोड़ें</h3>
+        <input type="text" id="newWorkTitle" placeholder="कार्य का नाम" />
+        <select id="newWorkStatus">
+          <option value="चालू">चालू</option>
+          <option value="पूर्ण">पूर्ण</option>
+          <option value="स्वीकृत">स्वीकृत</option>
         </select>
-        <button class="btn" id="addWorkBtn">+ कार्य जोड़ें</button>
-        <div id="adminWorksList" style="margin-top:10px;"></div>
-      </div>
+        <button class="btn btn-primary" onclick="addWork()">कार्य जोड़ें</button>
 
-      <div class="card">
-        <h3>📞 वार्ड सदस्य / संपर्क जोड़ें</h3>
-        <select id="ctRole">
-          <option value="वार्ड 1 सदस्य">वार्ड 1 सदस्य</option>
-          <option value="वार्ड 2 सदस्य">वार्ड 2 सदस्य</option>
-          <option value="वार्ड 3 सदस्य">वार्ड 3 सदस्य</option>
-          <option value="वार्ड 4 सदस्य">वार्ड 4 सदस्य</option>
-          <option value="वार्ड 5 सदस्य">वार्ड 5 सदस्य</option>
-          <option value="प्रधान">प्रधान</option>
-          <option value="पंचायत सचिव">पंचायत सचिव</option>
-        </select>
-        <input type="text" id="ctName" placeholder="सदस्य का पूरा नाम" />
-        <input type="tel" id="ctPhone" placeholder="10 अंकों का मोबाइल नंबर" />
-        <button class="btn" id="addContactBtn">+ संपर्क लाइव करें</button>
-        <div id="adminContactsList" style="margin-top:10px;"></div>
-      </div>
+        <h3 style="margin-top:14px;">आने वाली शिकायतें</h3>
+        <div id="adminComplaintsList" class="small">लोड हो रही हैं...</div>
 
-      <div class="card">
-        <button class="btn btn-danger" id="logoutBtn">लॉगआउट करें</button>
+        <button class="btn btn-outline" style="margin-top:14px;" onclick="adminLogout()">लॉगआउट करें</button>
       </div>
     </div>
   </div>
 
-</div>
+  <!-- Firebase SDK (No Storage Required - 100% Free Spark Plan) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+    import {
+      getFirestore, collection, addDoc, getDocs, doc, getDoc, setDoc, updateDoc,
+      increment, query, where
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-<!-- Public Bottom Navigation -->
-<nav>
-  <button class="active" onclick="showTab('home', this)"><span>🏠</span>होम</button>
-  <button onclick="showTab('works', this)"><span>🏗️</span>कार्य</button>
-  <button onclick="showTab('schemes', this)"><span>🏛️</span>योजना</button>
-  <button onclick="showTab('complaint', this)"><span>📝</span>शिकायत</button>
-  <button onclick="showTab('contacts', this)"><span>📞</span>संपर्क</button>
-</nav>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCgelGonNhOl4RBBfYMIn20uH4LZOlECj4",
+      authDomain: "ghat-kumhala.firebaseapp.com",
+      projectId: "ghat-kumhala",
+      storageBucket: "ghat-kumhala.firebasestorage.app",
+      messagingSenderId: "227901026223",
+      appId: "1:227901026223:web:31cd560b7f6a44ae8c095a",
+      measurementId: "G-L86752PSXX"
+    };
 
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-  import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-  import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyCgelGonNhOl4RBBfYMIn20uH4LZOlECj4",
-    authDomain: "ghat-kumhala.firebaseapp.com",
-    projectId: "ghat-kumhala",
-    storageBucket: "ghat-kumhala.firebasestorage.app",
-    messagingSenderId: "227901026223",
-    appId: "1:227901026223:web:31cd560b7f6a44ae8c095a",
-    measurementId: "G-L86752PSXX"
-  };
+    const WHATSAPP_NUMBER = "918219041518";
 
-  const WA_NUMBER = "918219041518";
+    // Tab switching
+    window.openTab = (name) => {
+      document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('nav.bottom-nav button').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+      document.querySelector(`nav.bottom-nav button[data-tab="${name}"]`).classList.add('active');
+    };
 
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
-  const auth = getAuth(app);
-
-  let worksData = [];
-  let noticesData = [];
-  let contactsData = [];
-
-  onSnapshot(query(collection(db, "works"), orderBy("createdAt", "desc")), (snap) => {
-    worksData = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    renderWorks(); updateStats(); renderAdminWorks();
-  });
-
-  onSnapshot(query(collection(db, "notices"), orderBy("createdAt", "desc")), (snap) => {
-    noticesData = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    renderNotices(); renderAdminNotices();
-  });
-
-  onSnapshot(query(collection(db, "contacts"), orderBy("createdAt", "asc")), (snap) => {
-    contactsData = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    renderContacts(); renderAdminContacts();
-  });
-
-  onAuthStateChanged(auth, (user) => {
-    document.getElementById("adminLoginBox").style.display = user ? "none" : "block";
-    document.getElementById("adminPanel").style.display = user ? "block" : "none";
-    if (user) { renderAdminWorks(); renderAdminNotices(); renderAdminContacts(); }
-  });
-
-  let tapCount = 0, tapTimer;
-  document.getElementById("secretTrigger").addEventListener("click", () => {
-    tapCount++; clearTimeout(tapTimer);
-    if (tapCount >= 5) { tapCount = 0; window.showTab("admin"); }
-    tapTimer = setTimeout(() => { tapCount = 0; }, 1500);
-  });
-
-  window.showTab = function(id, btn) {
-    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
-    document.getElementById(id).classList.add("active");
-    if (btn) {
-      document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
+    // 1. Live Visitor Counter
+    async function handleVisitorCount() {
+      const statsRef = doc(db, "meta", "stats");
+      try {
+        if (!sessionStorage.getItem("gk_visited")) {
+          await setDoc(statsRef, { visitors: increment(1) }, { merge: true });
+          sessionStorage.setItem("gk_visited", "1");
+        }
+        const snap = await getDoc(statsRef);
+        const count = snap.exists() ? (snap.data().visitors || 1) : 1;
+        document.getElementById("statVisitors").textContent = count;
+      } catch (e) {
+        console.log("Visitor error:", e);
+      }
     }
-    if (id === "works") renderWorks();
-  };
 
-  function updateStats() {
-    document.getElementById("stat-total").textContent = worksData.length;
-    document.getElementById("stat-done").textContent = worksData.filter(w => w.status === "Completed").length;
-  }
+    // 2. Load Notices & Works
+    async function loadPublicData() {
+      try {
+        const nSnap = await getDocs(collection(db, "notices"));
+        const nDiv = document.getElementById("homeNoticesList");
+        if (nSnap.empty) {
+          nDiv.innerHTML = `<p class="muted">अभी कोई सूचना नहीं है।</p>`;
+        } else {
+          nDiv.innerHTML = "";
+          nSnap.forEach(d => {
+            nDiv.innerHTML += `<div class="notice-item">${d.data().text}</div>`;
+          });
+        }
 
-  function renderNotices() {
-    document.getElementById("noticeList").innerHTML = noticesData.length
-      ? noticesData.map(n => `<div class="notice-item">${n.text}</div>`).join("")
-      : `<p class="muted">अभी कोई सूचना नहीं है।</p>`;
-  }
-
-  function renderAdminNotices() {
-    const box = document.getElementById("adminNoticesList");
-    if (!box) return;
-    box.innerHTML = noticesData.map(n => `
-      <div class="admin-row">
-        <span>${n.text}</span>
-        <button class="btn btn-sm btn-danger" onclick="window.deleteItem('notices','${n.id}')">हटाएं</button>
-      </div>
-    `).join("");
-  }
-
-  window.renderWorks = function() {
-    const filter = document.getElementById("workFilter").value;
-    const filtered = worksData.filter(w => filter === "all" || w.status === filter);
-    const badgeMap = { Approved: ["b-approved", "स्वीकृत"], Ongoing: ["b-ongoing", "प्रगति पर"], Completed: ["b-done", "पूर्ण"] };
-    document.getElementById("worksList").innerHTML = filtered.length
-      ? filtered.map(w => {
-          const [cls, txt] = badgeMap[w.status] || ["b-approved", w.status];
-          return `<div class="card"><span class="badge ${cls}">${txt}</span><h3>${w.title}</h3><p class="muted">📍 ${w.location}</p><p class="muted">💰 ${w.budget}</p></div>`;
-        }).join("")
-      : `<div class="card"><p class="muted">इस श्रेणी में अभी कोई कार्य नहीं है।</p></div>`;
-  };
-
-  function renderAdminWorks() {
-    const box = document.getElementById("adminWorksList");
-    if (!box) return;
-    box.innerHTML = worksData.map(w => `
-      <div class="admin-row">
-        <span>${w.title}</span>
-        <button class="btn btn-sm btn-danger" onclick="window.deleteItem('works','${w.id}')">हटाएं</button>
-      </div>
-    `).join("");
-  }
-
-  function renderContacts() {
-    const box = document.getElementById("wardContacts");
-    if (!contactsData.length) {
-      box.innerHTML = `<div class="card"><p class="muted">वार्ड 1–5 के सदस्यों के नंबर जल्द जोड़े जाएंगे।</p></div>`;
-      return;
+        const wSnap = await getDocs(collection(db, "works"));
+        const wDiv = document.getElementById("worksList");
+        let total = 0, done = 0;
+        if (wSnap.empty) {
+          wDiv.innerHTML = `<p class="muted">अभी कोई विकास कार्य नहीं जोड़ा गया है।</p>`;
+        } else {
+          wDiv.innerHTML = "";
+          wSnap.forEach(d => {
+            const w = d.data();
+            total++;
+            if (w.status === "पूर्ण") done++;
+            const badgeClass = w.status === "पूर्ण" ? "done" : "progress";
+            wDiv.innerHTML += `<div class="work-item"><strong>${w.title}</strong><br><span class="badge ${badgeClass}">${w.status}</span></div>`;
+          });
+        }
+        document.getElementById("statTotalWorks").textContent = total;
+        document.getElementById("statDoneWorks").textContent = done;
+      } catch (e) {
+        console.log("Load error:", e);
+      }
     }
-    box.innerHTML = contactsData.map(c => `
-      <div class="card">
-        <h3>${c.role}</h3>
-        <p class="muted"><strong>${c.name}</strong></p>
-        <a class="btn btn-sm" href="tel:+91${c.phone}">📞 कॉल करें (${c.phone})</a>
-        <a class="btn btn-sm btn-wa" href="https://wa.me/91${c.phone}" target="_blank">💬 WhatsApp</a>
-      </div>
-    `).join("");
-  }
 
-  function renderAdminContacts() {
-    const box = document.getElementById("adminContactsList");
-    if (!box) return;
-    box.innerHTML = contactsData.map(c => `
-      <div class="admin-row">
-        <span><strong>${c.role}:</strong> ${c.name} (${c.phone})</span>
-        <button class="btn btn-sm btn-danger" onclick="window.deleteItem('contacts','${c.id}')">हटाएं</button>
-      </div>
-    `).join("");
-  }
+    // 3. Submit Complaint + Tracking ID + WhatsApp Button
+    document.getElementById("complaintForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("compSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "दर्ज हो रही है...";
 
-  window.deleteItem = async (col, id) => {
-    if (auth.currentUser) await deleteDoc(doc(db, col, id));
-  };
+      const name = document.getElementById("compName").value.trim();
+      const phone = document.getElementById("compPhone").value.trim();
+      const ward = document.getElementById("compWard").value;
+      const text = document.getElementById("compText").value.trim();
+      const trackId = "GK-" + Math.floor(1000 + Math.random() * 9000);
 
-  window.sendWhatsApp = function() {
-    const name = document.getElementById("cName").value.trim();
-    const ward = document.getElementById("cWard").value;
-    const phone = document.getElementById("cPhone").value.trim();
-    const type = document.getElementById("cType").value;
-    const desc = document.getElementById("cDesc").value.trim();
-    if (!name || !desc) { alert("कृपया अपना नाम और विवरण लिखें।"); return; }
-    const msg = `नमस्कार उप-प्रधान जी,\n*ग्राम पंचायत घाट कुम्हाला ऐप*\n\n*प्रकार:* ${type}\n*नाम:* ${name}\n*वार्ड:* ${ward}\n*मोबाइल:* ${phone || "—"}\n*विवरण:* ${desc}`;
-    window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
-  };
+      try {
+        await addDoc(collection(db, "complaints"), {
+          trackId, name, phone, ward, text,
+          status: "Pending",
+          createdAt: new Date().toLocaleString("en-IN")
+        });
 
-  document.getElementById("loginBtn").onclick = async () => {
-    try {
-      await signInWithEmailAndPassword(auth, document.getElementById("adminEmail").value.trim(), document.getElementById("adminPass").value);
-      document.getElementById("authMsg").textContent = "";
-    } catch {
-      document.getElementById("authMsg").textContent = "गलत ईमेल या पासवर्ड!";
-    }
-  };
+        const msg = `*नई शिकायत - ग्राम पंचायत घाट कुम्हाला*%0A` +
+                    `ID: ${trackId}%0Aनाम: ${name}%0Aमोबाइल: ${phone}%0Aवार्ड: ${ward}%0A` +
+                    `विवरण: ${text}%0A%0A(फ़ोटो/वीडियो हो तो इसी मैसेज के साथ अटैच कर दें)`;
 
-  document.getElementById("logoutBtn").onclick = () => signOut(auth);
-
-  document.getElementById("addNoticeBtn").onclick = async () => {
-    const text = document.getElementById("nText").value.trim();
-    if (!text) return;
-    await addDoc(collection(db, "notices"), { text, createdAt: Date.now() });
-    document.getElementById("nText").value = "";
-    alert("सूचना सभी के फोन पर लाइव हो गई!");
-  };
-
-  document.getElementById("addWorkBtn").onclick = async () => {
-    const title = document.getElementById("wTitle").value.trim();
-    if (!title) { alert("कार्य का नाम लिखें।"); return; }
-    await addDoc(collection(db, "works"), {
-      title,
-      location: document.getElementById("wLocation").value.trim() || "घाट कुम्हाला",
-      budget: document.getElementById("wBudget").value.trim() || "—",
-      status: document.getElementById("wStatus").value,
-      createdAt: Date.now()
+        document.getElementById("compResult").innerHTML = `
+          <div class="work-item">
+            ✅ आपकी शिकायत पोर्टल पर दर्ज हो गई है!<br>
+            <strong>Tracking ID: ${trackId}</strong> (इसे नोट कर लें)
+            <a class="btn btn-accent" href="https://wa.me/${WHATSAPP_NUMBER}?text=${msg}" target="_blank">📲 WhatsApp पर फ़ोटो/वीडियो सहित भेजें</a>
+          </div>`;
+        e.target.reset();
+      } catch (err) {
+        alert("समस्या आई: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "शिकायत दर्ज करें";
+      }
     });
-    document.getElementById("wTitle").value = "";
-    document.getElementById("wLocation").value = "";
-    document.getElementById("wBudget").value = "";
-    alert("नया कार्य सभी के फोन पर लाइव हो गया!");
-  };
 
-  document.getElementById("addContactBtn").onclick = async () => {
-    const role = document.getElementById("ctRole").value;
-    const name = document.getElementById("ctName").value.trim();
-    const phone = document.getElementById("ctPhone").value.trim();
-    if (!name || !phone) { alert("कृपया नाम और 10 अंकों का नंबर लिखें।"); return; }
-    await addDoc(collection(db, "contacts"), { role, name, phone, createdAt: Date.now() });
-    document.getElementById("ctName").value = "";
-    document.getElementById("ctPhone").value = "";
-    alert("संपर्क सभी के फोन पर लाइव हो गया!");
-  };
+    // 4. Track Complaint
+    window.trackComplaint = async () => {
+      const id = document.getElementById("trackInput").value.trim().toUpperCase();
+      const resDiv = document.getElementById("trackResult");
+      if (!id) return;
+      resDiv.innerHTML = `<p class="muted">खोज रहे हैं...</p>`;
+      const q = query(collection(db, "complaints"), where("trackId", "==", id));
+      const snap = await getDocs(q);
+      if (snap.empty) {
+        resDiv.innerHTML = `<p class="muted">इस ID से कोई शिकायत नहीं मिली।</p>`;
+      } else {
+        const c = snap.docs[0].data();
+        resDiv.innerHTML = `<div class="work-item">
+          <strong>ID: ${c.trackId}</strong> | <span class="badge">${c.status}</span><br>
+          ${c.text}<br><span class="small">${c.ward} • ${c.createdAt}</span>
+        </div>`;
+      }
+    };
 
-  updateStats(); renderNotices(); renderWorks(); renderContacts();
-</script>
+    // 5. Hidden Admin Trigger (5 taps on header)
+    let tapCount = 0, tapTimer;
+    document.getElementById("appHeader").addEventListener("click", () => {
+      tapCount++;
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => tapCount = 0, 1500);
+      if (tapCount >= 5) {
+        tapCount = 0;
+        document.getElementById("adminModal").classList.add("open");
+      }
+    });
+    window.closeAdmin = () => document.getElementById("adminModal").classList.remove("open");
+
+    window.adminLogin = async () => {
+      const email = document.getElementById("adminEmail").value;
+      const pass = document.getElementById("adminPass").value;
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+      } catch (e) {
+        alert("लॉगिन फ़ेल: " + e.message);
+      }
+    };
+    window.adminLogout = () => signOut(auth);
+
+    onAuthStateChanged(auth, (user) => {
+      document.getElementById("adminLoginBox").style.display = user ? "none" : "block";
+      document.getElementById("adminPanelBox").style.display = user ? "block" : "none";
+      if (user) loadAdminComplaints();
+    });
+
+    window.addNotice = async () => {
+      const text = document.getElementById("newNoticeText").value.trim();
+      if (!text) return;
+      await addDoc(collection(db, "notices"), { text });
+      document.getElementById("newNoticeText").value = "";
+      loadPublicData();
+      alert("सूचना जुड़ गई!");
+    };
+
+    window.addWork = async () => {
+      const title = document.getElementById("newWorkTitle").value.trim();
+      const status = document.getElementById("newWorkStatus").value;
+      if (!title) return;
+      await addDoc(collection(db, "works"), { title, status });
+      document.getElementById("newWorkTitle").value = "";
+      loadPublicData();
+      alert("विकास कार्य जुड़ गया!");
+    };
+
+    async function loadAdminComplaints() {
+      const snap = await getDocs(collection(db, "complaints"));
+      const div = document.getElementById("adminComplaintsList");
+      div.innerHTML = "";
+      snap.forEach(d => {
+        const c = d.data();
+        div.innerHTML += `<div class="notice-item">
+          <strong>${c.trackId}</strong> (${c.ward}) - ${c.name}<br>
+          ${c.text}<br>
+          <button onclick="updateStatus('${d.id}','In Progress')">चालू करें</button>
+          <button onclick="updateStatus('${d.id}','Resolved')">पूर्ण करें</button>
+        </div>`;
+      });
+    }
+
+    window.updateStatus = async (docId, newStatus) => {
+      await updateDoc(doc(db, "complaints", docId), { status: newStatus });
+      loadAdminComplaints();
+      alert("स्थिति अपडेट हो गई: " + newStatus);
+    };
+
+    // Start
+    handleVisitorCount();
+    loadPublicData();
+  </script>
 </body>
 </html>
