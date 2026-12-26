@@ -24,23 +24,23 @@
       padding-bottom: 85px;
     }
     header {
-      background: rgba(7, 79, 56, 0.92);
+      background: rgba(7, 79, 56, 0.94);
       color: #fff;
       text-align: center;
-      padding: 18px 14px 14px;
+      padding: 16px 14px 12px;
       position: sticky;
       top: 0;
       z-index: 50;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
       user-select: none;
       cursor: pointer;
     }
-    header h1 { font-size: 1.35rem; margin-bottom: 4px; }
-    header p { font-size: 0.85rem; opacity: 0.92; }
+    header h1 { font-size: 1.32rem; margin-bottom: 3px; }
+    header p { font-size: 0.84rem; opacity: 0.92; }
     .live-badge {
       display: inline-block;
-      margin-top: 6px;
-      font-size: 0.78rem;
+      margin-top: 5px;
+      font-size: 0.76rem;
       background: rgba(255,255,255,0.14);
       padding: 3px 10px;
       border-radius: 999px;
@@ -54,6 +54,20 @@
     .tab-page { display: none; }
     .tab-page.active { display: block; }
 
+    /* New Hero Welcome Card */
+    .hero-card {
+      background: linear-gradient(135deg, #074f38 0%, #0f8a62 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    .hero-card h2 { font-size: 1.15rem; margin-bottom: 6px; color: #fff; }
+    .hero-card p { font-size: 0.84rem; opacity: 0.92; line-height: 1.45; }
+
     .card {
       background: var(--card);
       border-radius: 16px;
@@ -62,21 +76,81 @@
       box-shadow: 0 6px 18px rgba(0,0,0,0.12);
     }
     .card h2 { font-size: 1.08rem; margin-bottom: 10px; color: var(--primary-dark); }
+
     .stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-top: 12px;
     }
     .stat-box {
       background: #e6f7ef;
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 10px 6px;
       text-align: center;
     }
-    .stat-box .num { font-size: 1.45rem; font-weight: 800; color: var(--primary-dark); }
+    .stat-box .ico-sm { font-size: 1.1rem; margin-bottom: 2px; }
+    .stat-box .num { font-size: 1.4rem; font-weight: 800; color: var(--primary-dark); }
     .stat-box .lbl { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+
+    /* 2x2 Quick Action Tiles */
+    .tile-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .action-tile {
+      background: #f0faf5;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+    .action-tile:active { transform: scale(0.97); }
+    .action-tile .t-ico { font-size: 1.65rem; display: block; margin-bottom: 6px; }
+    .action-tile .t-title { font-size: 0.9rem; font-weight: 700; color: var(--primary-dark); }
+    .action-tile .t-sub { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+
+    /* Highlight Notice Strip */
+    .notice-item {
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+    .work-item, .contact-item {
+      background: #f8fbf9;
+      border-left: 4px solid var(--accent);
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+    .contact-item { border-left-color: var(--primary); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+
+    /* Filters & Summary in Works Tab */
+    .filter-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .summary-strip {
+      background: #e6f7ef;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-around;
+      text-align: center;
+      font-weight: 700;
+    }
 
     .btn {
       display: block;
@@ -105,16 +179,6 @@
     .btn-danger { background: #dc2626; color: #fff; }
     .btn-outline { background: #eef7f3; color: var(--primary-dark); border: 1px solid var(--border); }
 
-    .notice-item, .work-item, .contact-item {
-      background: #f8fbf9;
-      border-left: 4px solid #f59e0b;
-      padding: 10px 12px;
-      border-radius: 8px;
-      margin-bottom: 8px;
-    }
-    .work-item { border-left-color: var(--accent); }
-    .contact-item { border-left-color: var(--primary); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-
     .helpline-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -134,7 +198,7 @@
     }
     .helpline-btn span { display: block; font-size: 0.72rem; font-weight: 500; color: #7f1d1d; margin-top: 2px; }
 
-    label { display: block; font-size: 0.85rem; font-weight: 600; margin: 10px 0 4px; color: var(--primary-dark); }
+    label { display: block; font-size: 0.84rem; font-weight: 600; margin: 10px 0 3px; color: var(--primary-dark); }
     input, select, textarea {
       width: 100%;
       padding: 9px 10px;
@@ -142,7 +206,7 @@
       border-radius: 10px;
       font-size: 0.9rem;
       background: #fff;
-      margin-top: 4px;
+      margin-top: 3px;
     }
     textarea { min-height: 80px; resize: vertical; }
 
@@ -173,9 +237,11 @@
       font-weight: 700;
       background: #fef3c7;
       color: #92400e;
+      margin-top: 4px;
     }
     .badge.done { background: #dcfce7; color: #166534; }
     .badge.progress { background: #dbeafe; color: #1e40af; }
+    .badge.head { background: #ede9fe; color: #5b21b6; margin-left: 4px; }
 
     nav.bottom-nav {
       position: fixed;
@@ -242,7 +308,7 @@
       text-align: center;
       color: rgba(255,255,255,0.88);
       font-size: 0.78rem;
-      padding: 10px 8px 4px;
+      padding: 8px 8px 4px;
       line-height: 1.5;
     }
     .muted { font-size: 0.85rem; color: var(--muted); }
@@ -268,23 +334,55 @@
   </header>
 
   <main>
-    <!-- HOME TAB -->
+    <!-- HOME TAB (Upgraded Modern Design) -->
     <section id="tab-home" class="tab-page active">
+      <div class="hero-card">
+        <h2>🙏 ग्राम पंचायत में आपका स्वागत है</h2>
+        <p>पारदर्शिता, विकास और त्वरित सेवा — अब सीधे आपके फ़ोन पर। अपनी पंचायत के कार्य, सूचनाएँ, योजनाएँ और संपर्क एक ही जगह देखें।</p>
+      </div>
+
       <div class="card">
-        <h2>🙏 स्वागत है</h2>
-        <p class="muted">आपकी पंचायत के विकास कार्यों, ग्राम सभा सूचनाओं, सरकारी योजनाओं, वार्ड संपर्कों और शिकायत/सुझाव का आधिकारिक लाइव पोर्टल।</p>
         <div class="stats">
           <div class="stat-box">
+            <div class="ico-sm">📊</div>
             <div class="num" id="statTotalWorks">0</div>
             <div class="lbl">कुल विकास कार्य</div>
           </div>
           <div class="stat-box">
+            <div class="ico-sm">✅</div>
             <div class="num" id="statDoneWorks">0</div>
             <div class="lbl">पूर्ण हुए कार्य</div>
           </div>
           <div class="stat-box">
+            <div class="ico-sm">👥</div>
             <div class="num" id="statVisitors">0</div>
             <div class="lbl">कुल विज़िटर</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>⚡ मुख्य सेवाएं</h2>
+        <div class="tile-grid">
+          <div class="action-tile" onclick="openTab('works')">
+            <span class="t-ico">🏗️</span>
+            <div class="t-title">विकास कार्य</div>
+            <div class="t-sub">वार्ड व फंड के हिसाब से</div>
+          </div>
+          <div class="action-tile" onclick="openTab('complaints')">
+            <span class="t-ico">📝</span>
+            <div class="t-title">शिकायत / सुझाव</div>
+            <div class="t-sub">दर्ज करें और ट्रैक करें</div>
+          </div>
+          <div class="action-tile" onclick="openTab('schemes')">
+            <span class="t-ico">🏛️</span>
+            <div class="t-title">सरकारी पोर्टल</div>
+            <div class="t-sub">e-GramSwaraj, VB-G RAM G</div>
+          </div>
+          <div class="action-tile" onclick="openTab('contacts')">
+            <span class="t-ico">📞</span>
+            <div class="t-title">आपातकालीन / संपर्क</div>
+            <div class="t-sub">108, 112 व वार्ड नंबर</div>
           </div>
         </div>
       </div>
@@ -294,22 +392,48 @@
         <div id="homeNoticesList"><p class="muted">अभी कोई सूचना नहीं है।</p></div>
       </div>
 
-      <div class="card">
-        <h2>⚡ त्वरित सेवाएं</h2>
-        <button class="btn btn-primary" onclick="openTab('works')">विकास कार्य देखें</button>
-        <button class="btn btn-accent" onclick="openTab('complaints')">शिकायत / सुझाव भेजें</button>
-      </div>
-
       <div class="footer-info">
         ग्राम पंचायत घाट कुम्हाला | विकास खंड कंडाघाट, जिला सोलन (हि.प्र.)<br>
         Developed by: रणजीत कुमार (उप-प्रधान)
       </div>
     </section>
 
-    <!-- WORKS TAB -->
+    <!-- WORKS TAB (With Ward-wise & Head-wise Filter + Summary) -->
     <section id="tab-works" class="tab-page">
       <div class="card">
         <h2>🏗️ पंचायत विकास कार्य</h2>
+        <div class="filter-row">
+          <div>
+            <label style="margin-top:0;">वार्ड चुनें</label>
+            <select id="filterWard" onchange="renderFilteredWorks()">
+              <option value="ALL">सभी वार्ड</option>
+              <option value="वार्ड 1">वार्ड 1</option>
+              <option value="वार्ड 2">वार्ड 2</option>
+              <option value="वार्ड 3">वार्ड 3</option>
+              <option value="वार्ड 4">वार्ड 4</option>
+              <option value="वार्ड 5">वार्ड 5</option>
+              <option value="सामान्य / सभी">सामान्य / सभी</option>
+            </select>
+          </div>
+          <div>
+            <label style="margin-top:0;">फंड / हेड चुनें</label>
+            <select id="filterHead" onchange="renderFilteredWorks()">
+              <option value="ALL">सभी हेड</option>
+              <option value="VB-G RAM G">VB-G RAM G</option>
+              <option value="15th Finance Commission">15th Finance (XV FC)</option>
+              <option value="State Finance Commission">State Finance (SFC)</option>
+              <option value="MPLAD / MLALAD">MPLAD / MLALAD</option>
+              <option value="अन्य">अन्य / पंचायत फंड</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="summary-strip" id="worksFilterSummary">
+          <span>कुल: 0</span>
+          <span>चालू/स्वीकृत: 0</span>
+          <span>पूर्ण: 0</span>
+        </div>
+
         <div id="worksList"><p class="muted">डेटा लोड हो रहा है...</p></div>
       </div>
     </section>
@@ -426,12 +550,29 @@
           <div id="adminNoticesList" class="small" style="margin-top:8px;"></div>
         </div>
 
-        <!-- WORKS (Full Add, Edit, Status Change & Delete) -->
+        <!-- WORKS (With Head/Fund + Ward + Full Edit & Delete) -->
         <div class="admin-section">
           <h3>🏗️ नया विकास कार्य जोड़ें / एडिट करें</h3>
           <input type="text" id="newWorkTitle" placeholder="कार्य का नाम" />
           <input type="text" id="newWorkBudget" placeholder="बजट / राशि (जैसे: ₹50,000)" />
-          <input type="text" id="newWorkWard" placeholder="वार्ड / स्थान (वैकल्पिक)" />
+          <label>वार्ड चुनें</label>
+          <select id="newWorkWard">
+            <option value="वार्ड 1">वार्ड 1</option>
+            <option value="वार्ड 2">वार्ड 2</option>
+            <option value="वार्ड 3">वार्ड 3</option>
+            <option value="वार्ड 4">वार्ड 4</option>
+            <option value="वार्ड 5">वार्ड 5</option>
+            <option value="सामान्य / सभी">सामान्य / सभी</option>
+          </select>
+          <label>फंड / हेड चुनें</label>
+          <select id="newWorkHead">
+            <option value="VB-G RAM G">VB-G RAM G</option>
+            <option value="15th Finance Commission">15th Finance Commission</option>
+            <option value="State Finance Commission">State Finance Commission</option>
+            <option value="MPLAD / MLALAD">MPLAD / MLALAD</option>
+            <option value="अन्य">अन्य</option>
+          </select>
+          <label>स्थिति (Status)</label>
           <select id="newWorkStatus">
             <option value="स्वीकृत">स्वीकृत</option>
             <option value="चालू">चालू</option>
@@ -493,6 +634,7 @@
     const auth = getAuth(app);
 
     const WHATSAPP_NUMBER = "918219041518";
+    let ALL_WORKS_CACHE = [];
 
     const DEFAULT_CONTACTS = [
       { id: "c1", order: 1, name: "प्रधान (Pradhan)", role: "ग्राम पंचायत घाट कुम्हाला", phone: "" },
@@ -509,12 +651,29 @@
       { id: "c12", order: 12, name: "Lineman (HPSEBL)", role: "बिजली विभाग", phone: "" }
     ];
 
-    window.openTab = (name) => {
+    // Tab switching + Phone Back Button support
+    window.openTab = (name, fromBack = false) => {
       document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('nav.bottom-nav button').forEach(b => b.classList.remove('active'));
       document.getElementById('tab-' + name).classList.add('active');
       document.querySelector(`nav.bottom-nav button[data-tab="${name}"]`).classList.add('active');
+      if (!fromBack) {
+        history.pushState({ tab: name }, "", "#" + name);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
     };
+
+    history.replaceState({ tab: "home" }, "", "#home");
+
+    window.addEventListener("popstate", (e) => {
+      const adminModal = document.getElementById("adminModal");
+      if (adminModal && adminModal.classList.contains("open")) {
+        adminModal.classList.remove("open");
+        return;
+      }
+      const targetTab = (e.state && e.state.tab) ? e.state.tab : "home";
+      window.openTab(targetTab, true);
+    });
 
     // 1. Live Visitor Counter
     async function handleVisitorCount() {
@@ -567,7 +726,50 @@
       });
     }
 
-    // 3. Notices & Works (Public)
+    // 3. Notices & Works (with Ward + Head Filter)
+    window.renderFilteredWorks = () => {
+      const wardF = document.getElementById("filterWard").value;
+      const headF = document.getElementById("filterHead").value;
+      const wDiv = document.getElementById("worksList");
+
+      const filtered = ALL_WORKS_CACHE.filter(w => {
+        const wWard = (w.ward || "सामान्य / सभी").trim();
+        const wHead = (w.head || "अन्य").trim();
+        const matchWard = (wardF === "ALL") || (wWard === wardF);
+        const matchHead = (headF === "ALL") || (wHead === headF);
+        return matchWard && matchHead;
+      });
+
+      const total = filtered.length;
+      const done = filtered.filter(w => w.status === "पूर्ण").length;
+      const ongoing = total - done;
+
+      document.getElementById("worksFilterSummary").innerHTML = `
+        <span>कुल: ${total}</span>
+        <span>चालू/स्वीकृत: ${ongoing}</span>
+        <span>पूर्ण: ${done}</span>
+      `;
+
+      if (filtered.length === 0) {
+        wDiv.innerHTML = `<p class="muted">इस फ़िल्टर के लिए अभी कोई विकास कार्य नहीं है।</p>`;
+        return;
+      }
+
+      wDiv.innerHTML = "";
+      filtered.forEach(w => {
+        const badgeClass = w.status === "पूर्ण" ? "done" : (w.status === "चालू" ? "progress" : "");
+        wDiv.innerHTML += `<div class="work-item">
+          <strong>${w.title}</strong><br>
+          <span class="badge ${badgeClass}">${w.status}</span>
+          ${w.head ? `<span class="badge head">🏛️ ${w.head}</span>` : ""}
+          <div class="small" style="margin-top:5px;">
+            ${w.ward ? `📍 ${w.ward}` : ""}
+            ${w.budget ? ` &nbsp;•&nbsp; 💰 ${w.budget}` : ""}
+          </div>
+        </div>`;
+      });
+    };
+
     async function loadPublicData() {
       try {
         const nSnap = await getDocs(collection(db, "notices"));
@@ -583,27 +785,17 @@
         }
 
         const wSnap = await getDocs(collection(db, "works"));
-        const wDiv = document.getElementById("worksList");
+        ALL_WORKS_CACHE = [];
         let total = 0, done = 0;
-        if (wSnap.empty) {
-          wDiv.innerHTML = `<p class="muted">अभी कोई विकास कार्य नहीं जोड़ा गया है।</p>`;
-        } else {
-          wDiv.innerHTML = "";
-          wSnap.forEach(d => {
-            const w = d.data();
-            total++;
-            if (w.status === "पूर्ण") done++;
-            const badgeClass = w.status === "पूर्ण" ? "done" : (w.status === "चालू" ? "progress" : "");
-            wDiv.innerHTML += `<div class="work-item">
-              <strong>${w.title}</strong><br>
-              <span class="badge ${badgeClass}">${w.status}</span>
-              ${w.budget ? `<span class="small" style="margin-left:8px;">💰 ${w.budget}</span>` : ""}
-              ${w.ward ? `<span class="small" style="margin-left:8px;">📍 ${w.ward}</span>` : ""}
-            </div>`;
-          });
-        }
+        wSnap.forEach(d => {
+          const w = { id: d.id, ...d.data() };
+          ALL_WORKS_CACHE.push(w);
+          total++;
+          if (w.status === "पूर्ण") done++;
+        });
         document.getElementById("statTotalWorks").textContent = total;
         document.getElementById("statDoneWorks").textContent = done;
+        window.renderFilteredWorks();
       } catch (e) {
         console.log("Load error:", e);
       }
@@ -673,7 +865,7 @@
       }
     };
 
-    // 6. Hidden Admin Trigger
+    // 6. Hidden Admin Trigger (5 taps) + Back Button support
     let tapCount = 0, tapTimer;
     document.getElementById("appHeader").addEventListener("click", () => {
       tapCount++;
@@ -682,9 +874,13 @@
       if (tapCount >= 5) {
         tapCount = 0;
         document.getElementById("adminModal").classList.add("open");
+        history.pushState({ modal: "admin" }, "", "#admin");
       }
     });
-    window.closeAdmin = () => document.getElementById("adminModal").classList.remove("open");
+    window.closeAdmin = () => {
+      document.getElementById("adminModal").classList.remove("open");
+      if (location.hash === "#admin") history.back();
+    };
 
     window.adminLogin = async () => {
       const email = document.getElementById("adminEmail").value;
@@ -740,17 +936,17 @@
       loadAdminNotices();
     };
 
-    // Admin: Works (Add, Full Edit, Status Change, Delete)
+    // Admin: Works (Add, Full Edit with Head & Ward, Status Change, Delete)
     window.addWork = async () => {
       const title = document.getElementById("newWorkTitle").value.trim();
       const budget = document.getElementById("newWorkBudget").value.trim();
-      const ward = document.getElementById("newWorkWard").value.trim();
+      const ward = document.getElementById("newWorkWard").value;
+      const head = document.getElementById("newWorkHead").value;
       const status = document.getElementById("newWorkStatus").value;
       if (!title) return;
-      await addDoc(collection(db, "works"), { title, budget, ward, status });
+      await addDoc(collection(db, "works"), { title, budget, ward, head, status });
       document.getElementById("newWorkTitle").value = "";
       document.getElementById("newWorkBudget").value = "";
-      document.getElementById("newWorkWard").value = "";
       loadPublicData();
       loadAdminWorks();
       alert("विकास कार्य जुड़ गया!");
@@ -768,12 +964,27 @@
         const w = d.data();
         const title = (w.title || "").replace(/"/g, '&quot;');
         const budget = (w.budget || "").replace(/"/g, '&quot;');
-        const ward = (w.ward || "").replace(/"/g, '&quot;');
+        const curWard = w.ward || "सामान्य / सभी";
+        const curHead = w.head || "अन्य";
         div.innerHTML += `
           <div class="admin-contact-box">
             <input type="text" id="wtitle-${d.id}" value="${title}" placeholder="कार्य का नाम" />
             <input type="text" id="wbudget-${d.id}" value="${budget}" placeholder="बजट (₹)" />
-            <input type="text" id="wward-${d.id}" value="${ward}" placeholder="वार्ड / स्थान" />
+            <select id="wward-${d.id}">
+              <option value="वार्ड 1" ${curWard === 'वार्ड 1' ? 'selected' : ''}>वार्ड 1</option>
+              <option value="वार्ड 2" ${curWard === 'वार्ड 2' ? 'selected' : ''}>वार्ड 2</option>
+              <option value="वार्ड 3" ${curWard === 'वार्ड 3' ? 'selected' : ''}>वार्ड 3</option>
+              <option value="वार्ड 4" ${curWard === 'वार्ड 4' ? 'selected' : ''}>वार्ड 4</option>
+              <option value="वार्ड 5" ${curWard === 'वार्ड 5' ? 'selected' : ''}>वार्ड 5</option>
+              <option value="सामान्य / सभी" ${curWard === 'सामान्य / सभी' ? 'selected' : ''}>सामान्य / सभी</option>
+            </select>
+            <select id="whead-${d.id}">
+              <option value="VB-G RAM G" ${curHead === 'VB-G RAM G' ? 'selected' : ''}>VB-G RAM G</option>
+              <option value="15th Finance Commission" ${curHead === '15th Finance Commission' ? 'selected' : ''}>15th Finance Commission</option>
+              <option value="State Finance Commission" ${curHead === 'State Finance Commission' ? 'selected' : ''}>State Finance Commission</option>
+              <option value="MPLAD / MLALAD" ${curHead === 'MPLAD / MLALAD' ? 'selected' : ''}>MPLAD / MLALAD</option>
+              <option value="अन्य" ${curHead === 'अन्य' ? 'selected' : ''}>अन्य</option>
+            </select>
             <select id="wstatus-${d.id}">
               <option value="स्वीकृत" ${w.status === 'स्वीकृत' ? 'selected' : ''}>स्वीकृत</option>
               <option value="चालू" ${w.status === 'चालू' ? 'selected' : ''}>चालू</option>
@@ -788,10 +999,11 @@
     window.saveWorkEdit = async (id) => {
       const title = document.getElementById(`wtitle-${id}`).value.trim();
       const budget = document.getElementById(`wbudget-${id}`).value.trim();
-      const ward = document.getElementById(`wward-${id}`).value.trim();
+      const ward = document.getElementById(`wward-${id}`).value;
+      const head = document.getElementById(`whead-${id}`).value;
       const status = document.getElementById(`wstatus-${id}`).value;
       if (!title) { alert("कार्य का नाम खाली नहीं छोड़ सकते।"); return; }
-      await updateDoc(doc(db, "works", id), { title, budget, ward, status });
+      await updateDoc(doc(db, "works", id), { title, budget, ward, head, status });
       loadPublicData();
       loadAdminWorks();
       alert("कार्य अपडेट हो गया!");
