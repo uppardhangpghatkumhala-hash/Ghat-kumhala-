@@ -103,7 +103,7 @@
       margin-bottom: 8px;
     }
     .work-item { border-left-color: var(--accent); }
-    .contact-item { border-left-color: var(--primary); display: flex; justify-content: space-between; align-items: center; }
+    .contact-item { border-left-color: var(--primary); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 
     label { display: block; font-size: 0.85rem; font-weight: 600; margin: 10px 0 4px; color: var(--primary-dark); }
     input, select, textarea {
@@ -317,8 +317,43 @@
         <h2>📞 पंचायत एवं वार्ड संपर्क</h2>
         <div id="contactsList">
           <div class="contact-item">
-            <div><strong>रणजीत कुमार</strong><div class="small">उप-प्रधान, ग्राम पंचायत घाट कुम्हाला</div></div>
+            <div><strong>प्रधान (Pradhan)</strong><div class="small">ग्राम पंचायत घाट कुम्हाला</div></div>
+            <a class="btn btn-accent" style="width:auto;margin:0;padding:8px 12px;" href="tel:98XXXXXXXX">कॉल करें</a>
+          </div>
+
+          <div class="contact-item">
+            <div><strong>रणजीत कुमार</strong><div class="small">उप-प्रधान / डेवलपर, ग्राम पंचायत घाट कुम्हाला</div></div>
             <a class="btn btn-accent" style="width:auto;margin:0;padding:8px 12px;" href="tel:8219041518">कॉल करें</a>
+          </div>
+
+          <div class="contact-item">
+            <div><strong>पंचायत सचिव (Secretary)</strong><div class="small">ग्राम पंचायत घाट कुम्हाला</div></div>
+            <a class="btn btn-accent" style="width:auto;margin:0;padding:8px 12px;" href="tel:98XXXXXXXX">कॉल करें</a>
+          </div>
+
+          <div class="contact-item">
+            <div><strong>वार्ड सदस्य - वार्ड 1</strong><div class="small">वार्ड 1, घाट कुम्हाला</div></div>
+            <a class="btn btn-accent" style="width:auto;margin:0;padding:8px 12px;" href="tel:98XXXXXXXX">कॉल करें</a>
+          </div>
+
+          <div class="contact-item">
+            <div><strong>वार्ड सदस्य - वार्ड 2</strong><div class="small">वार्ड 2, घाट कुम्हाला</div></div>
+            <a class="btn btn-accent" style="width:auto;margin:0;padding:8px 12px;" href="tel:98XXXXXXXX">कॉल करें</a>
+          </div>
+
+          <div class="contact-item">
+            <div><strong>वार्ड सदस्य - वार्ड 3</strong><div class="small">वार्ड 3, घाट कुम्हाला</div></div>
+            <a class="btn btn-accent" style="width:auto;margin:0;padding:8px 12px;" href="tel:98XXXXXXXX">कॉल करें</a>
+          </div>
+
+          <div class="contact-item">
+            <div><strong>वार्ड सदस्य - वार्ड 4</strong><div class="small">वार्ड 4, घाट कुम्हाला</div></div>
+            <a class="btn btn-accent" style="width:auto;margin:0;padding:8px 12px;" href="tel:98XXXXXXXX">कॉल करें</a>
+          </div>
+
+          <div class="contact-item">
+            <div><strong>वार्ड सदस्य - वार्ड 5</strong><div class="small">वार्ड 5, घाट कुम्हाला</div></div>
+            <a class="btn btn-accent" style="width:auto;margin:0;padding:8px 12px;" href="tel:98XXXXXXXX">कॉल करें</a>
           </div>
         </div>
       </div>
@@ -372,7 +407,7 @@
     </div>
   </div>
 
-  <!-- Firebase SDK (No Storage Required - 100% Free Spark Plan) -->
+  <!-- Firebase SDK (No Storage Required - Free Spark Plan) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
@@ -541,4 +576,55 @@
     };
     window.adminLogout = () => signOut(auth);
 
-    onAuthStateChanged(
+    onAuthStateChanged(auth, (user) => {
+      document.getElementById("adminLoginBox").style.display = user ? "none" : "block";
+      document.getElementById("adminPanelBox").style.display = user ? "block" : "none";
+      if (user) loadAdminComplaints();
+    });
+
+    window.addNotice = async () => {
+      const text = document.getElementById("newNoticeText").value.trim();
+      if (!text) return;
+      await addDoc(collection(db, "notices"), { text });
+      document.getElementById("newNoticeText").value = "";
+      loadPublicData();
+      alert("सूचना जुड़ गई!");
+    };
+
+    window.addWork = async () => {
+      const title = document.getElementById("newWorkTitle").value.trim();
+      const status = document.getElementById("newWorkStatus").value;
+      if (!title) return;
+      await addDoc(collection(db, "works"), { title, status });
+      document.getElementById("newWorkTitle").value = "";
+      loadPublicData();
+      alert("विकास कार्य जुड़ गया!");
+    };
+
+    async function loadAdminComplaints() {
+      const snap = await getDocs(collection(db, "complaints"));
+      const div = document.getElementById("adminComplaintsList");
+      div.innerHTML = "";
+      snap.forEach(d => {
+        const c = d.data();
+        div.innerHTML += `<div class="notice-item">
+          <strong>${c.trackId}</strong> (${c.ward}) - ${c.name}<br>
+          ${c.text}<br>
+          <button onclick="updateStatus('${d.id}','In Progress')">चालू करें</button>
+          <button onclick="updateStatus('${d.id}','Resolved')">पूर्ण करें</button>
+        </div>`;
+      });
+    }
+
+    window.updateStatus = async (docId, newStatus) => {
+      await updateDoc(doc(db, "complaints", docId), { status: newStatus });
+      loadAdminComplaints();
+      alert("स्थिति अपडेट हो गई: " + newStatus);
+    };
+
+    // Start
+    handleVisitorCount();
+    loadPublicData();
+  </script>
+</body>
+</html>
