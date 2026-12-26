@@ -17,25 +17,28 @@
       --border: #d4e8df;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    html { scroll-behavior: smooth; }
     body {
-      background: linear-gradient(180deg, #0b6e4f 0%, #0d7a58 40%, #0a5f45 100%);
+      background: linear-gradient(180deg, #0b6e4f 0%, #0d7a58 35%, #0a5f45 100%);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 85px;
+      width: 100%;
+      overflow-x: hidden;
+      padding-bottom: 24px;
     }
     header {
-      background: rgba(7, 79, 56, 0.94);
+      background: rgba(7, 79, 56, 0.96);
       color: #fff;
       text-align: center;
-      padding: 16px 14px 12px;
+      padding: 16px 12px 12px;
       position: sticky;
       top: 0;
       z-index: 50;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.22);
       user-select: none;
       cursor: pointer;
     }
-    header h1 { font-size: 1.32rem; margin-bottom: 3px; }
+    header h1 { font-size: 1.35rem; margin-bottom: 3px; }
     header p { font-size: 0.84rem; opacity: 0.92; }
     .live-badge {
       display: inline-block;
@@ -50,11 +53,14 @@
       background: #4ade80; border-radius: 50%; margin-right: 5px;
     }
 
-    main { max-width: 680px; margin: 0 auto; padding: 14px; }
-    .tab-page { display: none; }
-    .tab-page.active { display: block; }
+    main {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px;
+    }
 
-    /* New Hero Welcome Card */
+    /* Hero Welcome Banner */
     .hero-card {
       background: linear-gradient(135deg, #074f38 0%, #0f8a62 100%);
       color: #fff;
@@ -66,7 +72,7 @@
       border: 1px solid rgba(255,255,255,0.18);
     }
     .hero-card h2 { font-size: 1.15rem; margin-bottom: 6px; color: #fff; }
-    .hero-card p { font-size: 0.84rem; opacity: 0.92; line-height: 1.45; }
+    .hero-card p { font-size: 0.85rem; opacity: 0.94; line-height: 1.45; }
 
     .card {
       background: var(--card);
@@ -75,8 +81,16 @@
       margin-bottom: 14px;
       box-shadow: 0 6px 18px rgba(0,0,0,0.12);
     }
-    .card h2 { font-size: 1.08rem; margin-bottom: 10px; color: var(--primary-dark); }
+    .card h2 {
+      font-size: 1.08rem;
+      margin-bottom: 10px;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
 
+    /* Stats */
     .stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -86,34 +100,65 @@
       background: #e6f7ef;
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 10px 6px;
+      padding: 12px 6px;
       text-align: center;
     }
-    .stat-box .ico-sm { font-size: 1.1rem; margin-bottom: 2px; }
-    .stat-box .num { font-size: 1.4rem; font-weight: 800; color: var(--primary-dark); }
+    .stat-box .ico-sm { font-size: 1.15rem; margin-bottom: 2px; }
+    .stat-box .num { font-size: 1.45rem; font-weight: 800; color: var(--primary-dark); }
     .stat-box .lbl { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
 
-    /* 2x2 Quick Action Tiles */
-    .tile-grid {
+    /* Sarkari Portal App Icons Grid (Full Home Screen) */
+    .app-icon-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 10px;
     }
-    .action-tile {
+    @media (max-width: 520px) {
+      .app-icon-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .app-icon-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      text-decoration: none;
+      padding: 14px 8px;
+      border-radius: 16px;
       background: #f0faf5;
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 10px;
-      text-align: center;
-      cursor: pointer;
-      transition: transform 0.1s ease;
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
-    .action-tile:active { transform: scale(0.97); }
-    .action-tile .t-ico { font-size: 1.65rem; display: block; margin-bottom: 6px; }
-    .action-tile .t-title { font-size: 0.9rem; font-weight: 700; color: var(--primary-dark); }
-    .action-tile .t-sub { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+    .app-icon-tile:active { transform: scale(0.96); }
+    .app-icon-circle {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      margin-bottom: 8px;
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    }
+    .ico-egram { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+    .ico-meri { background: linear-gradient(135deg, #059669, #047857); }
+    .ico-vbramg { background: linear-gradient(135deg, #d97706, #b45309); }
+    .ico-edist { background: linear-gradient(135deg, #7c3aed, #6d28d9); }
+    .app-icon-sub {
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 2px;
+    }
 
-    /* Highlight Notice Strip */
+    /* Notices, Works & Contacts */
     .notice-item {
       background: #fffbeb;
       border-left: 4px solid #f59e0b;
@@ -129,9 +174,26 @@
       border-radius: 8px;
       margin-bottom: 8px;
     }
-    .contact-item { border-left-color: var(--primary); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .contact-item {
+      border-left-color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
 
-    /* Filters & Summary in Works Tab */
+    /* Contacts grid on wider screens */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    @media (min-width: 680px) {
+      .contacts-grid { grid-template-columns: repeat(2, 1fr); }
+      .contacts-grid .contact-item { margin-bottom: 0; }
+    }
+
+    /* Filters & Summary in Works Section */
     .filter-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -142,14 +204,61 @@
       background: #e6f7ef;
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 0.82rem;
+      padding: 9px 10px;
+      font-size: 0.84rem;
       color: var(--primary-dark);
       margin-bottom: 12px;
       display: flex;
       justify-content: space-around;
       text-align: center;
       font-weight: 700;
+    }
+
+    .helpline-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 520px) {
+      .helpline-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .helpline-btn {
+      display: block;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      padding: 12px 8px;
+      border-radius: 14px;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+    .helpline-btn span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #7f1d1d;
+      margin-top: 2px;
+    }
+
+    /* Quick Jump Pills (clean horizontal, NOT a 3-line menu) */
+    .quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .quick-pills a {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.22);
     }
 
     .btn {
@@ -179,25 +288,6 @@
     .btn-danger { background: #dc2626; color: #fff; }
     .btn-outline { background: #eef7f3; color: var(--primary-dark); border: 1px solid var(--border); }
 
-    .helpline-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-    .helpline-btn {
-      display: block;
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      color: #991b1b;
-      padding: 10px 8px;
-      border-radius: 12px;
-      text-align: center;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.88rem;
-    }
-    .helpline-btn span { display: block; font-size: 0.72rem; font-weight: 500; color: #7f1d1d; margin-top: 2px; }
-
     label { display: block; font-size: 0.84rem; font-weight: 600; margin: 10px 0 3px; color: var(--primary-dark); }
     input, select, textarea {
       width: 100%;
@@ -209,25 +299,6 @@
       margin-top: 3px;
     }
     textarea { min-height: 80px; resize: vertical; }
-
-    .portal-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-    }
-    .portal-link {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 14px;
-      background: #f0faf5;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      color: var(--primary-dark);
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.92rem;
-    }
 
     .badge {
       display: inline-block;
@@ -243,32 +314,10 @@
     .badge.progress { background: #dbeafe; color: #1e40af; }
     .badge.head { background: #ede9fe; color: #5b21b6; margin-left: 4px; }
 
-    nav.bottom-nav {
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      background: #ffffff;
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      z-index: 60;
-      box-shadow: 0 -2px 10px rgba(0,0,0,0.08);
-    }
-    nav.bottom-nav button {
-      background: none;
-      border: none;
-      padding: 8px 4px 10px;
-      font-size: 0.72rem;
-      color: var(--muted);
-      font-weight: 600;
-      cursor: pointer;
-    }
-    nav.bottom-nav button.active { color: var(--primary-dark); }
-    nav.bottom-nav .ico { display: block; font-size: 1.2rem; margin-bottom: 2px; }
-
     .modal-bg {
       display: none;
       position: fixed; inset: 0;
-      background: rgba(0,0,0,0.55);
+      background: rgba(0,0,0,0.58);
       z-index: 100;
       align-items: center;
       justify-content: center;
@@ -278,7 +327,7 @@
     .modal {
       background: #fff;
       width: 100%;
-      max-width: 500px;
+      max-width: 520px;
       max-height: 90vh;
       overflow-y: auto;
       border-radius: 16px;
@@ -306,10 +355,10 @@
     }
     .footer-info {
       text-align: center;
-      color: rgba(255,255,255,0.88);
-      font-size: 0.78rem;
-      padding: 8px 8px 4px;
-      line-height: 1.5;
+      color: rgba(255,255,255,0.9);
+      font-size: 0.8rem;
+      padding: 12px 8px 4px;
+      line-height: 1.55;
     }
     .muted { font-size: 0.85rem; color: var(--muted); }
     .small { font-size: 0.78rem; color: var(--muted); }
@@ -334,198 +383,171 @@
   </header>
 
   <main>
-    <!-- HOME TAB (Upgraded Modern Design) -->
-    <section id="tab-home" class="tab-page active">
-      <div class="hero-card">
-        <h2>🙏 ग्राम पंचायत में आपका स्वागत है</h2>
-        <p>पारदर्शिता, विकास और त्वरित सेवा — अब सीधे आपके फ़ोन पर। अपनी पंचायत के कार्य, सूचनाएँ, योजनाएँ और संपर्क एक ही जगह देखें।</p>
-      </div>
+    <!-- Hero Welcome Card -->
+    <div class="hero-card">
+      <h2>🙏 ग्राम पंचायत में आपका स्वागत है</h2>
+      <p>पारदर्शिता, विकास और त्वरित सेवा — अब सब कुछ सीधे आपकी होम स्क्रीन पर।</p>
+    </div>
 
-      <div class="card">
-        <div class="stats">
-          <div class="stat-box">
-            <div class="ico-sm">📊</div>
-            <div class="num" id="statTotalWorks">0</div>
-            <div class="lbl">कुल विकास कार्य</div>
-          </div>
-          <div class="stat-box">
-            <div class="ico-sm">✅</div>
-            <div class="num" id="statDoneWorks">0</div>
-            <div class="lbl">पूर्ण हुए कार्य</div>
-          </div>
-          <div class="stat-box">
-            <div class="ico-sm">👥</div>
-            <div class="num" id="statVisitors">0</div>
-            <div class="lbl">कुल विज़िटर</div>
-          </div>
+    <!-- Quick Jump Pills (No 3-line menu) -->
+    <div class="quick-pills">
+      <a href="#sec-portals">🏛️ सरकारी पोर्टल</a>
+      <a href="#sec-works">🏗️ विकास कार्य</a>
+      <a href="#sec-complaints">📝 शिकायत</a>
+      <a href="#sec-contacts">📞 संपर्क / 108</a>
+    </div>
+
+    <!-- Live Stats -->
+    <div class="card">
+      <div class="stats">
+        <div class="stat-box">
+          <div class="ico-sm">📊</div>
+          <div class="num" id="statTotalWorks">0</div>
+          <div class="lbl">कुल विकास कार्य</div>
+        </div>
+        <div class="stat-box">
+          <div class="ico-sm">✅</div>
+          <div class="num" id="statDoneWorks">0</div>
+          <div class="lbl">पूर्ण हुए कार्य</div>
+        </div>
+        <div class="stat-box">
+          <div class="ico-sm">👥</div>
+          <div class="num" id="statVisitors">0</div>
+          <div class="lbl">कुल विज़िटर</div>
         </div>
       </div>
+    </div>
 
-      <div class="card">
-        <h2>⚡ मुख्य सेवाएं</h2>
-        <div class="tile-grid">
-          <div class="action-tile" onclick="openTab('works')">
-            <span class="t-ico">🏗️</span>
-            <div class="t-title">विकास कार्य</div>
-            <div class="t-sub">वार्ड व फंड के हिसाब से</div>
-          </div>
-          <div class="action-tile" onclick="openTab('complaints')">
-            <span class="t-ico">📝</span>
-            <div class="t-title">शिकायत / सुझाव</div>
-            <div class="t-sub">दर्ज करें और ट्रैक करें</div>
-          </div>
-          <div class="action-tile" onclick="openTab('schemes')">
-            <span class="t-ico">🏛️</span>
-            <div class="t-title">सरकारी पोर्टल</div>
-            <div class="t-sub">e-GramSwaraj, VB-G RAM G</div>
-          </div>
-          <div class="action-tile" onclick="openTab('contacts')">
-            <span class="t-ico">📞</span>
-            <div class="t-title">आपातकालीन / संपर्क</div>
-            <div class="t-sub">108, 112 व वार्ड नंबर</div>
-          </div>
-        </div>
+    <!-- SARKARI PORTAL APP ICONS (All separate icons right on Home Screen) -->
+    <div class="card" id="sec-portals">
+      <h2>🏛️ सरकारी पोर्टल (सीधे खोलें)</h2>
+      <div class="app-icon-grid">
+        <a class="app-icon-tile" href="https://egramswaraj.gov.in/" target="_blank">
+          <div class="app-icon-circle ico-egram">📊</div>
+          <div>e-GramSwaraj</div>
+          <div class="app-icon-sub">फंड व कार्य रिकॉर्ड</div>
+        </a>
+        <a class="app-icon-tile" href="https://meripanchayat.gov.in/" target="_blank">
+          <div class="app-icon-circle ico-meri">📱</div>
+          <div>मेरी पंचायत</div>
+          <div class="app-icon-sub">Meri Panchayat</div>
+        </a>
+        <a class="app-icon-tile" href="https://vbgramg.dord.gov.in/vbgramg/home.aspx" target="_blank">
+          <div class="app-icon-circle ico-vbramg">👷</div>
+          <div>VB-G RAM G</div>
+          <div class="app-icon-sub">मस्टर रोल / योजना</div>
+        </a>
+        <a class="app-icon-tile" href="https://edistrict.hp.gov.in/" target="_blank">
+          <div class="app-icon-circle ico-edist">📄</div>
+          <div>e-District HP</div>
+          <div class="app-icon-sub">प्रमाण पत्र सेवाएं</div>
+        </a>
       </div>
+    </div>
 
-      <div class="card">
-        <h2>📢 ताज़ा सूचना एवं ग्राम सभा</h2>
-        <div id="homeNoticesList"><p class="muted">अभी कोई सूचना नहीं है।</p></div>
-      </div>
+    <!-- Notices -->
+    <div class="card" id="sec-notices">
+      <h2>📢 ताज़ा सूचना एवं ग्राम सभा</h2>
+      <div id="homeNoticesList"><p class="muted">अभी कोई सूचना नहीं है।</p></div>
+    </div>
 
-      <div class="footer-info">
-        ग्राम पंचायत घाट कुम्हाला | विकास खंड कंडाघाट, जिला सोलन (हि.प्र.)<br>
-        Developed by: रणजीत कुमार (उप-प्रधान)
-      </div>
-    </section>
-
-    <!-- WORKS TAB (With Ward-wise & Head-wise Filter + Summary) -->
-    <section id="tab-works" class="tab-page">
-      <div class="card">
-        <h2>🏗️ पंचायत विकास कार्य</h2>
-        <div class="filter-row">
-          <div>
-            <label style="margin-top:0;">वार्ड चुनें</label>
-            <select id="filterWard" onchange="renderFilteredWorks()">
-              <option value="ALL">सभी वार्ड</option>
-              <option value="वार्ड 1">वार्ड 1</option>
-              <option value="वार्ड 2">वार्ड 2</option>
-              <option value="वार्ड 3">वार्ड 3</option>
-              <option value="वार्ड 4">वार्ड 4</option>
-              <option value="वार्ड 5">वार्ड 5</option>
-              <option value="सामान्य / सभी">सामान्य / सभी</option>
-            </select>
-          </div>
-          <div>
-            <label style="margin-top:0;">फंड / हेड चुनें</label>
-            <select id="filterHead" onchange="renderFilteredWorks()">
-              <option value="ALL">सभी हेड</option>
-              <option value="VB-G RAM G">VB-G RAM G</option>
-              <option value="15th Finance Commission">15th Finance (XV FC)</option>
-              <option value="State Finance Commission">State Finance (SFC)</option>
-              <option value="MPLAD / MLALAD">MPLAD / MLALAD</option>
-              <option value="अन्य">अन्य / पंचायत फंड</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="summary-strip" id="worksFilterSummary">
-          <span>कुल: 0</span>
-          <span>चालू/स्वीकृत: 0</span>
-          <span>पूर्ण: 0</span>
-        </div>
-
-        <div id="worksList"><p class="muted">डेटा लोड हो रहा है...</p></div>
-      </div>
-    </section>
-
-    <!-- SCHEMES & GOVT PORTALS TAB -->
-    <section id="tab-schemes" class="tab-page">
-      <div class="card">
-        <h2>🏛️ सरकारी पोर्टल (सीधा लिंक)</h2>
-        <p class="muted" style="margin-bottom:10px;">पंचायत के आधिकारिक रिकॉर्ड, फंड और मस्टर रोल देखने के लिए नीचे क्लिक करें:</p>
-        <div class="portal-grid">
-          <a class="portal-link" href="https://egramswaraj.gov.in/" target="_blank">
-            <span>📊 e-GramSwaraj पोर्टल</span><span>खोलें ↗</span>
-          </a>
-          <a class="portal-link" href="https://meripanchayat.gov.in/" target="_blank">
-            <span>📱 मेरी पंचायत (Meri Panchayat)</span><span>खोलें ↗</span>
-          </a>
-          <a class="portal-link" href="https://vbgramg.dord.gov.in/vbgramg/home.aspx" target="_blank">
-            <span>👷 VB-G RAM G / MGNREGA</span><span>खोलें ↗</span>
-          </a>
-          <a class="portal-link" href="https://edistrict.hp.gov.in/" target="_blank">
-            <span>📄 e-District HP (प्रमाण पत्र)</span><span>खोलें ↗</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- COMPLAINTS TAB -->
-    <section id="tab-complaints" class="tab-page">
-      <div class="card">
-        <h2>📝 शिकायत / सुझाव दर्ज करें</h2>
-        <form id="complaintForm">
-          <label>आपका नाम *</label>
-          <input type="text" id="compName" required placeholder="पूरा नाम लिखें" />
-
-          <label>मोबाइल नंबर *</label>
-          <input type="tel" id="compPhone" required placeholder="10 अंकों का नंबर" />
-
-          <label>वार्ड चुनें *</label>
-          <select id="compWard">
-            <option>वार्ड 1</option><option>वार्ड 2</option><option>वार्ड 3</option>
-            <option>वार्ड 4</option><option>वार्ड 5</option>
+    <!-- Development Works (Ward-wise & Head-wise Filter + Summary) -->
+    <div class="card" id="sec-works">
+      <h2>🏗️ पंचायत विकास कार्य</h2>
+      <div class="filter-row">
+        <div>
+          <label style="margin-top:0;">वार्ड चुनें</label>
+          <select id="filterWard" onchange="renderFilteredWorks()">
+            <option value="ALL">सभी वार्ड</option>
+            <option value="वार्ड 1">वार्ड 1</option>
+            <option value="वार्ड 2">वार्ड 2</option>
+            <option value="वार्ड 3">वार्ड 3</option>
+            <option value="वार्ड 4">वार्ड 4</option>
+            <option value="वार्ड 5">वार्ड 5</option>
+            <option value="सामान्य / सभी">सामान्य / सभी</option>
           </select>
-
-          <label>समस्या / सुझाव का विवरण *</label>
-          <textarea id="compText" required placeholder="अपनी समस्या या सुझाव साफ़ शब्दों में लिखें"></textarea>
-
-          <div class="wa-note">
-            📎 अगर आपके पास कोई <strong>फ़ोटो या वीडियो</strong> है, तो सबमिट करने के बाद <strong>"WhatsApp पर भेजें"</strong> बटन दबाकर वहाँ सीधे अटैच करके भेज दें।
-          </div>
-
-          <button type="submit" class="btn btn-accent" id="compSubmitBtn">शिकायत दर्ज करें</button>
-        </form>
-        <div id="compResult" style="margin-top:12px;"></div>
+        </div>
+        <div>
+          <label style="margin-top:0;">फंड / हेड चुनें</label>
+          <select id="filterHead" onchange="renderFilteredWorks()">
+            <option value="ALL">सभी हेड</option>
+            <option value="VB-G RAM G">VB-G RAM G</option>
+            <option value="15th Finance Commission">15th Finance (XV FC)</option>
+            <option value="State Finance Commission">State Finance (SFC)</option>
+            <option value="MPLAD / MLALAD">MPLAD / MLALAD</option>
+            <option value="अन्य">अन्य / पंचायत फंड</option>
+          </select>
+        </div>
       </div>
 
-      <div class="card">
+      <div class="summary-strip" id="worksFilterSummary">
+        <span>कुल: 0</span>
+        <span>चालू/स्वीकृत: 0</span>
+        <span>पूर्ण: 0</span>
+      </div>
+
+      <div id="worksList"><p class="muted">डेटा लोड हो रहा है...</p></div>
+    </div>
+
+    <!-- Complaints & Track -->
+    <div class="card" id="sec-complaints">
+      <h2>📝 शिकायत / सुझाव दर्ज करें</h2>
+      <form id="complaintForm">
+        <label>आपका नाम *</label>
+        <input type="text" id="compName" required placeholder="पूरा नाम लिखें" />
+
+        <label>मोबाइल नंबर *</label>
+        <input type="tel" id="compPhone" required placeholder="10 अंकों का नंबर" />
+
+        <label>वार्ड चुनें *</label>
+        <select id="compWard">
+          <option>वार्ड 1</option><option>वार्ड 2</option><option>वार्ड 3</option>
+          <option>वार्ड 4</option><option>वार्ड 5</option>
+        </select>
+
+        <label>समस्या / सुझाव का विवरण *</label>
+        <textarea id="compText" required placeholder="अपनी समस्या या सुझाव साफ़ शब्दों में लिखें"></textarea>
+
+        <div class="wa-note">
+          📎 अगर आपके पास कोई <strong>फ़ोटो या वीडियो</strong> है, तो सबमिट करने के बाद <strong>"WhatsApp पर भेजें"</strong> बटन दबाकर वहाँ सीधे अटैच करके भेज दें।
+        </div>
+
+        <button type="submit" class="btn btn-accent" id="compSubmitBtn">शिकायत दर्ज करें</button>
+      </form>
+      <div id="compResult" style="margin-top:12px;"></div>
+
+      <div class="admin-section">
         <h2>🔍 शिकायत ट्रैक करें</h2>
         <input type="text" id="trackInput" placeholder="अपनी Complaint ID डालें (जैसे GK-1234)" />
         <button class="btn btn-primary" onclick="trackComplaint()">स्थिति देखें</button>
         <div id="trackResult" style="margin-top:10px;"></div>
       </div>
-    </section>
+    </div>
 
-    <!-- CONTACTS TAB -->
-    <section id="tab-contacts" class="tab-page">
-      <div class="card">
-        <h2>🚨 आपातकालीन हेल्पलाइन (24x7)</h2>
-        <div class="helpline-grid">
-          <a class="helpline-btn" href="tel:108">🚑 108<span>एम्बुलेंस (फ्री)</span></a>
-          <a class="helpline-btn" href="tel:112">🚓 112<span>पुलिस / इमरजेंसी</span></a>
-          <a class="helpline-btn" href="tel:101">🚒 101<span>फायर ब्रिगेड</span></a>
-          <a class="helpline-btn" href="tel:1912">⚡ 1912<span>बिजली शिकायत</span></a>
-        </div>
+    <!-- Emergency Helplines -->
+    <div class="card" id="sec-contacts">
+      <h2>🚨 आपातकालीन हेल्पलाइन (24x7)</h2>
+      <div class="helpline-grid">
+        <a class="helpline-btn" href="tel:108">🚑 108<span>एम्बुलेंस (फ्री)</span></a>
+        <a class="helpline-btn" href="tel:112">🚓 112<span>पुलिस / इमरजेंसी</span></a>
+        <a class="helpline-btn" href="tel:101">🚒 101<span>फायर ब्रिगेड</span></a>
+        <a class="helpline-btn" href="tel:1912">⚡ 1912<span>बिजली शिकायत</span></a>
       </div>
+    </div>
 
-      <div class="card">
-        <h2>📞 पंचायत एवं स्थानीय संपर्क</h2>
-        <div id="contactsList"><p class="muted">संपर्क लोड हो रहे हैं...</p></div>
-      </div>
-    </section>
+    <!-- Contacts -->
+    <div class="card">
+      <h2>📞 पंचायत एवं स्थानीय संपर्क</h2>
+      <div id="contactsList" class="contacts-grid"><p class="muted">संपर्क लोड हो रहे हैं...</p></div>
+    </div>
+
+    <div class="footer-info">
+      ग्राम पंचायत घाट कुम्हाला | विकास खंड कंडाघाट, जिला सोलन (हि.प्र.)<br>
+      Developed by: रणजीत कुमार (उप-प्रधान)
+    </div>
   </main>
 
-  <!-- Bottom Navigation -->
-  <nav class="bottom-nav">
-    <button class="active" data-tab="home" onclick="openTab('home')"><span class="ico">🏠</span>होम</button>
-    <button data-tab="works" onclick="openTab('works')"><span class="ico">🏗️</span>कार्य</button>
-    <button data-tab="schemes" onclick="openTab('schemes')"><span class="ico">🏛️</span>योजना</button>
-    <button data-tab="complaints" onclick="openTab('complaints')"><span class="ico">📝</span>शिकायत</button>
-    <button data-tab="contacts" onclick="openTab('contacts')"><span class="ico">📞</span>संपर्क</button>
-  </nav>
-
-  <!-- Hidden Admin Modal -->
+  <!-- Hidden Admin Modal (5 taps on header) -->
   <div class="modal-bg" id="adminModal">
     <div class="modal">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -550,7 +572,7 @@
           <div id="adminNoticesList" class="small" style="margin-top:8px;"></div>
         </div>
 
-        <!-- WORKS (With Head/Fund + Ward + Full Edit & Delete) -->
+        <!-- WORKS -->
         <div class="admin-section">
           <h3>🏗️ नया विकास कार्य जोड़ें / एडिट करें</h3>
           <input type="text" id="newWorkTitle" placeholder="कार्य का नाम" />
@@ -582,10 +604,10 @@
           <div id="adminWorksList" class="small" style="margin-top:10px;"></div>
         </div>
 
-        <!-- EDITABLE CONTACTS -->
+        <!-- CONTACTS -->
         <div class="admin-section">
           <h3>📞 संपर्क नंबर एडिट करें</h3>
-          <p class="small" style="margin-bottom:8px;">किसी भी नाम, पद या नंबर (प्रधान, सचिव, वार्ड 1–5, PHC, Forest Guard, Lineman, Police आदि) को बदलकर <strong>"सेव करें"</strong> दबाएँ।</p>
+          <p class="small" style="margin-bottom:8px;">किसी भी नाम, पद या नंबर को बदलकर <strong>"सेव करें"</strong> दबाएँ।</p>
           <div id="adminContactsList"><p class="small">लोड हो रहे हैं...</p></div>
 
           <div class="admin-contact-box" style="margin-top:10px;">
@@ -597,7 +619,7 @@
           </div>
         </div>
 
-        <!-- COMPLAINTS WITH ACTION TAKEN & DELETE -->
+        <!-- COMPLAINTS -->
         <div class="admin-section">
           <h3>📝 आने वाली शिकायतें (कार्यवाही जोड़ें / हटाएं)</h3>
           <div id="adminComplaintsList" class="small">लोड हो रही हैं...</div>
@@ -651,28 +673,12 @@
       { id: "c12", order: 12, name: "Lineman (HPSEBL)", role: "बिजली विभाग", phone: "" }
     ];
 
-    // Tab switching + Phone Back Button support
-    window.openTab = (name, fromBack = false) => {
-      document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('nav.bottom-nav button').forEach(b => b.classList.remove('active'));
-      document.getElementById('tab-' + name).classList.add('active');
-      document.querySelector(`nav.bottom-nav button[data-tab="${name}"]`).classList.add('active');
-      if (!fromBack) {
-        history.pushState({ tab: name }, "", "#" + name);
-      }
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    };
-
-    history.replaceState({ tab: "home" }, "", "#home");
-
-    window.addEventListener("popstate", (e) => {
+    // Phone Back Button support for Admin Modal
+    window.addEventListener("popstate", () => {
       const adminModal = document.getElementById("adminModal");
       if (adminModal && adminModal.classList.contains("open")) {
         adminModal.classList.remove("open");
-        return;
       }
-      const targetTab = (e.state && e.state.tab) ? e.state.tab : "home";
-      window.openTab(targetTab, true);
     });
 
     // 1. Live Visitor Counter
@@ -726,7 +732,7 @@
       });
     }
 
-    // 3. Notices & Works (with Ward + Head Filter)
+    // 3. Notices & Works (Ward + Head Filter)
     window.renderFilteredWorks = () => {
       const wardF = document.getElementById("filterWard").value;
       const headF = document.getElementById("filterHead").value;
@@ -936,7 +942,7 @@
       loadAdminNotices();
     };
 
-    // Admin: Works (Add, Full Edit with Head & Ward, Status Change, Delete)
+    // Admin: Works
     window.addWork = async () => {
       const title = document.getElementById("newWorkTitle").value.trim();
       const budget = document.getElementById("newWorkBudget").value.trim();
@@ -1016,7 +1022,7 @@
       loadAdminWorks();
     };
 
-    // Admin: Editable Contacts
+    // Admin: Contacts
     async function loadAdminContacts() {
       const list = await fetchContactsList();
       const div = document.getElementById("adminContactsList");
@@ -1071,7 +1077,7 @@
       alert("नया संपर्क जुड़ गया!");
     };
 
-    // Admin: Complaints with Action Taken & Delete
+    // Admin: Complaints
     async function loadAdminComplaints() {
       const snap = await getDocs(collection(db, "complaints"));
       const div = document.getElementById("adminComplaintsList");
