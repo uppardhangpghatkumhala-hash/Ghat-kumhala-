@@ -10,113 +10,146 @@
       --primary: #0b6e4f;
       --primary-dark: #074f38;
       --accent: #18a558;
-      --bg: #eef7f3;
+      --wa: #25D366;
+      --bg: #f2f6f4;
       --card: #ffffff;
       --text: #163026;
       --muted: #527065;
-      --border: #d4e8df;
+      --border: #d8e6df;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    html { scroll-behavior: smooth; }
     body {
-      background: linear-gradient(180deg, #0b6e4f 0%, #0d7a58 35%, #0a5f45 100%);
+      background: var(--bg);
       color: var(--text);
       min-height: 100vh;
       width: 100%;
       overflow-x: hidden;
       padding-bottom: 24px;
     }
+
     header {
-      background: rgba(7, 79, 56, 0.96);
+      background: linear-gradient(135deg, #074f38 0%, #0b6e4f 100%);
       color: #fff;
       text-align: center;
-      padding: 16px 12px 12px;
+      padding: 13px 12px 11px;
       position: sticky;
       top: 0;
       z-index: 50;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.22);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.14);
       user-select: none;
       cursor: pointer;
     }
-    header h1 { font-size: 1.35rem; margin-bottom: 3px; }
-    header p { font-size: 0.84rem; opacity: 0.92; }
-    .live-badge {
-      display: inline-block;
-      margin-top: 5px;
-      font-size: 0.76rem;
-      background: rgba(255,255,255,0.14);
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-    .dot {
-      display: inline-block; width: 8px; height: 8px;
-      background: #4ade80; border-radius: 50%; margin-right: 5px;
-    }
+    header h1 { font-size: 1.25rem; margin-bottom: 2px; }
+    header p { font-size: 0.8rem; opacity: 0.92; }
 
     main {
       width: 100%;
-      max-width: 960px;
+      max-width: 780px;
       margin: 0 auto;
       padding: 12px;
     }
 
-    /* Hero Welcome Banner */
-    .hero-card {
-      background: linear-gradient(135deg, #074f38 0%, #0f8a62 100%);
-      color: #fff;
-      border-radius: 18px;
-      padding: 18px 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.18);
-      text-align: center;
-      border: 1px solid rgba(255,255,255,0.18);
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--primary-dark);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
     }
-    .hero-card h2 { font-size: 1.15rem; margin-bottom: 6px; color: #fff; }
-    .hero-card p { font-size: 0.85rem; opacity: 0.94; line-height: 1.45; }
 
     .card {
       background: var(--card);
       border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+      padding: 15px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 3px 12px rgba(0,0,0,0.04);
     }
     .card h2 {
-      font-size: 1.08rem;
+      font-size: 1.02rem;
       margin-bottom: 10px;
       color: var(--primary-dark);
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
+    .sec-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+    .logo-emg { background: #fee2e2; color: #dc2626; border: 1px solid #fecaca; }
+    .logo-rep { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
 
-    /* Stats */
+    .welcome-card {
+      background: linear-gradient(135deg, #0b6e4f 0%, #149369 100%);
+      color: #fff;
+      border: none;
+      text-align: center;
+      padding: 16px 14px;
+    }
+    .welcome-card h2 { color: #fff; justify-content: center; margin-bottom: 4px; font-size: 1.1rem; }
+    .welcome-card p { font-size: 0.82rem; opacity: 0.94; line-height: 1.4; }
+
     .stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
+      margin-top: 12px;
     }
     .stat-box {
-      background: #e6f7ef;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 6px;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 12px;
+      padding: 8px 4px;
       text-align: center;
     }
-    .stat-box .ico-sm { font-size: 1.15rem; margin-bottom: 2px; }
-    .stat-box .num { font-size: 1.45rem; font-weight: 800; color: var(--primary-dark); }
-    .stat-box .lbl { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+    .stat-box .num { font-size: 1.35rem; font-weight: 800; color: #fff; }
+    .stat-box .lbl { font-size: 0.7rem; color: rgba(255,255,255,0.92); margin-top: 1px; }
 
-    /* Sarkari Portal App Icons Grid (Full Home Screen) */
+    .tile-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .action-tile {
+      background: #f7fbf9;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+    .action-tile:active { transform: scale(0.97); }
+    .action-tile .t-ico { font-size: 1.75rem; display: block; margin-bottom: 6px; }
+    .action-tile .t-title { font-size: 0.92rem; font-weight: 700; color: var(--primary-dark); }
+    .action-tile .t-sub { font-size: 0.72rem; color: var(--muted); margin-top: 3px; }
+
+    /* Dynamic Sarkari Portal Icons */
     .app-icon-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
+      gap: 8px;
     }
     @media (max-width: 520px) {
-      .app-icon-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+      .app-icon-grid { grid-template-columns: repeat(2, 1fr); }
     }
     .app-icon-tile {
       display: flex;
@@ -125,40 +158,28 @@
       justify-content: center;
       text-align: center;
       text-decoration: none;
-      padding: 14px 8px;
-      border-radius: 16px;
-      background: #f0faf5;
+      padding: 12px 6px;
+      border-radius: 14px;
+      background: #f7fbf9;
       border: 1px solid var(--border);
       color: var(--primary-dark);
       font-weight: 700;
-      font-size: 0.85rem;
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      font-size: 0.82rem;
     }
-    .app-icon-tile:active { transform: scale(0.96); }
     .app-icon-circle {
-      width: 54px;
-      height: 54px;
-      border-radius: 16px;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.7rem;
-      margin-bottom: 8px;
+      font-size: 1.45rem;
+      margin-bottom: 6px;
       color: #fff;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+      box-shadow: 0 3px 8px rgba(0,0,0,0.12);
     }
-    .ico-egram { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
-    .ico-meri { background: linear-gradient(135deg, #059669, #047857); }
-    .ico-vbramg { background: linear-gradient(135deg, #d97706, #b45309); }
-    .ico-edist { background: linear-gradient(135deg, #7c3aed, #6d28d9); }
-    .app-icon-sub {
-      font-size: 0.7rem;
-      font-weight: 500;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+    .app-icon-sub { font-size: 0.68rem; font-weight: 500; color: var(--muted); margin-top: 2px; }
 
-    /* Notices, Works & Contacts */
     .notice-item {
       background: #fffbeb;
       border-left: 4px solid #f59e0b;
@@ -180,20 +201,34 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
     }
+    .contact-item.emergency-row {
+      background: #fef2f2;
+      border-left-color: #dc2626;
+    }
+    .contact-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: #fff;
+      white-space: nowrap;
+    }
+    .btn-call { background: var(--accent); }
+    .btn-call-emg { background: #dc2626; }
+    .btn-wa { background: var(--wa); color: #063d1b; }
 
-    /* Contacts grid on wider screens */
-    .contacts-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-    }
-    @media (min-width: 680px) {
-      .contacts-grid { grid-template-columns: repeat(2, 1fr); }
-      .contacts-grid .contact-item { margin-bottom: 0; }
-    }
-
-    /* Filters & Summary in Works Section */
     .filter-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -214,60 +249,13 @@
       font-weight: 700;
     }
 
-    .helpline-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-    }
-    @media (max-width: 520px) {
-      .helpline-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    .helpline-btn {
-      display: block;
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      color: #991b1b;
-      padding: 12px 8px;
-      border-radius: 14px;
-      text-align: center;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 0.92rem;
-    }
-    .helpline-btn span {
-      display: block;
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: #7f1d1d;
-      margin-top: 2px;
-    }
-
-    /* Quick Jump Pills (clean horizontal, NOT a 3-line menu) */
-    .quick-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: center;
-      margin-bottom: 14px;
-    }
-    .quick-pills a {
-      background: rgba(255,255,255,0.16);
-      color: #fff;
-      text-decoration: none;
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      border: 1px solid rgba(255,255,255,0.22);
-    }
-
     .btn {
       display: block;
       width: 100%;
       padding: 12px 14px;
       border: none;
       border-radius: 12px;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 700;
       cursor: pointer;
       text-align: center;
@@ -345,6 +333,10 @@
       padding: 10px;
       margin-bottom: 8px;
     }
+    .admin-contact-box.emg-box {
+      background: #fef2f2;
+      border-color: #fecaca;
+    }
     .action-box {
       background: #e6f7ef;
       border-left: 3px solid var(--primary);
@@ -355,10 +347,10 @@
     }
     .footer-info {
       text-align: center;
-      color: rgba(255,255,255,0.9);
-      font-size: 0.8rem;
-      padding: 12px 8px 4px;
-      line-height: 1.55;
+      color: var(--muted);
+      font-size: 0.78rem;
+      padding: 8px 8px 4px;
+      line-height: 1.5;
     }
     .muted { font-size: 0.85rem; color: var(--muted); }
     .small { font-size: 0.78rem; color: var(--muted); }
@@ -375,176 +367,176 @@
 </head>
 <body>
 
-  <!-- Header: 5 बार टैप करने पर Hidden Admin Panel खुलेगा -->
+  <!-- Slim Header (5 taps open Hidden Admin Panel) -->
   <header id="appHeader">
     <h1>ग्राम पंचायत घाट कुम्हाला</h1>
     <p>विकास खंड कंडाघाट, जिला सोलन (हि.प्र.)</p>
-    <div class="live-badge"><span class="dot"></span>लाइव डिजिटल पोर्टल</div>
   </header>
 
   <main>
-    <!-- Hero Welcome Card -->
-    <div class="hero-card">
-      <h2>🙏 ग्राम पंचायत में आपका स्वागत है</h2>
-      <p>पारदर्शिता, विकास और त्वरित सेवा — अब सब कुछ सीधे आपकी होम स्क्रीन पर।</p>
-    </div>
-
-    <!-- Quick Jump Pills (No 3-line menu) -->
-    <div class="quick-pills">
-      <a href="#sec-portals">🏛️ सरकारी पोर्टल</a>
-      <a href="#sec-works">🏗️ विकास कार्य</a>
-      <a href="#sec-complaints">📝 शिकायत</a>
-      <a href="#sec-contacts">📞 संपर्क / 108</a>
-    </div>
-
-    <!-- Live Stats -->
-    <div class="card">
-      <div class="stats">
-        <div class="stat-box">
-          <div class="ico-sm">📊</div>
-          <div class="num" id="statTotalWorks">0</div>
-          <div class="lbl">कुल विकास कार्य</div>
-        </div>
-        <div class="stat-box">
-          <div class="ico-sm">✅</div>
-          <div class="num" id="statDoneWorks">0</div>
-          <div class="lbl">पूर्ण हुए कार्य</div>
-        </div>
-        <div class="stat-box">
-          <div class="ico-sm">👥</div>
-          <div class="num" id="statVisitors">0</div>
-          <div class="lbl">कुल विज़िटर</div>
+    <!-- ==================== 1. CLEAN HOME SCREEN ==================== -->
+    <section id="screen-home" class="screen active">
+      <div class="card welcome-card">
+        <h2>🙏 स्वागत है</h2>
+        <p>आपकी पंचायत के विकास कार्य, सूचनाएँ, शिकायत और ज़रूरी संपर्क — एक ही जगह।</p>
+        <div class="stats">
+          <div class="stat-box">
+            <div class="num" id="statTotalWorks">0</div>
+            <div class="lbl">कुल कार्य</div>
+          </div>
+          <div class="stat-box">
+            <div class="num" id="statDoneWorks">0</div>
+            <div class="lbl">पूर्ण कार्य</div>
+          </div>
+          <div class="stat-box">
+            <div class="num" id="statVisitors">0</div>
+            <div class="lbl">कुल विज़िटर</div>
+          </div>
         </div>
       </div>
-    </div>
 
-    <!-- SARKARI PORTAL APP ICONS (All separate icons right on Home Screen) -->
-    <div class="card" id="sec-portals">
-      <h2>🏛️ सरकारी पोर्टल (सीधे खोलें)</h2>
-      <div class="app-icon-grid">
-        <a class="app-icon-tile" href="https://egramswaraj.gov.in/" target="_blank">
-          <div class="app-icon-circle ico-egram">📊</div>
-          <div>e-GramSwaraj</div>
-          <div class="app-icon-sub">फंड व कार्य रिकॉर्ड</div>
-        </a>
-        <a class="app-icon-tile" href="https://meripanchayat.gov.in/" target="_blank">
-          <div class="app-icon-circle ico-meri">📱</div>
-          <div>मेरी पंचायत</div>
-          <div class="app-icon-sub">Meri Panchayat</div>
-        </a>
-        <a class="app-icon-tile" href="https://vbgramg.dord.gov.in/vbgramg/home.aspx" target="_blank">
-          <div class="app-icon-circle ico-vbramg">👷</div>
-          <div>VB-G RAM G</div>
-          <div class="app-icon-sub">मस्टर रोल / योजना</div>
-        </a>
-        <a class="app-icon-tile" href="https://edistrict.hp.gov.in/" target="_blank">
-          <div class="app-icon-circle ico-edist">📄</div>
-          <div>e-District HP</div>
-          <div class="app-icon-sub">प्रमाण पत्र सेवाएं</div>
-        </a>
+      <div class="card">
+        <h2>⚡ पंचायत सेवाएं</h2>
+        <div class="tile-grid">
+          <div class="action-tile" onclick="openScreen('works')">
+            <span class="t-ico">🏗️</span>
+            <div class="t-title">विकास कार्य</div>
+            <div class="t-sub">वार्ड व फंड अनुसार देखें</div>
+          </div>
+          <div class="action-tile" onclick="openScreen('notices')">
+            <span class="t-ico">📢</span>
+            <div class="t-title">ताज़ा सूचनाएँ</div>
+            <div class="t-sub">ग्राम सभा व घोषणाएं</div>
+          </div>
+          <div class="action-tile" onclick="openScreen('complaints')">
+            <span class="t-ico">📝</span>
+            <div class="t-title">शिकायत / ट्रैक</div>
+            <div class="t-sub">दर्ज करें व स्थिति देखें</div>
+          </div>
+          <div class="action-tile" onclick="openScreen('contacts')">
+            <span class="t-ico">📞</span>
+            <div class="t-title">संपर्क / 108</div>
+            <div class="t-sub">इमरजेंसी व प्रतिनिधि नंबर</div>
+          </div>
+        </div>
       </div>
-    </div>
 
-    <!-- Notices -->
-    <div class="card" id="sec-notices">
-      <h2>📢 ताज़ा सूचना एवं ग्राम सभा</h2>
-      <div id="homeNoticesList"><p class="muted">अभी कोई सूचना नहीं है।</p></div>
-    </div>
+      <!-- Fully Editable Dynamic Sarkari Portals (Bottom of Home Screen) -->
+      <div class="card">
+        <h2>🏛️ सरकारी पोर्टल</h2>
+        <div class="app-icon-grid" id="portalsGrid">
+          <p class="muted">लोड हो रहे हैं...</p>
+        </div>
+      </div>
 
-    <!-- Development Works (Ward-wise & Head-wise Filter + Summary) -->
-    <div class="card" id="sec-works">
-      <h2>🏗️ पंचायत विकास कार्य</h2>
-      <div class="filter-row">
-        <div>
-          <label style="margin-top:0;">वार्ड चुनें</label>
-          <select id="filterWard" onchange="renderFilteredWorks()">
-            <option value="ALL">सभी वार्ड</option>
-            <option value="वार्ड 1">वार्ड 1</option>
-            <option value="वार्ड 2">वार्ड 2</option>
-            <option value="वार्ड 3">वार्ड 3</option>
-            <option value="वार्ड 4">वार्ड 4</option>
-            <option value="वार्ड 5">वार्ड 5</option>
-            <option value="सामान्य / सभी">सामान्य / सभी</option>
+      <div class="footer-info">
+        ग्राम पंचायत घाट कुम्हाला | विकास खंड कंडाघाट, जिला सोलन (हि.प्र.)<br>
+        Developed by: रणजीत कुमार (उप-प्रधान)
+      </div>
+    </section>
+
+    <!-- ==================== 2. WORKS SCREEN ==================== -->
+    <section id="screen-works" class="screen">
+      <button class="back-btn" onclick="goHome()">← वापस होम पर जाएं</button>
+      <div class="card">
+        <h2>🏗️ पंचायत विकास कार्य</h2>
+        <div class="filter-row">
+          <div>
+            <label style="margin-top:0;">वार्ड चुनें</label>
+            <select id="filterWard" onchange="renderFilteredWorks()">
+              <option value="ALL">सभी वार्ड</option>
+              <option value="वार्ड 1">वार्ड 1</option>
+              <option value="वार्ड 2">वार्ड 2</option>
+              <option value="वार्ड 3">वार्ड 3</option>
+              <option value="वार्ड 4">वार्ड 4</option>
+              <option value="वार्ड 5">वार्ड 5</option>
+              <option value="सामान्य / सभी">सामान्य / सभी</option>
+            </select>
+          </div>
+          <div>
+            <label style="margin-top:0;">फंड / हेड चुनें</label>
+            <select id="filterHead" onchange="renderFilteredWorks()">
+              <option value="ALL">सभी हेड</option>
+              <option value="VB-G RAM G">VB-G RAM G</option>
+              <option value="15th Finance Commission">15th Finance (XV FC)</option>
+              <option value="State Finance Commission">State Finance (SFC)</option>
+              <option value="MPLAD / MLALAD">MPLAD / MLALAD</option>
+              <option value="अन्य">अन्य / पंचायत फंड</option>
+            </select>
+          </div>
+        </div>
+        <div class="summary-strip" id="worksFilterSummary">
+          <span>कुल: 0</span>
+          <span>चालू/स्वीकृत: 0</span>
+          <span>पूर्ण: 0</span>
+        </div>
+        <div id="worksList"><p class="muted">डेटा लोड हो रहा है...</p></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. NOTICES SCREEN ==================== -->
+    <section id="screen-notices" class="screen">
+      <button class="back-btn" onclick="goHome()">← वापस होम पर जाएं</button>
+      <div class="card">
+        <h2>📢 ताज़ा सूचना एवं ग्राम सभा</h2>
+        <div id="homeNoticesList"><p class="muted">अभी कोई सूचना नहीं है।</p></div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. COMPLAINTS SCREEN ==================== -->
+    <section id="screen-complaints" class="screen">
+      <button class="back-btn" onclick="goHome()">← वापस होम पर जाएं</button>
+      <div class="card">
+        <h2>📝 शिकायत / सुझाव दर्ज करें</h2>
+        <form id="complaintForm">
+          <label>आपका नाम *</label>
+          <input type="text" id="compName" required placeholder="पूरा नाम लिखें" />
+
+          <label>मोबाइल नंबर *</label>
+          <input type="tel" id="compPhone" required placeholder="10 अंकों का नंबर" />
+
+          <label>वार्ड चुनें *</label>
+          <select id="compWard">
+            <option>वार्ड 1</option><option>वार्ड 2</option><option>वार्ड 3</option>
+            <option>वार्ड 4</option><option>वार्ड 5</option>
           </select>
-        </div>
-        <div>
-          <label style="margin-top:0;">फंड / हेड चुनें</label>
-          <select id="filterHead" onchange="renderFilteredWorks()">
-            <option value="ALL">सभी हेड</option>
-            <option value="VB-G RAM G">VB-G RAM G</option>
-            <option value="15th Finance Commission">15th Finance (XV FC)</option>
-            <option value="State Finance Commission">State Finance (SFC)</option>
-            <option value="MPLAD / MLALAD">MPLAD / MLALAD</option>
-            <option value="अन्य">अन्य / पंचायत फंड</option>
-          </select>
-        </div>
+
+          <label>समस्या / सुझाव का विवरण *</label>
+          <textarea id="compText" required placeholder="अपनी समस्या या सुझाव साफ़ शब्दों में लिखें"></textarea>
+
+          <div class="wa-note">
+            📎 अगर आपके पास कोई <strong>फ़ोटो या वीडियो</strong> है, तो सबमिट करने के बाद <strong>"WhatsApp पर भेजें"</strong> बटन दबाकर वहाँ सीधे अटैच करके भेज दें।
+          </div>
+
+          <button type="submit" class="btn btn-accent" id="compSubmitBtn">शिकायत दर्ज करें</button>
+        </form>
+        <div id="compResult" style="margin-top:12px;"></div>
       </div>
 
-      <div class="summary-strip" id="worksFilterSummary">
-        <span>कुल: 0</span>
-        <span>चालू/स्वीकृत: 0</span>
-        <span>पूर्ण: 0</span>
-      </div>
-
-      <div id="worksList"><p class="muted">डेटा लोड हो रहा है...</p></div>
-    </div>
-
-    <!-- Complaints & Track -->
-    <div class="card" id="sec-complaints">
-      <h2>📝 शिकायत / सुझाव दर्ज करें</h2>
-      <form id="complaintForm">
-        <label>आपका नाम *</label>
-        <input type="text" id="compName" required placeholder="पूरा नाम लिखें" />
-
-        <label>मोबाइल नंबर *</label>
-        <input type="tel" id="compPhone" required placeholder="10 अंकों का नंबर" />
-
-        <label>वार्ड चुनें *</label>
-        <select id="compWard">
-          <option>वार्ड 1</option><option>वार्ड 2</option><option>वार्ड 3</option>
-          <option>वार्ड 4</option><option>वार्ड 5</option>
-        </select>
-
-        <label>समस्या / सुझाव का विवरण *</label>
-        <textarea id="compText" required placeholder="अपनी समस्या या सुझाव साफ़ शब्दों में लिखें"></textarea>
-
-        <div class="wa-note">
-          📎 अगर आपके पास कोई <strong>फ़ोटो या वीडियो</strong> है, तो सबमिट करने के बाद <strong>"WhatsApp पर भेजें"</strong> बटन दबाकर वहाँ सीधे अटैच करके भेज दें।
-        </div>
-
-        <button type="submit" class="btn btn-accent" id="compSubmitBtn">शिकायत दर्ज करें</button>
-      </form>
-      <div id="compResult" style="margin-top:12px;"></div>
-
-      <div class="admin-section">
+      <div class="card">
         <h2>🔍 शिकायत ट्रैक करें</h2>
         <input type="text" id="trackInput" placeholder="अपनी Complaint ID डालें (जैसे GK-1234)" />
         <button class="btn btn-primary" onclick="trackComplaint()">स्थिति देखें</button>
         <div id="trackResult" style="margin-top:10px;"></div>
       </div>
-    </div>
+    </section>
 
-    <!-- Emergency Helplines -->
-    <div class="card" id="sec-contacts">
-      <h2>🚨 आपातकालीन हेल्पलाइन (24x7)</h2>
-      <div class="helpline-grid">
-        <a class="helpline-btn" href="tel:108">🚑 108<span>एम्बुलेंस (फ्री)</span></a>
-        <a class="helpline-btn" href="tel:112">🚓 112<span>पुलिस / इमरजेंसी</span></a>
-        <a class="helpline-btn" href="tel:101">🚒 101<span>फायर ब्रिगेड</span></a>
-        <a class="helpline-btn" href="tel:1912">⚡ 1912<span>बिजली शिकायत</span></a>
+    <!-- ==================== 5. CONTACTS SCREEN (Separate Logos + WhatsApp) ==================== -->
+    <section id="screen-contacts" class="screen">
+      <button class="back-btn" onclick="goHome()">← वापस होम पर जाएं</button>
+
+      <!-- Emergency & Local Services List with separate Red Logo -->
+      <div class="card">
+        <h2><span class="sec-logo logo-emg">🚨</span> आपातकालीन एवं स्थानीय नंबर</h2>
+        <div id="emergencyList"><p class="muted">लोड हो रहे हैं...</p></div>
       </div>
-    </div>
 
-    <!-- Contacts -->
-    <div class="card">
-      <h2>📞 पंचायत एवं स्थानीय संपर्क</h2>
-      <div id="contactsList" class="contacts-grid"><p class="muted">संपर्क लोड हो रहे हैं...</p></div>
-    </div>
-
-    <div class="footer-info">
-      ग्राम पंचायत घाट कुम्हाला | विकास खंड कंडाघाट, जिला सोलन (हि.प्र.)<br>
-      Developed by: रणजीत कुमार (उप-प्रधान)
-    </div>
+      <!-- Panchayat Representatives List with separate Green Logo -->
+      <div class="card">
+        <h2><span class="sec-logo logo-rep">👥</span> पंचायत प्रतिनिधि (प्रधान, सचिव व वार्ड)</h2>
+        <div id="representativesList"><p class="muted">लोड हो रहे हैं...</p></div>
+      </div>
+    </section>
   </main>
 
   <!-- Hidden Admin Modal (5 taps on header) -->
@@ -604,19 +596,51 @@
           <div id="adminWorksList" class="small" style="margin-top:10px;"></div>
         </div>
 
-        <!-- CONTACTS -->
+        <!-- EDITABLE SARKARI PORTALS -->
         <div class="admin-section">
-          <h3>📞 संपर्क नंबर एडिट करें</h3>
-          <p class="small" style="margin-bottom:8px;">किसी भी नाम, पद या नंबर को बदलकर <strong>"सेव करें"</strong> दबाएँ।</p>
-          <div id="adminContactsList"><p class="small">लोड हो रहे हैं...</p></div>
+          <h3>🏛️ सरकारी पोर्टल एडिट करें / नया जोड़ें</h3>
+          <div id="adminPortalsList"><p class="small">लोड हो रहे हैं...</p></div>
 
           <div class="admin-contact-box" style="margin-top:10px;">
-            <strong class="small">➕ नया संपर्क जोड़ें</strong>
-            <input type="text" id="addContactName" placeholder="नाम (जैसे: राम शर्मा / PHC कंडाघाट)" />
-            <input type="text" id="addContactRole" placeholder="पद (जैसे: Forest Guard / Lineman / Patwari)" />
-            <input type="tel" id="addContactPhone" placeholder="मोबाइल नंबर" />
-            <button class="btn btn-accent btn-sm" onclick="addNewContact()">जोड़ें</button>
+            <strong class="small">➕ नया सरकारी पोर्टल जोड़ें</strong>
+            <input type="text" id="addPortalName" placeholder="पोर्टल का नाम (जैसे: PM Kisan)" />
+            <input type="text" id="addPortalSub" placeholder="छोटा विवरण (जैसे: किसान सम्मान निधि)" />
+            <input type="url" id="addPortalUrl" placeholder="लिंक (https://...)" />
+            <input type="text" id="addPortalIcon" placeholder="इमोजी / आइकन (जैसे: 🌾)" value="🌐" />
+            <select id="addPortalColor">
+              <option value="#2563eb">नीला (Blue)</option>
+              <option value="#059669">हरा (Green)</option>
+              <option value="#d97706">नारंगी (Orange)</option>
+              <option value="#7c3aed">बैंगनी (Purple)</option>
+              <option value="#dc2626">लाल (Red)</option>
+            </select>
+            <button class="btn btn-accent btn-sm" onclick="addNewPortal()">पोर्टल जोड़ें</button>
           </div>
+        </div>
+
+        <!-- EDITABLE EMERGENCY NUMBERS -->
+        <div class="admin-section">
+          <h3>🚨 आपातकालीन एवं स्थानीय नंबर एडिट करें</h3>
+          <div id="adminEmergencyList"><p class="small">लोड हो रहे हैं...</p></div>
+        </div>
+
+        <!-- EDITABLE PANCHAYAT REPRESENTATIVES -->
+        <div class="admin-section">
+          <h3>👥 पंचायत प्रतिनिधि नंबर एडिट करें</h3>
+          <div id="adminRepresentativesList"><p class="small">लोड हो रहे हैं...</p></div>
+        </div>
+
+        <!-- ADD NEW CONTACT -->
+        <div class="admin-contact-box" style="margin-top:10px;">
+          <strong class="small">➕ नया संपर्क / इमरजेंसी नंबर जोड़ें</strong>
+          <select id="addContactCat">
+            <option value="rep">👥 पंचायत प्रतिनिधि</option>
+            <option value="emergency">🚨 आपातकालीन / स्थानीय सेवा</option>
+          </select>
+          <input type="text" id="addContactName" placeholder="नाम (जैसे: राम शर्मा / PHC कंडाघाट)" />
+          <input type="text" id="addContactRole" placeholder="पद / विवरण (जैसे: Forest Guard / वार्ड 1)" />
+          <input type="tel" id="addContactPhone" placeholder="फ़ोन / मोबाइल नंबर" />
+          <button class="btn btn-accent btn-sm" onclick="addNewContact()">जोड़ें</button>
         </div>
 
         <!-- COMPLAINTS -->
@@ -658,27 +682,60 @@
     const WHATSAPP_NUMBER = "918219041518";
     let ALL_WORKS_CACHE = [];
 
-    const DEFAULT_CONTACTS = [
-      { id: "c1", order: 1, name: "प्रधान (Pradhan)", role: "ग्राम पंचायत घाट कुम्हाला", phone: "" },
-      { id: "c2", order: 2, name: "रणजीत कुमार", role: "उप-प्रधान / डेवलपर, ग्राम पंचायत घाट कुम्हाला", phone: "8219041518" },
-      { id: "c3", order: 3, name: "पंचायत सचिव (Secretary)", role: "ग्राम पंचायत घाट कुम्हाला", phone: "" },
-      { id: "c4", order: 4, name: "वार्ड सदस्य - वार्ड 1", role: "वार्ड 1, घाट कुम्हाला", phone: "" },
-      { id: "c5", order: 5, name: "वार्ड सदस्य - वार्ड 2", role: "वार्ड 2, घाट कुम्हाला", phone: "" },
-      { id: "c6", order: 6, name: "वार्ड सदस्य - वार्ड 3", role: "वार्ड 3, घाट कुम्हाला", phone: "" },
-      { id: "c7", order: 7, name: "वार्ड सदस्य - वार्ड 4", role: "वार्ड 4, घाट कुम्हाला", phone: "" },
-      { id: "c8", order: 8, name: "वार्ड सदस्य - वार्ड 5", role: "वार्ड 5, घाट कुम्हाला", phone: "" },
-      { id: "c9", order: 9, name: "PHC / स्वास्थ्य केंद्र", role: "कंडाघाट (नज़दीकी अस्पताल)", phone: "" },
-      { id: "c10", order: 10, name: "थाना कंडाघाट", role: "पुलिस स्टेशन", phone: "" },
-      { id: "c11", order: 11, name: "Forest Guard", role: "वन रक्षक", phone: "" },
-      { id: "c12", order: 12, name: "Lineman (HPSEBL)", role: "बिजली विभाग", phone: "" }
+    const DEFAULT_PORTALS = [
+      { id: "p1", order: 1, name: "e-GramSwaraj", sub: "फंड व कार्य रिकॉर्ड", url: "https://egramswaraj.gov.in/", icon: "📊", color: "#2563eb" },
+      { id: "p2", order: 2, name: "मेरी पंचायत", sub: "Meri Panchayat", url: "https://meripanchayat.gov.in/", icon: "📱", color: "#059669" },
+      { id: "p3", order: 3, name: "VB-G RAM G", sub: "मस्टर रोल / योजना", url: "https://vbgramg.dord.gov.in/vbgramg/home.aspx", icon: "👷", color: "#d97706" },
+      { id: "p4", order: 4, name: "e-District HP", sub: "प्रमाण पत्र सेवाएं", url: "https://edistrict.hp.gov.in/", icon: "📄", color: "#7c3aed" }
     ];
 
-    // Phone Back Button support for Admin Modal
-    window.addEventListener("popstate", () => {
+    const DEFAULT_CONTACTS = [
+      { id: "r1", category: "rep", order: 1, name: "प्रधान (Pradhan)", role: "ग्राम पंचायत घाट कुम्हाला", phone: "" },
+      { id: "r2", category: "rep", order: 2, name: "रणजीत कुमार", role: "उप-प्रधान / डेवलपर, ग्राम पंचायत घाट कुम्हाला", phone: "8219041518" },
+      { id: "r3", category: "rep", order: 3, name: "पंचायत सचिव (Secretary)", role: "ग्राम पंचायत घाट कुम्हाला", phone: "" },
+      { id: "r4", category: "rep", order: 4, name: "वार्ड सदस्य - वार्ड 1", role: "वार्ड 1, घाट कुम्हाला", phone: "" },
+      { id: "r5", category: "rep", order: 5, name: "वार्ड सदस्य - वार्ड 2", role: "वार्ड 2, घाट कुम्हाला", phone: "" },
+      { id: "r6", category: "rep", order: 6, name: "वार्ड सदस्य - वार्ड 3", role: "वार्ड 3, घाट कुम्हाला", phone: "" },
+      { id: "r7", category: "rep", order: 7, name: "वार्ड सदस्य - वार्ड 4", role: "वार्ड 4, घाट कुम्हाला", phone: "" },
+      { id: "r8", category: "rep", order: 8, name: "वार्ड सदस्य - वार्ड 5", role: "वार्ड 5, घाट कुम्हाला", phone: "" },
+      { id: "e1", category: "emergency", order: 1, name: "एम्बुलेंस (108)", role: "24x7 फ्री स्वास्थ्य सेवा", phone: "108" },
+      { id: "e2", category: "emergency", order: 2, name: "पुलिस / इमरजेंसी (112)", role: "24x7 सहायता", phone: "112" },
+      { id: "e3", category: "emergency", order: 3, name: "फायर ब्रिगेड (101)", role: "आग लगने पर", phone: "101" },
+      { id: "e4", category: "emergency", order: 4, name: "बिजली शिकायत (1912)", role: "HPSEBL टोल-फ्री", phone: "1912" },
+      { id: "e5", category: "emergency", order: 5, name: "PHC / स्वास्थ्य केंद्र", role: "कंडाघाट (नज़दीकी अस्पताल)", phone: "" },
+      { id: "e6", category: "emergency", order: 6, name: "थाना कंडाघाट", role: "पुलिस स्टेशन", phone: "" },
+      { id: "e7", category: "emergency", order: 7, name: "Forest Guard", role: "वन रक्षक", phone: "" },
+      { id: "e8", category: "emergency", order: 8, name: "Lineman (HPSEBL)", role: "बिजली विभाग", phone: "" }
+    ];
+
+    // Navigation with Phone Back Button Support
+    window.openScreen = (name, fromBack = false) => {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen-' + name).classList.add('active');
+      if (!fromBack) {
+        history.pushState({ screen: name }, "", "#" + name);
+      }
+      window.scrollTo({ top: 0, behavior: "instant" });
+    };
+
+    window.goHome = () => {
+      if (location.hash && location.hash !== "#home") {
+        history.back();
+      } else {
+        window.openScreen('home', true);
+      }
+    };
+
+    history.replaceState({ screen: "home" }, "", "#home");
+
+    window.addEventListener("popstate", (e) => {
       const adminModal = document.getElementById("adminModal");
       if (adminModal && adminModal.classList.contains("open")) {
         adminModal.classList.remove("open");
+        return;
       }
+      const target = (e.state && e.state.screen) ? e.state.screen : "home";
+      window.openScreen(target, true);
     });
 
     // 1. Live Visitor Counter
@@ -697,7 +754,37 @@
       }
     }
 
-    // 2. Contacts
+    // 2. Dynamic Sarkari Portals
+    async function fetchPortalsList() {
+      try {
+        const snap = await getDocs(collection(db, "portals"));
+        if (snap.empty) return DEFAULT_PORTALS;
+        const list = [];
+        snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+        list.sort((a, b) => (a.order || 99) - (b.order || 99));
+        return list;
+      } catch (e) {
+        return DEFAULT_PORTALS;
+      }
+    }
+
+    async function loadPortals() {
+      const list = await fetchPortalsList();
+      const grid = document.getElementById("portalsGrid");
+      grid.innerHTML = "";
+      list.forEach(p => {
+        const color = p.color || "#2563eb";
+        const icon = p.icon || "🌐";
+        grid.innerHTML += `
+          <a class="app-icon-tile" href="${p.url || '#'}" target="_blank">
+            <div class="app-icon-circle" style="background:${color};">${icon}</div>
+            <div>${p.name || ""}</div>
+            <div class="app-icon-sub">${p.sub || ""}</div>
+          </a>`;
+      });
+    }
+
+    // 3. Contacts (Separate Emergency & Representatives + WhatsApp Button)
     async function fetchContactsList() {
       try {
         const snap = await getDocs(collection(db, "contacts"));
@@ -711,28 +798,64 @@
       }
     }
 
-    async function loadContacts() {
-      const list = await fetchContactsList();
-      const cDiv = document.getElementById("contactsList");
-      cDiv.innerHTML = "";
-      list.forEach(c => {
-        const phoneClean = (c.phone || "").trim();
-        const callBtn = phoneClean
-          ? `<a class="btn btn-accent" style="width:auto;margin:0;padding:8px 12px;white-space:nowrap;" href="tel:${phoneClean}">कॉल करें</a>`
-          : `<span class="small">नंबर अपडेट नहीं</span>`;
-        cDiv.innerHTML += `
-          <div class="contact-item">
-            <div>
-              <strong>${c.name || ""}</strong>
-              <div class="small">${c.role || ""}</div>
-              ${phoneClean ? `<div class="small" style="color:#074f38;font-weight:600;">${phoneClean}</div>` : ""}
-            </div>
-            ${callBtn}
-          </div>`;
-      });
+    function detectCategory(c) {
+      if (c.category === "emergency" || c.category === "rep") return c.category;
+      const text = ((c.name || "") + " " + (c.role || "")).toLowerCase();
+      if (
+        text.includes("108") || text.includes("112") || text.includes("101") || text.includes("1912") ||
+        text.includes("phc") || text.includes("chc") || text.includes("अस्पताल") ||
+        text.includes("थाना") || text.includes("police") || text.includes("forest") ||
+        text.includes("lineman") || text.includes("बिजली") || text.includes("एम्बुलेंस") ||
+        text.includes("फायर") || text.includes("स्वास्थ्य") || text.includes("वन")
+      ) {
+        return "emergency";
+      }
+      return "rep";
     }
 
-    // 3. Notices & Works (Ward + Head Filter)
+    async function loadContacts() {
+      const list = await fetchContactsList();
+      const eDiv = document.getElementById("emergencyList");
+      const rDiv = document.getElementById("representativesList");
+      eDiv.innerHTML = "";
+      rDiv.innerHTML = "";
+
+      list.forEach(c => {
+        const cat = detectCategory(c);
+        const phoneClean = (c.phone || "").trim();
+        const digitsOnly = phoneClean.replace(/\D/g, "");
+        const isEmg = cat === "emergency";
+
+        let actionsHtml = `<span class="small">नंबर अपडेट नहीं</span>`;
+        if (phoneClean) {
+          const callBtn = `<a class="icon-btn ${isEmg ? 'btn-call-emg' : 'btn-call'}" href="tel:${phoneClean}">📞 कॉल</a>`;
+          let waBtn = "";
+          if (digitsOnly.length >= 10) {
+            const waNum = digitsOnly.length === 10 ? "91" + digitsOnly : digitsOnly;
+            waBtn = `<a class="icon-btn btn-wa" href="https://wa.me/${waNum}" target="_blank">💬 WhatsApp</a>`;
+          }
+          actionsHtml = `<div class="contact-actions">${callBtn}${waBtn}</div>`;
+        }
+
+        const html = `
+          <div class="contact-item ${isEmg ? 'emergency-row' : ''}">
+            <div style="min-width:140px;flex:1;">
+              <strong>${isEmg ? '🚨 ' : '👤 '}${c.name || ""}</strong>
+              <div class="small">${c.role || ""}</div>
+              ${phoneClean ? `<div class="small" style="color:${isEmg ? '#991b1b' : '#074f38'};font-weight:700;">${phoneClean}</div>` : ""}
+            </div>
+            ${actionsHtml}
+          </div>`;
+
+        if (isEmg) eDiv.innerHTML += html;
+        else rDiv.innerHTML += html;
+      });
+
+      if (!eDiv.innerHTML) eDiv.innerHTML = `<p class="muted">अभी कोई आपातकालीन नंबर नहीं है।</p>`;
+      if (!rDiv.innerHTML) rDiv.innerHTML = `<p class="muted">अभी कोई प्रतिनिधि नंबर नहीं है।</p>`;
+    }
+
+    // 4. Notices & Works
     window.renderFilteredWorks = () => {
       const wardF = document.getElementById("filterWard").value;
       const headF = document.getElementById("filterHead").value;
@@ -807,7 +930,7 @@
       }
     }
 
-    // 4. Submit Complaint
+    // 5. Submit Complaint
     document.getElementById("complaintForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const btn = document.getElementById("compSubmitBtn");
@@ -847,7 +970,7 @@
       }
     });
 
-    // 5. Track Complaint
+    // 6. Track Complaint
     window.trackComplaint = async () => {
       const id = document.getElementById("trackInput").value.trim().toUpperCase();
       const resDiv = document.getElementById("trackResult");
@@ -871,7 +994,7 @@
       }
     };
 
-    // 6. Hidden Admin Trigger (5 taps) + Back Button support
+    // 7. Hidden Admin Trigger (5 taps) + Back Button support
     let tapCount = 0, tapTimer;
     document.getElementById("appHeader").addEventListener("click", () => {
       tapCount++;
@@ -905,6 +1028,7 @@
       if (user) {
         loadAdminNotices();
         loadAdminWorks();
+        loadAdminPortals();
         loadAdminContacts();
         loadAdminComplaints();
       }
@@ -1022,29 +1146,103 @@
       loadAdminWorks();
     };
 
-    // Admin: Contacts
-    async function loadAdminContacts() {
-      const list = await fetchContactsList();
-      const div = document.getElementById("adminContactsList");
+    // Admin: Editable Sarkari Portals
+    async function loadAdminPortals() {
+      const list = await fetchPortalsList();
+      const div = document.getElementById("adminPortalsList");
       div.innerHTML = "";
-      list.forEach(c => {
+      list.forEach(p => {
         div.innerHTML += `
           <div class="admin-contact-box">
-            <input type="text" id="cname-${c.id}" value="${(c.name || '').replace(/"/g, '&quot;')}" placeholder="नाम" />
-            <input type="text" id="crole-${c.id}" value="${(c.role || '').replace(/"/g, '&quot;')}" placeholder="पद / वार्ड" />
-            <input type="tel" id="cphone-${c.id}" value="${(c.phone || '').replace(/"/g, '&quot;')}" placeholder="मोबाइल नंबर" />
-            <button class="btn btn-primary btn-sm" onclick="saveContact('${c.id}', ${c.order || 99})">सेव करें</button>
-            <button class="btn btn-danger btn-sm" onclick="deleteContact('${c.id}')">हटाएं</button>
+            <input type="text" id="pname-${p.id}" value="${(p.name || '').replace(/"/g, '&quot;')}" placeholder="पोर्टल नाम" />
+            <input type="text" id="psub-${p.id}" value="${(p.sub || '').replace(/"/g, '&quot;')}" placeholder="छोटा विवरण" />
+            <input type="url" id="purl-${p.id}" value="${(p.url || '').replace(/"/g, '&quot;')}" placeholder="लिंक (https://...)" />
+            <input type="text" id="picon-${p.id}" value="${(p.icon || '🌐').replace(/"/g, '&quot;')}" placeholder="इमोजी / आइकन" />
+            <select id="pcolor-${p.id}">
+              <option value="#2563eb" ${p.color === '#2563eb' ? 'selected' : ''}>नीला (Blue)</option>
+              <option value="#059669" ${p.color === '#059669' ? 'selected' : ''}>हरा (Green)</option>
+              <option value="#d97706" ${p.color === '#d97706' ? 'selected' : ''}>नारंगी (Orange)</option>
+              <option value="#7c3aed" ${p.color === '#7c3aed' ? 'selected' : ''}>बैंगनी (Purple)</option>
+              <option value="#dc2626" ${p.color === '#dc2626' ? 'selected' : ''}>लाल (Red)</option>
+            </select>
+            <button class="btn btn-primary btn-sm" onclick="savePortal('${p.id}', ${p.order || 50})">सेव करें</button>
+            <button class="btn btn-danger btn-sm" onclick="deletePortal('${p.id}')">हटाएं</button>
           </div>`;
       });
     }
 
+    window.savePortal = async (id, order) => {
+      const name = document.getElementById(`pname-${id}`).value.trim();
+      const sub = document.getElementById(`psub-${id}`).value.trim();
+      const url = document.getElementById(`purl-${id}`).value.trim();
+      const icon = document.getElementById(`picon-${id}`).value.trim() || "🌐";
+      const color = document.getElementById(`pcolor-${id}`).value;
+      if (!name || !url) { alert("नाम और लिंक ज़रूर डालें।"); return; }
+      await setDoc(doc(db, "portals", id), { name, sub, url, icon, color, order }, { merge: true });
+      await loadPortals();
+      await loadAdminPortals();
+      alert("पोर्टल सेव हो गया!");
+    };
+
+    window.deletePortal = async (id) => {
+      if (!confirm("क्या आप इस सरकारी पोर्टल को हटाना चाहते हैं?")) return;
+      await deleteDoc(doc(db, "portals", id));
+      await loadPortals();
+      await loadAdminPortals();
+    };
+
+    window.addNewPortal = async () => {
+      const name = document.getElementById("addPortalName").value.trim();
+      const sub = document.getElementById("addPortalSub").value.trim();
+      const url = document.getElementById("addPortalUrl").value.trim();
+      const icon = document.getElementById("addPortalIcon").value.trim() || "🌐";
+      const color = document.getElementById("addPortalColor").value;
+      if (!name || !url) { alert("पोर्टल का नाम और लिंक ज़रूर डालें।"); return; }
+      await addDoc(collection(db, "portals"), { name, sub, url, icon, color, order: 50 });
+      document.getElementById("addPortalName").value = "";
+      document.getElementById("addPortalSub").value = "";
+      document.getElementById("addPortalUrl").value = "";
+      await loadPortals();
+      await loadAdminPortals();
+      alert("नया सरकारी पोर्टल जुड़ गया!");
+    };
+
+    // Admin: Separate Editable Emergency & Representative Contacts
+    async function loadAdminContacts() {
+      const list = await fetchContactsList();
+      const eDiv = document.getElementById("adminEmergencyList");
+      const rDiv = document.getElementById("adminRepresentativesList");
+      eDiv.innerHTML = "";
+      rDiv.innerHTML = "";
+
+      list.forEach(c => {
+        const cat = detectCategory(c);
+        const isEmg = cat === "emergency";
+        const boxHtml = `
+          <div class="admin-contact-box ${isEmg ? 'emg-box' : ''}">
+            <select id="ccat-${c.id}">
+              <option value="rep" ${!isEmg ? 'selected' : ''}>👥 पंचायत प्रतिनिधि</option>
+              <option value="emergency" ${isEmg ? 'selected' : ''}>🚨 आपातकालीन / स्थानीय</option>
+            </select>
+            <input type="text" id="cname-${c.id}" value="${(c.name || '').replace(/"/g, '&quot;')}" placeholder="नाम" />
+            <input type="text" id="crole-${c.id}" value="${(c.role || '').replace(/"/g, '&quot;')}" placeholder="पद / विवरण" />
+            <input type="tel" id="cphone-${c.id}" value="${(c.phone || '').replace(/"/g, '&quot;')}" placeholder="फ़ोन / मोबाइल नंबर" />
+            <button class="btn btn-primary btn-sm" onclick="saveContact('${c.id}', ${c.order || 50})">सेव करें</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteContact('${c.id}')">हटाएं</button>
+          </div>`;
+
+        if (isEmg) eDiv.innerHTML += boxHtml;
+        else rDiv.innerHTML += boxHtml;
+      });
+    }
+
     window.saveContact = async (id, order) => {
+      const category = document.getElementById(`ccat-${id}`).value;
       const name = document.getElementById(`cname-${id}`).value.trim();
       const role = document.getElementById(`crole-${id}`).value.trim();
       const phone = document.getElementById(`cphone-${id}`).value.trim();
       try {
-        await setDoc(doc(db, "contacts", id), { name, role, phone, order }, { merge: true });
+        await setDoc(doc(db, "contacts", id), { category, name, role, phone, order }, { merge: true });
         await loadContacts();
         await loadAdminContacts();
         alert("नंबर सेव हो गया!");
@@ -1061,6 +1259,7 @@
     };
 
     window.addNewContact = async () => {
+      const category = document.getElementById("addContactCat").value;
       const name = document.getElementById("addContactName").value.trim();
       const role = document.getElementById("addContactRole").value.trim();
       const phone = document.getElementById("addContactPhone").value.trim();
@@ -1068,7 +1267,7 @@
         alert("नाम और मोबाइल नंबर ज़रूर डालें।");
         return;
       }
-      await addDoc(collection(db, "contacts"), { name, role, phone, order: 50 });
+      await addDoc(collection(db, "contacts"), { category, name, role, phone, order: 50 });
       document.getElementById("addContactName").value = "";
       document.getElementById("addContactRole").value = "";
       document.getElementById("addContactPhone").value = "";
@@ -1116,6 +1315,7 @@
 
     // Start
     handleVisitorCount();
+    loadPortals();
     loadPublicData();
     loadContacts();
   </script>
