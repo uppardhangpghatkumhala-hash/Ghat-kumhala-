@@ -107,6 +107,19 @@
     .welcome-card h2 { color: #fff; justify-content: center; margin-bottom: 4px; font-size: 1.1rem; }
     .welcome-card p { font-size: 0.82rem; opacity: 0.94; line-height: 1.4; }
 
+    .timing-strip {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
     .stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -132,15 +145,17 @@
       background: #f7fbf9;
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px 10px;
+      padding: 15px 10px;
       text-align: center;
       cursor: pointer;
       transition: transform 0.1s ease;
     }
     .action-tile:active { transform: scale(0.97); }
-    .action-tile .t-ico { font-size: 1.75rem; display: block; margin-bottom: 6px; }
+    .action-tile.full-span { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 13px 14px; text-align: left; }
+    .action-tile .t-ico { font-size: 1.7rem; display: block; margin-bottom: 5px; }
+    .action-tile.full-span .t-ico { margin-bottom: 0; font-size: 1.55rem; }
     .action-tile .t-title { font-size: 0.92rem; font-weight: 700; color: var(--primary-dark); }
-    .action-tile .t-sub { font-size: 0.72rem; color: var(--muted); margin-top: 3px; }
+    .action-tile .t-sub { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
 
     /* Dynamic Sarkari Portal Icons */
     .app-icon-grid {
@@ -188,13 +203,17 @@
       margin-bottom: 8px;
       font-size: 0.9rem;
     }
-    .work-item, .contact-item {
+    .work-item, .contact-item, .doc-item {
       background: #f8fbf9;
       border-left: 4px solid var(--accent);
       padding: 10px 12px;
       border-radius: 8px;
       margin-bottom: 8px;
     }
+    .doc-item { border-left-color: #2563eb; }
+    .doc-item strong { color: var(--primary-dark); font-size: 0.94rem; }
+    .doc-item p { font-size: 0.84rem; color: var(--text); margin-top: 4px; line-height: 1.45; }
+
     .contact-item {
       border-left-color: var(--primary);
       display: flex;
@@ -286,7 +305,7 @@
       background: #fff;
       margin-top: 3px;
     }
-    textarea { min-height: 80px; resize: vertical; }
+    textarea { min-height: 75px; resize: vertical; }
 
     .badge {
       display: inline-block;
@@ -301,6 +320,7 @@
     .badge.done { background: #dcfce7; color: #166534; }
     .badge.progress { background: #dbeafe; color: #1e40af; }
     .badge.head { background: #ede9fe; color: #5b21b6; margin-left: 4px; }
+    .badge.cat { background: #fee2e2; color: #991b1b; margin-bottom: 4px; }
 
     .modal-bg {
       display: none;
@@ -395,6 +415,11 @@
         </div>
       </div>
 
+      <!-- Editable Office Timing Strip -->
+      <div class="timing-strip" id="officeTimingText">
+        🏢 पंचायत कार्यालय समय: सुबह 10:00 से शाम 5:00 बजे तक (सोमवार–शनिवार)
+      </div>
+
       <div class="card">
         <h2>⚡ पंचायत सेवाएं</h2>
         <div class="tile-grid">
@@ -406,7 +431,7 @@
           <div class="action-tile" onclick="openScreen('notices')">
             <span class="t-ico">📢</span>
             <div class="t-title">ताज़ा सूचनाएँ</div>
-            <div class="t-sub">ग्राम सभा व घोषणाएं</div>
+            <div class="t-sub">ग्राम सभा, बिजली/पानी अलर्ट</div>
           </div>
           <div class="action-tile" onclick="openScreen('complaints')">
             <span class="t-ico">📝</span>
@@ -417,6 +442,13 @@
             <span class="t-ico">📞</span>
             <div class="t-title">संपर्क / 108</div>
             <div class="t-sub">इमरजेंसी व प्रतिनिधि नंबर</div>
+          </div>
+          <div class="action-tile full-span" onclick="openScreen('docs')">
+            <span class="t-ico">📋</span>
+            <div>
+              <div class="t-title">ज़रूरी कागज़ात की जानकारी</div>
+              <div class="t-sub">परिवार नकल, जन्म/मृत्यु, आय, जॉब कार्ड के लिए क्या चाहिए</div>
+            </div>
           </div>
         </div>
       </div>
@@ -478,7 +510,7 @@
     <section id="screen-notices" class="screen">
       <button class="back-btn" onclick="goHome()">← वापस होम पर जाएं</button>
       <div class="card">
-        <h2>📢 ताज़ा सूचना एवं ग्राम सभा</h2>
+        <h2>📢 ताज़ा सूचना एवं अलर्ट</h2>
         <div id="homeNoticesList"><p class="muted">अभी कोई सूचना नहीं है।</p></div>
       </div>
     </section>
@@ -521,20 +553,28 @@
       </div>
     </section>
 
-    <!-- ==================== 5. CONTACTS SCREEN (Separate Logos + WhatsApp) ==================== -->
+    <!-- ==================== 5. CONTACTS SCREEN ==================== -->
     <section id="screen-contacts" class="screen">
       <button class="back-btn" onclick="goHome()">← वापस होम पर जाएं</button>
 
-      <!-- Emergency & Local Services List with separate Red Logo -->
       <div class="card">
         <h2><span class="sec-logo logo-emg">🚨</span> आपातकालीन एवं स्थानीय नंबर</h2>
         <div id="emergencyList"><p class="muted">लोड हो रहे हैं...</p></div>
       </div>
 
-      <!-- Panchayat Representatives List with separate Green Logo -->
       <div class="card">
         <h2><span class="sec-logo logo-rep">👥</span> पंचायत प्रतिनिधि (प्रधान, सचिव व वार्ड)</h2>
         <div id="representativesList"><p class="muted">लोड हो रहे हैं...</p></div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. DOCUMENT CHECKLIST SCREEN ==================== -->
+    <section id="screen-docs" class="screen">
+      <button class="back-btn" onclick="goHome()">← वापस होम पर जाएं</button>
+      <div class="card">
+        <h2>📋 ज़रूरी कागज़ात की चेकलिस्ट</h2>
+        <p class="muted" style="margin-bottom:10px;">पंचायत या लोक मित्र केंद्र आने से पहले ये कागज़ साथ लाएँ:</p>
+        <div id="docsList"><p class="muted">लोड हो रहा है...</p></div>
       </div>
     </section>
   </main>
@@ -556,19 +596,35 @@
       </div>
 
       <div id="adminPanelBox" style="display:none;">
-        <!-- NOTICES -->
+        <!-- OFFICE TIMING -->
         <div>
-          <h3>📢 नई सूचना जोड़ें</h3>
-          <input type="text" id="newNoticeText" placeholder="सूचना लिखें (जैसे: ग्राम सभा बैठक...)" />
+          <h3>🏢 पंचायत कार्यालय समय</h3>
+          <input type="text" id="adminOfficeTiming" placeholder="जैसे: सुबह 10:00 से शाम 5:00 बजे तक (सोम–शनि)" />
+          <button class="btn btn-primary btn-sm" onclick="saveOfficeTiming()">समय सेव करें</button>
+        </div>
+
+        <!-- NOTICES WITH CATEGORY -->
+        <div class="admin-section">
+          <h3>📢 नई सूचना / अलर्ट जोड़ें</h3>
+          <select id="newNoticeCat">
+            <option value="सामान्य">📌 सामान्य सूचना</option>
+            <option value="ग्राम सभा">🏛️ ग्राम सभा</option>
+            <option value="बिजली कट">⚡ बिजली कट</option>
+            <option value="पानी सप्लाई">💧 पानी सप्लाई</option>
+            <option value="राशन डिपो">🍚 राशन डिपो</option>
+            <option value="हेल्थ कैंप">🏥 हेल्थ कैंप</option>
+          </select>
+          <input type="text" id="newNoticeText" placeholder="सूचना लिखें..." />
           <button class="btn btn-accent" onclick="addNotice()">सूचना जोड़ें</button>
           <div id="adminNoticesList" class="small" style="margin-top:8px;"></div>
         </div>
 
-        <!-- WORKS -->
+        <!-- WORKS WITH PHOTO LINK -->
         <div class="admin-section">
           <h3>🏗️ नया विकास कार्य जोड़ें / एडिट करें</h3>
           <input type="text" id="newWorkTitle" placeholder="कार्य का नाम" />
           <input type="text" id="newWorkBudget" placeholder="बजट / राशि (जैसे: ₹50,000)" />
+          <input type="url" id="newWorkPhoto" placeholder="फ़ोटो लिंक (वैकल्पिक - Google Drive / Photo URL)" />
           <label>वार्ड चुनें</label>
           <select id="newWorkWard">
             <option value="वार्ड 1">वार्ड 1</option>
@@ -596,11 +652,22 @@
           <div id="adminWorksList" class="small" style="margin-top:10px;"></div>
         </div>
 
+        <!-- EDITABLE DOCUMENT CHECKLIST -->
+        <div class="admin-section">
+          <h3>📋 कागज़ात चेकलिस्ट एडिट करें</h3>
+          <div id="adminDocsList"><p class="small">लोड हो रहा है...</p></div>
+          <div class="admin-contact-box" style="margin-top:8px;">
+            <strong class="small">➕ नया कागज़ात नियम जोड़ें</strong>
+            <input type="text" id="addDocTitle" placeholder="सेवा का नाम (जैसे: आय प्रमाण पत्र)" />
+            <textarea id="addDocDetail" placeholder="क्या-क्या कागज़ चाहिए लिखें..."></textarea>
+            <button class="btn btn-accent btn-sm" onclick="addNewDoc()">जोड़ें</button>
+          </div>
+        </div>
+
         <!-- EDITABLE SARKARI PORTALS -->
         <div class="admin-section">
           <h3>🏛️ सरकारी पोर्टल एडिट करें / नया जोड़ें</h3>
           <div id="adminPortalsList"><p class="small">लोड हो रहे हैं...</p></div>
-
           <div class="admin-contact-box" style="margin-top:10px;">
             <strong class="small">➕ नया सरकारी पोर्टल जोड़ें</strong>
             <input type="text" id="addPortalName" placeholder="पोर्टल का नाम (जैसे: PM Kisan)" />
@@ -618,19 +685,15 @@
           </div>
         </div>
 
-        <!-- EDITABLE EMERGENCY NUMBERS -->
+        <!-- EDITABLE EMERGENCY & REP CONTACTS -->
         <div class="admin-section">
           <h3>🚨 आपातकालीन एवं स्थानीय नंबर एडिट करें</h3>
           <div id="adminEmergencyList"><p class="small">लोड हो रहे हैं...</p></div>
         </div>
-
-        <!-- EDITABLE PANCHAYAT REPRESENTATIVES -->
         <div class="admin-section">
           <h3>👥 पंचायत प्रतिनिधि नंबर एडिट करें</h3>
           <div id="adminRepresentativesList"><p class="small">लोड हो रहे हैं...</p></div>
         </div>
-
-        <!-- ADD NEW CONTACT -->
         <div class="admin-contact-box" style="margin-top:10px;">
           <strong class="small">➕ नया संपर्क / इमरजेंसी नंबर जोड़ें</strong>
           <select id="addContactCat">
@@ -680,7 +743,15 @@
     const auth = getAuth(app);
 
     const WHATSAPP_NUMBER = "918219041518";
+    const DEFAULT_TIMING = "🏢 पंचायत कार्यालय समय: सुबह 10:00 से शाम 5:00 बजे तक (सोमवार–शनिवार)";
     let ALL_WORKS_CACHE = [];
+
+    const DEFAULT_DOCS = [
+      { id: "d1", order: 1, title: "परिवार रजिस्टर नकल", detail: "आधार कार्ड, परिवार के मुखिया का नाम व पुराना नकल नंबर (यदि हो)।" },
+      { id: "d2", order: 2, title: "जन्म / मृत्यु प्रमाण पत्र", detail: "अस्पताल की पर्ची/रिपोर्ट, माता-पिता का आधार कार्ड, और परिवार रजिस्टर नकल।" },
+      { id: "d3", order: 3, title: "VB-G RAM G जॉब कार्ड", detail: "आधार कार्ड (परिवार के सभी वयस्क सदस्य), बैंक पासबुक की कॉपी, और पासपोर्ट साइज़ फ़ोटो।" },
+      { id: "d4", order: 4, title: "आय / बोनाफाइड प्रमाण पत्र", detail: "आधार कार्ड, परिवार रजिस्टर नकल, राशन कार्ड, और पटवारी की रिपोर्ट (e-District HP से)।" }
+    ];
 
     const DEFAULT_PORTALS = [
       { id: "p1", order: 1, name: "e-GramSwaraj", sub: "फंड व कार्य रिकॉर्ड", url: "https://egramswaraj.gov.in/", icon: "📊", color: "#2563eb" },
@@ -712,18 +783,13 @@
     window.openScreen = (name, fromBack = false) => {
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
       document.getElementById('screen-' + name).classList.add('active');
-      if (!fromBack) {
-        history.pushState({ screen: name }, "", "#" + name);
-      }
+      if (!fromBack) history.pushState({ screen: name }, "", "#" + name);
       window.scrollTo({ top: 0, behavior: "instant" });
     };
 
     window.goHome = () => {
-      if (location.hash && location.hash !== "#home") {
-        history.back();
-      } else {
-        window.openScreen('home', true);
-      }
+      if (location.hash && location.hash !== "#home") history.back();
+      else window.openScreen('home', true);
     };
 
     history.replaceState({ screen: "home" }, "", "#home");
@@ -738,8 +804,8 @@
       window.openScreen(target, true);
     });
 
-    // 1. Live Visitor Counter
-    async function handleVisitorCount() {
+    // 1. Live Visitor Counter & Office Timing
+    async function handleVisitorAndTiming() {
       const statsRef = doc(db, "meta", "stats");
       try {
         if (!sessionStorage.getItem("gk_visited")) {
@@ -747,14 +813,48 @@
           sessionStorage.setItem("gk_visited", "1");
         }
         const snap = await getDoc(statsRef);
-        const count = snap.exists() ? (snap.data().visitors || 1) : 1;
-        document.getElementById("statVisitors").textContent = count;
+        const data = snap.exists() ? snap.data() : {};
+        document.getElementById("statVisitors").textContent = data.visitors || 1;
+        const timing = data.officeTiming || DEFAULT_TIMING;
+        document.getElementById("officeTimingText").textContent = timing;
+        const timingInput = document.getElementById("adminOfficeTiming");
+        if (timingInput) timingInput.value = timing;
       } catch (e) {
-        console.log("Visitor error:", e);
+        console.log("Meta error:", e);
       }
     }
 
-    // 2. Dynamic Sarkari Portals
+    window.saveOfficeTiming = async () => {
+      const timing = document.getElementById("adminOfficeTiming").value.trim() || DEFAULT_TIMING;
+      await setDoc(doc(db, "meta", "stats"), { officeTiming: timing }, { merge: true });
+      document.getElementById("officeTimingText").textContent = timing;
+      alert("कार्यालय समय सेव हो गया!");
+    };
+
+    // 2. Document Checklist
+    async function fetchDocsList() {
+      try {
+        const snap = await getDocs(collection(db, "docs"));
+        if (snap.empty) return DEFAULT_DOCS;
+        const list = [];
+        snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+        list.sort((a, b) => (a.order || 99) - (b.order || 99));
+        return list;
+      } catch (e) {
+        return DEFAULT_DOCS;
+      }
+    }
+
+    async function loadDocs() {
+      const list = await fetchDocsList();
+      const div = document.getElementById("docsList");
+      div.innerHTML = "";
+      list.forEach(d => {
+        div.innerHTML += `<div class="doc-item"><strong>📄 ${d.title || ""}</strong><p>${d.detail || ""}</p></div>`;
+      });
+    }
+
+    // 3. Dynamic Sarkari Portals
     async function fetchPortalsList() {
       try {
         const snap = await getDocs(collection(db, "portals"));
@@ -773,18 +873,16 @@
       const grid = document.getElementById("portalsGrid");
       grid.innerHTML = "";
       list.forEach(p => {
-        const color = p.color || "#2563eb";
-        const icon = p.icon || "🌐";
         grid.innerHTML += `
           <a class="app-icon-tile" href="${p.url || '#'}" target="_blank">
-            <div class="app-icon-circle" style="background:${color};">${icon}</div>
+            <div class="app-icon-circle" style="background:${p.color || '#2563eb'};">${p.icon || '🌐'}</div>
             <div>${p.name || ""}</div>
             <div class="app-icon-sub">${p.sub || ""}</div>
           </a>`;
       });
     }
 
-    // 3. Contacts (Separate Emergency & Representatives + WhatsApp Button)
+    // 4. Contacts (Separate Emergency & Representatives + WhatsApp)
     async function fetchContactsList() {
       try {
         const snap = await getDocs(collection(db, "contacts"));
@@ -807,9 +905,7 @@
         text.includes("थाना") || text.includes("police") || text.includes("forest") ||
         text.includes("lineman") || text.includes("बिजली") || text.includes("एम्बुलेंस") ||
         text.includes("फायर") || text.includes("स्वास्थ्य") || text.includes("वन")
-      ) {
-        return "emergency";
-      }
+      ) return "emergency";
       return "rep";
     }
 
@@ -846,16 +942,12 @@
             </div>
             ${actionsHtml}
           </div>`;
-
         if (isEmg) eDiv.innerHTML += html;
         else rDiv.innerHTML += html;
       });
-
-      if (!eDiv.innerHTML) eDiv.innerHTML = `<p class="muted">अभी कोई आपातकालीन नंबर नहीं है।</p>`;
-      if (!rDiv.innerHTML) rDiv.innerHTML = `<p class="muted">अभी कोई प्रतिनिधि नंबर नहीं है।</p>`;
     }
 
-    // 4. Notices & Works
+    // 5. Notices & Works
     window.renderFilteredWorks = () => {
       const wardF = document.getElementById("filterWard").value;
       const headF = document.getElementById("filterHead").value;
@@ -864,20 +956,15 @@
       const filtered = ALL_WORKS_CACHE.filter(w => {
         const wWard = (w.ward || "सामान्य / सभी").trim();
         const wHead = (w.head || "अन्य").trim();
-        const matchWard = (wardF === "ALL") || (wWard === wardF);
-        const matchHead = (headF === "ALL") || (wHead === headF);
-        return matchWard && matchHead;
+        return ((wardF === "ALL") || (wWard === wardF)) && ((headF === "ALL") || (wHead === headF));
       });
 
       const total = filtered.length;
       const done = filtered.filter(w => w.status === "पूर्ण").length;
-      const ongoing = total - done;
-
       document.getElementById("worksFilterSummary").innerHTML = `
         <span>कुल: ${total}</span>
-        <span>चालू/स्वीकृत: ${ongoing}</span>
-        <span>पूर्ण: ${done}</span>
-      `;
+        <span>चालू/स्वीकृत: ${total - done}</span>
+        <span>पूर्ण: ${done}</span>`;
 
       if (filtered.length === 0) {
         wDiv.innerHTML = `<p class="muted">इस फ़िल्टर के लिए अभी कोई विकास कार्य नहीं है।</p>`;
@@ -887,6 +974,9 @@
       wDiv.innerHTML = "";
       filtered.forEach(w => {
         const badgeClass = w.status === "पूर्ण" ? "done" : (w.status === "चालू" ? "progress" : "");
+        const photoBtn = w.photoUrl
+          ? `<a class="btn btn-outline btn-sm" href="${w.photoUrl}" target="_blank">📸 फ़ोटो देखें</a>`
+          : "";
         wDiv.innerHTML += `<div class="work-item">
           <strong>${w.title}</strong><br>
           <span class="badge ${badgeClass}">${w.status}</span>
@@ -895,6 +985,7 @@
             ${w.ward ? `📍 ${w.ward}` : ""}
             ${w.budget ? ` &nbsp;•&nbsp; 💰 ${w.budget}` : ""}
           </div>
+          ${photoBtn}
         </div>`;
       });
     };
@@ -909,7 +1000,8 @@
           nDiv.innerHTML = "";
           nSnap.forEach(d => {
             const n = d.data();
-            nDiv.innerHTML += `<div class="notice-item">${n.text}${n.date ? `<div class="small" style="margin-top:4px;">📅 ${n.date}</div>` : ""}</div>`;
+            const catHtml = n.category ? `<span class="badge cat">${n.category}</span><br>` : "";
+            nDiv.innerHTML += `<div class="notice-item">${catHtml}${n.text}${n.date ? `<div class="small" style="margin-top:4px;">📅 ${n.date}</div>` : ""}</div>`;
           });
         }
 
@@ -930,13 +1022,12 @@
       }
     }
 
-    // 5. Submit Complaint
+    // 6. Submit & Track Complaint
     document.getElementById("complaintForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const btn = document.getElementById("compSubmitBtn");
       btn.disabled = true;
       btn.textContent = "दर्ज हो रही है...";
-
       const name = document.getElementById("compName").value.trim();
       const phone = document.getElementById("compPhone").value.trim();
       const ward = document.getElementById("compWard").value;
@@ -945,22 +1036,13 @@
 
       try {
         await addDoc(collection(db, "complaints"), {
-          trackId, name, phone, ward, text,
-          status: "Pending",
-          actionTaken: "",
+          trackId, name, phone, ward, text, status: "Pending", actionTaken: "",
           createdAt: new Date().toLocaleString("en-IN")
         });
-
-        const msg = `*नई शिकायत - ग्राम पंचायत घाट कुम्हाला*%0A` +
-                    `ID: ${trackId}%0Aनाम: ${name}%0Aमोबाइल: ${phone}%0Aवार्ड: ${ward}%0A` +
-                    `विवरण: ${text}%0A%0A(फ़ोटो/वीडियो हो तो इसी मैसेज के साथ अटैच कर दें)`;
-
+        const msg = `*नई शिकायत - ग्राम पंचायत घाट कुम्हाला*%0AID: ${trackId}%0Aनाम: ${name}%0Aमोबाइल: ${phone}%0Aवार्ड: ${ward}%0Aविवरण: ${text}`;
         document.getElementById("compResult").innerHTML = `
-          <div class="work-item">
-            ✅ आपकी शिकायत पोर्टल पर दर्ज हो गई है!<br>
-            <strong>Tracking ID: ${trackId}</strong> (इसे नोट कर लें)
-            <a class="btn btn-accent" href="https://wa.me/${WHATSAPP_NUMBER}?text=${msg}" target="_blank">📲 WhatsApp पर फ़ोटो/वीडियो सहित भेजें</a>
-          </div>`;
+          <div class="work-item">✅ शिकायत दर्ज हो गई!<br><strong>Tracking ID: ${trackId}</strong>
+          <a class="btn btn-accent" href="https://wa.me/${WHATSAPP_NUMBER}?text=${msg}" target="_blank">📲 WhatsApp पर फ़ोटो/वीडियो सहित भेजें</a></div>`;
         e.target.reset();
       } catch (err) {
         alert("समस्या आई: " + err.message);
@@ -970,14 +1052,12 @@
       }
     });
 
-    // 6. Track Complaint
     window.trackComplaint = async () => {
       const id = document.getElementById("trackInput").value.trim().toUpperCase();
       const resDiv = document.getElementById("trackResult");
       if (!id) return;
       resDiv.innerHTML = `<p class="muted">खोज रहे हैं...</p>`;
-      const q = query(collection(db, "complaints"), where("trackId", "==", id));
-      const snap = await getDocs(q);
+      const snap = await getDocs(query(collection(db, "complaints"), where("trackId", "==", id)));
       if (snap.empty) {
         resDiv.innerHTML = `<p class="muted">इस ID से कोई शिकायत नहीं मिली।</p>`;
       } else {
@@ -986,15 +1066,11 @@
         const actionHtml = c.actionTaken
           ? `<div class="action-box"><strong>📌 की गई कार्यवाही:</strong><br>${c.actionTaken}</div>`
           : `<div class="small" style="margin-top:6px;">अभी कार्यवाही अपडेट नहीं की गई है।</div>`;
-        resDiv.innerHTML = `<div class="work-item">
-          <strong>ID: ${c.trackId}</strong> | <span class="badge ${badgeClass}">${c.status}</span><br>
-          ${c.text}<br><span class="small">${c.ward} • ${c.createdAt}</span>
-          ${actionHtml}
-        </div>`;
+        resDiv.innerHTML = `<div class="work-item"><strong>ID: ${c.trackId}</strong> | <span class="badge ${badgeClass}">${c.status}</span><br>${c.text}<br><span class="small">${c.ward} • ${c.createdAt}</span>${actionHtml}</div>`;
       }
     };
 
-    // 7. Hidden Admin Trigger (5 taps) + Back Button support
+    // 7. Hidden Admin Trigger (5 taps)
     let tapCount = 0, tapTimer;
     document.getElementById("appHeader").addEventListener("click", () => {
       tapCount++;
@@ -1010,12 +1086,9 @@
       document.getElementById("adminModal").classList.remove("open");
       if (location.hash === "#admin") history.back();
     };
-
     window.adminLogin = async () => {
-      const email = document.getElementById("adminEmail").value;
-      const pass = document.getElementById("adminPass").value;
       try {
-        await signInWithEmailAndPassword(auth, email, pass);
+        await signInWithEmailAndPassword(auth, document.getElementById("adminEmail").value, document.getElementById("adminPass").value);
       } catch (e) {
         alert("लॉगिन फ़ेल: " + e.message);
       }
@@ -1028,6 +1101,7 @@
       if (user) {
         loadAdminNotices();
         loadAdminWorks();
+        loadAdminDocs();
         loadAdminPortals();
         loadAdminContacts();
         loadAdminComplaints();
@@ -1037,242 +1111,248 @@
     // Admin: Notices
     window.addNotice = async () => {
       const text = document.getElementById("newNoticeText").value.trim();
+      const category = document.getElementById("newNoticeCat").value;
       if (!text) return;
-      const date = new Date().toLocaleDateString("en-IN");
-      await addDoc(collection(db, "notices"), { text, date });
+      await addDoc(collection(db, "notices"), { text, category, date: new Date().toLocaleDateString("en-IN") });
       document.getElementById("newNoticeText").value = "";
-      loadPublicData();
-      loadAdminNotices();
+      loadPublicData(); loadAdminNotices();
       alert("सूचना जुड़ गई!");
     };
-
     async function loadAdminNotices() {
       const snap = await getDocs(collection(db, "notices"));
       const div = document.getElementById("adminNoticesList");
       div.innerHTML = "";
       snap.forEach(d => {
         const n = d.data();
-        div.innerHTML += `<div class="notice-item">${n.text}<br>
-          <span class="small">${n.date || ''}</span>
-          <button class="btn btn-danger btn-sm" onclick="deleteNotice('${d.id}')">हटाएं</button>
-        </div>`;
+        div.innerHTML += `<div class="notice-item"><strong>${n.category || 'सूचना'}:</strong> ${n.text}<br><span class="small">${n.date || ''}</span> <button class="btn btn-danger btn-sm" onclick="deleteNotice('${d.id}')">हटाएं</button></div>`;
       });
     }
-
     window.deleteNotice = async (id) => {
-      if (!confirm("क्या आप इस सूचना को हटाना चाहते हैं?")) return;
+      if (!confirm("सूचना हटाएं?")) return;
       await deleteDoc(doc(db, "notices", id));
-      loadPublicData();
-      loadAdminNotices();
+      loadPublicData(); loadAdminNotices();
     };
 
     // Admin: Works
     window.addWork = async () => {
       const title = document.getElementById("newWorkTitle").value.trim();
-      const budget = document.getElementById("newWorkBudget").value.trim();
-      const ward = document.getElementById("newWorkWard").value;
-      const head = document.getElementById("newWorkHead").value;
-      const status = document.getElementById("newWorkStatus").value;
       if (!title) return;
-      await addDoc(collection(db, "works"), { title, budget, ward, head, status });
+      await addDoc(collection(db, "works"), {
+        title,
+        budget: document.getElementById("newWorkBudget").value.trim(),
+        photoUrl: document.getElementById("newWorkPhoto").value.trim(),
+        ward: document.getElementById("newWorkWard").value,
+        head: document.getElementById("newWorkHead").value,
+        status: document.getElementById("newWorkStatus").value
+      });
       document.getElementById("newWorkTitle").value = "";
       document.getElementById("newWorkBudget").value = "";
-      loadPublicData();
-      loadAdminWorks();
+      document.getElementById("newWorkPhoto").value = "";
+      loadPublicData(); loadAdminWorks();
       alert("विकास कार्य जुड़ गया!");
     };
-
     async function loadAdminWorks() {
       const snap = await getDocs(collection(db, "works"));
       const div = document.getElementById("adminWorksList");
-      if (snap.empty) {
-        div.innerHTML = `<p class="small">अभी कोई विकास कार्य नहीं है।</p>`;
-        return;
-      }
-      div.innerHTML = "";
+      div.innerHTML = snap.empty ? `<p class="small">अभी कोई विकास कार्य नहीं है।</p>` : "";
       snap.forEach(d => {
         const w = d.data();
-        const title = (w.title || "").replace(/"/g, '&quot;');
-        const budget = (w.budget || "").replace(/"/g, '&quot;');
-        const curWard = w.ward || "सामान्य / सभी";
-        const curHead = w.head || "अन्य";
+        const curWard = w.ward || "सामान्य / सभी", curHead = w.head || "अन्य";
         div.innerHTML += `
           <div class="admin-contact-box">
-            <input type="text" id="wtitle-${d.id}" value="${title}" placeholder="कार्य का नाम" />
-            <input type="text" id="wbudget-${d.id}" value="${budget}" placeholder="बजट (₹)" />
+            <input type="text" id="wtitle-${d.id}" value="${(w.title||'').replace(/"/g,'&quot;')}" placeholder="कार्य का नाम" />
+            <input type="text" id="wbudget-${d.id}" value="${(w.budget||'').replace(/"/g,'&quot;')}" placeholder="बजट (₹)" />
+            <input type="url" id="wphoto-${d.id}" value="${(w.photoUrl||'').replace(/"/g,'&quot;')}" placeholder="फ़ोटो लिंक (वैकल्पिक)" />
             <select id="wward-${d.id}">
-              <option value="वार्ड 1" ${curWard === 'वार्ड 1' ? 'selected' : ''}>वार्ड 1</option>
-              <option value="वार्ड 2" ${curWard === 'वार्ड 2' ? 'selected' : ''}>वार्ड 2</option>
-              <option value="वार्ड 3" ${curWard === 'वार्ड 3' ? 'selected' : ''}>वार्ड 3</option>
-              <option value="वार्ड 4" ${curWard === 'वार्ड 4' ? 'selected' : ''}>वार्ड 4</option>
-              <option value="वार्ड 5" ${curWard === 'वार्ड 5' ? 'selected' : ''}>वार्ड 5</option>
-              <option value="सामान्य / सभी" ${curWard === 'सामान्य / सभी' ? 'selected' : ''}>सामान्य / सभी</option>
+              <option value="वार्ड 1" ${curWard==='वार्ड 1'?'selected':''}>वार्ड 1</option>
+              <option value="वार्ड 2" ${curWard==='वार्ड 2'?'selected':''}>वार्ड 2</option>
+              <option value="वार्ड 3" ${curWard==='वार्ड 3'?'selected':''}>वार्ड 3</option>
+              <option value="वार्ड 4" ${curWard==='वार्ड 4'?'selected':''}>वार्ड 4</option>
+              <option value="वार्ड 5" ${curWard==='वार्ड 5'?'selected':''}>वार्ड 5</option>
+              <option value="सामान्य / सभी" ${curWard==='सामान्य / सभी'?'selected':''}>सामान्य / सभी</option>
             </select>
             <select id="whead-${d.id}">
-              <option value="VB-G RAM G" ${curHead === 'VB-G RAM G' ? 'selected' : ''}>VB-G RAM G</option>
-              <option value="15th Finance Commission" ${curHead === '15th Finance Commission' ? 'selected' : ''}>15th Finance Commission</option>
-              <option value="State Finance Commission" ${curHead === 'State Finance Commission' ? 'selected' : ''}>State Finance Commission</option>
-              <option value="MPLAD / MLALAD" ${curHead === 'MPLAD / MLALAD' ? 'selected' : ''}>MPLAD / MLALAD</option>
-              <option value="अन्य" ${curHead === 'अन्य' ? 'selected' : ''}>अन्य</option>
+              <option value="VB-G RAM G" ${curHead==='VB-G RAM G'?'selected':''}>VB-G RAM G</option>
+              <option value="15th Finance Commission" ${curHead==='15th Finance Commission'?'selected':''}>15th Finance Commission</option>
+              <option value="State Finance Commission" ${curHead==='State Finance Commission'?'selected':''}>State Finance Commission</option>
+              <option value="MPLAD / MLALAD" ${curHead==='MPLAD / MLALAD'?'selected':''}>MPLAD / MLALAD</option>
+              <option value="अन्य" ${curHead==='अन्य'?'selected':''}>अन्य</option>
             </select>
             <select id="wstatus-${d.id}">
-              <option value="स्वीकृत" ${w.status === 'स्वीकृत' ? 'selected' : ''}>स्वीकृत</option>
-              <option value="चालू" ${w.status === 'चालू' ? 'selected' : ''}>चालू</option>
-              <option value="पूर्ण" ${w.status === 'पूर्ण' ? 'selected' : ''}>पूर्ण</option>
+              <option value="स्वीकृत" ${w.status==='स्वीकृत'?'selected':''}>स्वीकृत</option>
+              <option value="चालू" ${w.status==='चालू'?'selected':''}>चालू</option>
+              <option value="पूर्ण" ${w.status==='पूर्ण'?'selected':''}>पूर्ण</option>
             </select>
             <button class="btn btn-primary btn-sm" onclick="saveWorkEdit('${d.id}')">अपडेट / सेव करें</button>
             <button class="btn btn-danger btn-sm" onclick="deleteWork('${d.id}')">हटाएं</button>
           </div>`;
       });
     }
-
     window.saveWorkEdit = async (id) => {
       const title = document.getElementById(`wtitle-${id}`).value.trim();
-      const budget = document.getElementById(`wbudget-${id}`).value.trim();
-      const ward = document.getElementById(`wward-${id}`).value;
-      const head = document.getElementById(`whead-${id}`).value;
-      const status = document.getElementById(`wstatus-${id}`).value;
-      if (!title) { alert("कार्य का नाम खाली नहीं छोड़ सकते।"); return; }
-      await updateDoc(doc(db, "works", id), { title, budget, ward, head, status });
-      loadPublicData();
-      loadAdminWorks();
+      if (!title) return;
+      await updateDoc(doc(db, "works", id), {
+        title,
+        budget: document.getElementById(`wbudget-${id}`).value.trim(),
+        photoUrl: document.getElementById(`wphoto-${id}`).value.trim(),
+        ward: document.getElementById(`wward-${id}`).value,
+        head: document.getElementById(`whead-${id}`).value,
+        status: document.getElementById(`wstatus-${id}`).value
+      });
+      loadPublicData(); loadAdminWorks();
       alert("कार्य अपडेट हो गया!");
     };
-
     window.deleteWork = async (id) => {
-      if (!confirm("क्या आप इस विकास कार्य को हटाना चाहते हैं?")) return;
+      if (!confirm("कार्य हटाएं?")) return;
       await deleteDoc(doc(db, "works", id));
-      loadPublicData();
-      loadAdminWorks();
+      loadPublicData(); loadAdminWorks();
     };
 
-    // Admin: Editable Sarkari Portals
+    // Admin: Docs Checklist
+    async function loadAdminDocs() {
+      const list = await fetchDocsList();
+      const div = document.getElementById("adminDocsList");
+      div.innerHTML = "";
+      list.forEach(d => {
+        div.innerHTML += `<div class="admin-contact-box">
+          <input type="text" id="dtitle-${d.id}" value="${(d.title||'').replace(/"/g,'&quot;')}" placeholder="सेवा का नाम" />
+          <textarea id="ddetail-${d.id}" placeholder="कागज़ात लिखें...">${d.detail||''}</textarea>
+          <button class="btn btn-primary btn-sm" onclick="saveDoc('${d.id}', ${d.order||50})">सेव करें</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteDocItem('${d.id}')">हटाएं</button>
+        </div>`;
+      });
+    }
+    window.saveDoc = async (id, order) => {
+      await setDoc(doc(db, "docs", id), {
+        title: document.getElementById(`dtitle-${id}`).value.trim(),
+        detail: document.getElementById(`ddetail-${id}`).value.trim(),
+        order
+      }, { merge: true });
+      loadDocs(); loadAdminDocs();
+      alert("कागज़ात जानकारी सेव हो गई!");
+    };
+    window.deleteDocItem = async (id) => {
+      if (!confirm("हटाएं?")) return;
+      await deleteDoc(doc(db, "docs", id));
+      loadDocs(); loadAdminDocs();
+    };
+    window.addNewDoc = async () => {
+      const title = document.getElementById("addDocTitle").value.trim();
+      const detail = document.getElementById("addDocDetail").value.trim();
+      if (!title || !detail) return;
+      await addDoc(collection(db, "docs"), { title, detail, order: 50 });
+      document.getElementById("addDocTitle").value = "";
+      document.getElementById("addDocDetail").value = "";
+      loadDocs(); loadAdminDocs();
+      alert("जुड़ गया!");
+    };
+
+    // Admin: Portals
     async function loadAdminPortals() {
       const list = await fetchPortalsList();
       const div = document.getElementById("adminPortalsList");
       div.innerHTML = "";
       list.forEach(p => {
-        div.innerHTML += `
-          <div class="admin-contact-box">
-            <input type="text" id="pname-${p.id}" value="${(p.name || '').replace(/"/g, '&quot;')}" placeholder="पोर्टल नाम" />
-            <input type="text" id="psub-${p.id}" value="${(p.sub || '').replace(/"/g, '&quot;')}" placeholder="छोटा विवरण" />
-            <input type="url" id="purl-${p.id}" value="${(p.url || '').replace(/"/g, '&quot;')}" placeholder="लिंक (https://...)" />
-            <input type="text" id="picon-${p.id}" value="${(p.icon || '🌐').replace(/"/g, '&quot;')}" placeholder="इमोजी / आइकन" />
-            <select id="pcolor-${p.id}">
-              <option value="#2563eb" ${p.color === '#2563eb' ? 'selected' : ''}>नीला (Blue)</option>
-              <option value="#059669" ${p.color === '#059669' ? 'selected' : ''}>हरा (Green)</option>
-              <option value="#d97706" ${p.color === '#d97706' ? 'selected' : ''}>नारंगी (Orange)</option>
-              <option value="#7c3aed" ${p.color === '#7c3aed' ? 'selected' : ''}>बैंगनी (Purple)</option>
-              <option value="#dc2626" ${p.color === '#dc2626' ? 'selected' : ''}>लाल (Red)</option>
-            </select>
-            <button class="btn btn-primary btn-sm" onclick="savePortal('${p.id}', ${p.order || 50})">सेव करें</button>
-            <button class="btn btn-danger btn-sm" onclick="deletePortal('${p.id}')">हटाएं</button>
-          </div>`;
+        div.innerHTML += `<div class="admin-contact-box">
+          <input type="text" id="pname-${p.id}" value="${(p.name||'').replace(/"/g,'&quot;')}" placeholder="पोर्टल नाम" />
+          <input type="text" id="psub-${p.id}" value="${(p.sub||'').replace(/"/g,'&quot;')}" placeholder="छोटा विवरण" />
+          <input type="url" id="purl-${p.id}" value="${(p.url||'').replace(/"/g,'&quot;')}" placeholder="लिंक" />
+          <input type="text" id="picon-${p.id}" value="${(p.icon||'🌐').replace(/"/g,'&quot;')}" placeholder="आइकन" />
+          <select id="pcolor-${p.id}">
+            <option value="#2563eb" ${p.color==='#2563eb'?'selected':''}>नीला (Blue)</option>
+            <option value="#059669" ${p.color==='#059669'?'selected':''}>हरा (Green)</option>
+            <option value="#d97706" ${p.color==='#d97706'?'selected':''}>नारंगी (Orange)</option>
+            <option value="#7c3aed" ${p.color==='#7c3aed'?'selected':''}>बैंगनी (Purple)</option>
+            <option value="#dc2626" ${p.color==='#dc2626'?'selected':''}>लाल (Red)</option>
+          </select>
+          <button class="btn btn-primary btn-sm" onclick="savePortal('${p.id}', ${p.order||50})">सेव करें</button>
+          <button class="btn btn-danger btn-sm" onclick="deletePortal('${p.id}')">हटाएं</button>
+        </div>`;
       });
     }
-
     window.savePortal = async (id, order) => {
-      const name = document.getElementById(`pname-${id}`).value.trim();
-      const sub = document.getElementById(`psub-${id}`).value.trim();
-      const url = document.getElementById(`purl-${id}`).value.trim();
-      const icon = document.getElementById(`picon-${id}`).value.trim() || "🌐";
-      const color = document.getElementById(`pcolor-${id}`).value;
-      if (!name || !url) { alert("नाम और लिंक ज़रूर डालें।"); return; }
-      await setDoc(doc(db, "portals", id), { name, sub, url, icon, color, order }, { merge: true });
-      await loadPortals();
-      await loadAdminPortals();
+      await setDoc(doc(db, "portals", id), {
+        name: document.getElementById(`pname-${id}`).value.trim(),
+        sub: document.getElementById(`psub-${id}`).value.trim(),
+        url: document.getElementById(`purl-${id}`).value.trim(),
+        icon: document.getElementById(`picon-${id}`).value.trim() || "🌐",
+        color: document.getElementById(`pcolor-${id}`).value,
+        order
+      }, { merge: true });
+      loadPortals(); loadAdminPortals();
       alert("पोर्टल सेव हो गया!");
     };
-
     window.deletePortal = async (id) => {
-      if (!confirm("क्या आप इस सरकारी पोर्टल को हटाना चाहते हैं?")) return;
+      if (!confirm("पोर्टल हटाएं?")) return;
       await deleteDoc(doc(db, "portals", id));
-      await loadPortals();
-      await loadAdminPortals();
+      loadPortals(); loadAdminPortals();
     };
-
     window.addNewPortal = async () => {
       const name = document.getElementById("addPortalName").value.trim();
-      const sub = document.getElementById("addPortalSub").value.trim();
       const url = document.getElementById("addPortalUrl").value.trim();
-      const icon = document.getElementById("addPortalIcon").value.trim() || "🌐";
-      const color = document.getElementById("addPortalColor").value;
-      if (!name || !url) { alert("पोर्टल का नाम और लिंक ज़रूर डालें।"); return; }
-      await addDoc(collection(db, "portals"), { name, sub, url, icon, color, order: 50 });
+      if (!name || !url) return;
+      await addDoc(collection(db, "portals"), {
+        name, sub: document.getElementById("addPortalSub").value.trim(), url,
+        icon: document.getElementById("addPortalIcon").value.trim() || "🌐",
+        color: document.getElementById("addPortalColor").value, order: 50
+      });
       document.getElementById("addPortalName").value = "";
       document.getElementById("addPortalSub").value = "";
       document.getElementById("addPortalUrl").value = "";
-      await loadPortals();
-      await loadAdminPortals();
-      alert("नया सरकारी पोर्टल जुड़ गया!");
+      loadPortals(); loadAdminPortals();
+      alert("नया पोर्टल जुड़ गया!");
     };
 
-    // Admin: Separate Editable Emergency & Representative Contacts
+    // Admin: Contacts
     async function loadAdminContacts() {
       const list = await fetchContactsList();
       const eDiv = document.getElementById("adminEmergencyList");
       const rDiv = document.getElementById("adminRepresentativesList");
-      eDiv.innerHTML = "";
-      rDiv.innerHTML = "";
-
+      eDiv.innerHTML = ""; rDiv.innerHTML = "";
       list.forEach(c => {
-        const cat = detectCategory(c);
-        const isEmg = cat === "emergency";
-        const boxHtml = `
-          <div class="admin-contact-box ${isEmg ? 'emg-box' : ''}">
-            <select id="ccat-${c.id}">
-              <option value="rep" ${!isEmg ? 'selected' : ''}>👥 पंचायत प्रतिनिधि</option>
-              <option value="emergency" ${isEmg ? 'selected' : ''}>🚨 आपातकालीन / स्थानीय</option>
-            </select>
-            <input type="text" id="cname-${c.id}" value="${(c.name || '').replace(/"/g, '&quot;')}" placeholder="नाम" />
-            <input type="text" id="crole-${c.id}" value="${(c.role || '').replace(/"/g, '&quot;')}" placeholder="पद / विवरण" />
-            <input type="tel" id="cphone-${c.id}" value="${(c.phone || '').replace(/"/g, '&quot;')}" placeholder="फ़ोन / मोबाइल नंबर" />
-            <button class="btn btn-primary btn-sm" onclick="saveContact('${c.id}', ${c.order || 50})">सेव करें</button>
-            <button class="btn btn-danger btn-sm" onclick="deleteContact('${c.id}')">हटाएं</button>
-          </div>`;
-
-        if (isEmg) eDiv.innerHTML += boxHtml;
-        else rDiv.innerHTML += boxHtml;
+        const isEmg = detectCategory(c) === "emergency";
+        const boxHtml = `<div class="admin-contact-box ${isEmg?'emg-box':''}">
+          <select id="ccat-${c.id}">
+            <option value="rep" ${!isEmg?'selected':''}>👥 पंचायत प्रतिनिधि</option>
+            <option value="emergency" ${isEmg?'selected':''}>🚨 आपातकालीन / स्थानीय</option>
+          </select>
+          <input type="text" id="cname-${c.id}" value="${(c.name||'').replace(/"/g,'&quot;')}" placeholder="नाम" />
+          <input type="text" id="crole-${c.id}" value="${(c.role||'').replace(/"/g,'&quot;')}" placeholder="पद / विवरण" />
+          <input type="tel" id="cphone-${c.id}" value="${(c.phone||'').replace(/"/g,'&quot;')}" placeholder="नंबर" />
+          <button class="btn btn-primary btn-sm" onclick="saveContact('${c.id}', ${c.order||50})">सेव करें</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteContact('${c.id}')">हटाएं</button>
+        </div>`;
+        if (isEmg) eDiv.innerHTML += boxHtml; else rDiv.innerHTML += boxHtml;
       });
     }
-
     window.saveContact = async (id, order) => {
-      const category = document.getElementById(`ccat-${id}`).value;
-      const name = document.getElementById(`cname-${id}`).value.trim();
-      const role = document.getElementById(`crole-${id}`).value.trim();
-      const phone = document.getElementById(`cphone-${id}`).value.trim();
-      try {
-        await setDoc(doc(db, "contacts", id), { category, name, role, phone, order }, { merge: true });
-        await loadContacts();
-        await loadAdminContacts();
-        alert("नंबर सेव हो गया!");
-      } catch (e) {
-        alert("सेव नहीं हुआ: " + e.message);
-      }
+      await setDoc(doc(db, "contacts", id), {
+        category: document.getElementById(`ccat-${id}`).value,
+        name: document.getElementById(`cname-${id}`).value.trim(),
+        role: document.getElementById(`crole-${id}`).value.trim(),
+        phone: document.getElementById(`cphone-${id}`).value.trim(),
+        order
+      }, { merge: true });
+      loadContacts(); loadAdminContacts();
+      alert("नंबर सेव हो गया!");
     };
-
     window.deleteContact = async (id) => {
-      if (!confirm("क्या आप इस संपर्क को हटाना चाहते हैं?")) return;
+      if (!confirm("संपर्क हटाएं?")) return;
       await deleteDoc(doc(db, "contacts", id));
-      await loadContacts();
-      await loadAdminContacts();
+      loadContacts(); loadAdminContacts();
     };
-
     window.addNewContact = async () => {
-      const category = document.getElementById("addContactCat").value;
       const name = document.getElementById("addContactName").value.trim();
-      const role = document.getElementById("addContactRole").value.trim();
       const phone = document.getElementById("addContactPhone").value.trim();
-      if (!name || !phone) {
-        alert("नाम और मोबाइल नंबर ज़रूर डालें।");
-        return;
-      }
-      await addDoc(collection(db, "contacts"), { category, name, role, phone, order: 50 });
+      if (!name || !phone) return;
+      await addDoc(collection(db, "contacts"), {
+        category: document.getElementById("addContactCat").value,
+        name, role: document.getElementById("addContactRole").value.trim(), phone, order: 50
+      });
       document.getElementById("addContactName").value = "";
       document.getElementById("addContactRole").value = "";
       document.getElementById("addContactPhone").value = "";
-      await loadContacts();
-      await loadAdminContacts();
+      loadContacts(); loadAdminContacts();
       alert("नया संपर्क जुड़ गया!");
     };
 
@@ -1280,41 +1360,34 @@
     async function loadAdminComplaints() {
       const snap = await getDocs(collection(db, "complaints"));
       const div = document.getElementById("adminComplaintsList");
-      if (snap.empty) {
-        div.innerHTML = `<p class="small">अभी कोई शिकायत नहीं है।</p>`;
-        return;
-      }
-      div.innerHTML = "";
+      div.innerHTML = snap.empty ? `<p class="small">अभी कोई शिकायत नहीं है।</p>` : "";
       snap.forEach(d => {
         const c = d.data();
-        const savedAction = (c.actionTaken || "").replace(/"/g, '&quot;');
         div.innerHTML += `<div class="notice-item">
-          <strong>${c.trackId}</strong> (${c.ward}) - ${c.name} (${c.phone || ''})<br>
+          <strong>${c.trackId}</strong> (${c.ward}) - ${c.name} (${c.phone||''})<br>
           <div>${c.text}</div>
           <div class="small" style="margin-top:4px;">स्थिति: <strong>${c.status}</strong></div>
-          <input type="text" id="caction-${d.id}" value="${savedAction}" placeholder="की गई कार्यवाही लिखें (जैसे: काम शुरू करवाया / लाइनमैन को भेजा)" />
+          <input type="text" id="caction-${d.id}" value="${(c.actionTaken||'').replace(/"/g,'&quot;')}" placeholder="की गई कार्यवाही लिखें" />
           <button class="btn btn-primary btn-sm" onclick="saveComplaintAction('${d.id}','In Progress')">चालू + सेव</button>
           <button class="btn btn-accent btn-sm" onclick="saveComplaintAction('${d.id}','Resolved')">पूर्ण + सेव</button>
           <button class="btn btn-danger btn-sm" onclick="deleteComplaint('${d.id}')">हटाएं</button>
         </div>`;
       });
     }
-
-    window.saveComplaintAction = async (docId, newStatus) => {
-      const actionTaken = document.getElementById(`caction-${docId}`).value.trim();
-      await updateDoc(doc(db, "complaints", docId), { status: newStatus, actionTaken });
+    window.saveComplaintAction = async (docId, status) => {
+      await updateDoc(doc(db, "complaints", docId), { status, actionTaken: document.getElementById(`caction-${docId}`).value.trim() });
       loadAdminComplaints();
-      alert("कार्यवाही और स्थिति सेव हो गई!");
+      alert("कार्यवाही सेव हो गई!");
     };
-
     window.deleteComplaint = async (docId) => {
-      if (!confirm("क्या आप इस शिकायत को हटाना चाहते हैं?")) return;
+      if (!confirm("शिकायत हटाएं?")) return;
       await deleteDoc(doc(db, "complaints", docId));
       loadAdminComplaints();
     };
 
     // Start
-    handleVisitorCount();
+    handleVisitorAndTiming();
+    loadDocs();
     loadPortals();
     loadPublicData();
     loadContacts();
