@@ -120,6 +120,34 @@
       line-height: 1.4;
     }
 
+    /* Home Screen Notice Card */
+    .home-notice-card {
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      border-radius: 16px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 3px 10px rgba(245, 158, 11, 0.14);
+    }
+    .home-notice-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .home-notice-head strong {
+      color: #92400e;
+      font-size: 0.95rem;
+    }
+    .home-notice-head button {
+      background: none;
+      border: none;
+      color: #b45309;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -254,13 +282,15 @@
     .app-icon-sub { font-size: 0.68rem; font-weight: 500; color: var(--muted); margin-top: 2px; }
 
     .notice-item {
-      background: #fffbeb;
+      background: #ffffff;
       border-left: 4px solid #f59e0b;
-      padding: 10px 12px;
+      padding: 9px 11px;
       border-radius: 8px;
-      margin-bottom: 8px;
-      font-size: 0.9rem;
+      margin-bottom: 7px;
+      font-size: 0.88rem;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
     }
+    .notice-item:last-child { margin-bottom: 0; }
     .work-item, .contact-item, .doc-item {
       background: #f8fbf9;
       border-left: 4px solid var(--accent);
@@ -379,7 +409,7 @@
     .badge.done { background: #dcfce7; color: #166534; }
     .badge.progress { background: #dbeafe; color: #1e40af; }
     .badge.head { background: #ede9fe; color: #5b21b6; margin-left: 4px; }
-    .badge.cat { background: #fee2e2; color: #991b1b; margin-bottom: 4px; }
+    .badge.cat { background: #fee2e2; color: #991b1b; margin-bottom: 4px; margin-top: 0; }
     .badge.rejected { background: #f1f5f9; color: #475569; }
 
     .modal-bg {
@@ -461,6 +491,15 @@
       <!-- Editable Office Timing Strip -->
       <div class="timing-strip" id="officeTimingText">
         🏢 पंचायत कार्यालय समय: सुबह 10:00 से शाम 5:00 बजे तक (सोमवार–शनिवार)
+      </div>
+
+      <!-- LIVE NOTICE BOX ON HOME SCREEN (Shows automatically when any notice exists) -->
+      <div class="home-notice-card" id="homeNoticeBox" style="display:none;">
+        <div class="home-notice-head">
+          <strong>📢 ताज़ा सूचना एवं अलर्ट</strong>
+          <button onclick="openScreen('notices')">सभी देखें →</button>
+        </div>
+        <div id="homeTopNotices"></div>
       </div>
 
       <div class="card">
@@ -941,7 +980,6 @@
       } catch (e) {}
 
       if (!data) {
-        // No active poll -> Hide poll card from public
         pollCard.style.display = "none";
         if (homeGsTitle) homeGsTitle.textContent = "ग्राम सभा सुझाव / माँग";
         if (homeGsSub) homeGsSub.textContent = "आने वाली ग्राम सभा के लिए अपना काम या सुझाव दर्ज करें";
@@ -952,7 +990,6 @@
         return;
       }
 
-      // Active poll -> Show poll card
       pollCard.style.display = "block";
       if (homeGsTitle) homeGsTitle.textContent = "ग्राम सभा सुझाव / माँग एवं लाइव पोल";
       if (homeGsSub) homeGsSub.textContent = "अभी पोल चालू है — वोट करें या अपना सुझाव/माँग दर्ज करें";
@@ -1130,7 +1167,7 @@
       }
     }
 
-    // 3. Gram Sabha Suggestions / Demands (Name, 10-digit Phone & Ward Mandatory)
+    // 3. Gram Sabha Suggestions / Demands
     document.getElementById("suggestionForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const name = document.getElementById("sugName").value.trim();
@@ -1316,7 +1353,7 @@
       });
     }
 
-    // 7. Notices & Works
+    // 7. Notices (Shown BOTH on Home Screen & Notices Screen) & Works
     window.renderFilteredWorks = () => {
       const wardF = document.getElementById("filterWard").value;
       const headF = document.getElementById("filterHead").value;
@@ -1349,12 +1386,29 @@
       try {
         const nSnap = await getDocs(collection(db, "notices"));
         const nDiv = document.getElementById("homeNoticesList");
-        nDiv.innerHTML = nSnap.empty ? `<p class="muted">अभी कोई सूचना नहीं है।</p>` : "";
-        nSnap.forEach(d => {
-          const n = d.data();
-          const catHtml = n.category ? `<span class="badge cat">${n.category}</span><br>` : "";
-          nDiv.innerHTML += `<div class="notice-item">${catHtml}${n.text}${n.date ? `<div class="small" style="margin-top:4px;">📅 ${n.date}</div>` : ""}</div>`;
-        });
+        const homeBox = document.getElementById("homeNoticeBox");
+        const homeTop = document.getElementById("homeTopNotices");
+
+        if (nSnap.empty) {
+          nDiv.innerHTML = `<p class="muted">अभी कोई सूचना नहीं है।</p>`;
+          homeBox.style.display = "none";
+          homeTop.innerHTML = "";
+        } else {
+          nDiv.innerHTML = "";
+          homeTop.innerHTML = "";
+          homeBox.style.display = "block";
+          let idx = 0;
+          nSnap.forEach(d => {
+            const n = d.data();
+            const catHtml = n.category ? `<span class="badge cat">${n.category}</span><br>` : "";
+            const noticeHtml = `<div class="notice-item">${catHtml}${n.text}${n.date ? `<div class="small" style="margin-top:4px;">📅 ${n.date}</div>` : ""}</div>`;
+            nDiv.innerHTML += noticeHtml;
+            // Show up to 3 notices directly on Home Screen
+            if (idx < 3) homeTop.innerHTML += noticeHtml;
+            idx++;
+          });
+        }
+
         const wSnap = await getDocs(collection(db, "works"));
         ALL_WORKS_CACHE = [];
         let total = 0, done = 0;
