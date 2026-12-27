@@ -440,8 +440,8 @@
     <!-- ==================== 1. CLEAN HOME SCREEN ==================== -->
     <section id="screen-home" class="screen active">
       <div class="card welcome-card">
-        <h2> ग्राम पंचायत घाट कुम्हाला में आपका स्वागत है </h2>
-        <p> हमारी पंचायत, हमारा विकास — सभी जानकारी, सुझाव और संपर्क अब एक ही मंच पर। ।</p>
+        <h2>🙏 स्वागत है</h2>
+        <p>आपकी पंचायत के विकास कार्य, सूचनाएँ, ग्राम सभा सुझाव/माँग, और ज़रूरी संपर्क — एक ही जगह।</p>
         <div class="stats">
           <div class="stat-box">
             <div class="num" id="statTotalWorks">0</div>
@@ -467,10 +467,10 @@
         <h2>⚡ पंचायत सेवाएं</h2>
         <div class="tile-grid">
           <div class="action-tile poll-tile" onclick="openScreen('gramsabha')">
-            <span class="t-ico">🗳️</span>
+            <span class="t-ico">💡</span>
             <div>
-              <div class="t-title">ग्राम सभा सुझाव / माँग एवं लाइव पोल</div>
-              <div class="t-sub">वोट करें या आने वाली ग्राम सभा के लिए अपना काम/माँग दर्ज करें</div>
+              <div class="t-title" id="homeGsTitle">ग्राम सभा सुझाव / माँग</div>
+              <div class="t-sub" id="homeGsSub">आने वाली ग्राम सभा के लिए अपना काम या सुझाव दर्ज करें</div>
             </div>
           </div>
           <div class="action-tile" onclick="openScreen('works')">
@@ -510,14 +510,14 @@
       </div>
     </section>
 
-    <!-- ==================== 2. GRAM SABHA POLL & SUGGESTIONS / DEMANDS SCREEN ==================== -->
+    <!-- ==================== 2. GRAM SABHA POLL (ONLY WHEN ACTIVE) & SUGGESTIONS SCREEN ==================== -->
     <section id="screen-gramsabha" class="screen">
       <button class="back-btn" onclick="goHome()">← वापस होम पर जाएं</button>
 
-      <!-- Public Poll Card (Name, Phone & Ward Mandatory to Vote) -->
-      <div class="card">
+      <!-- Public Poll Card (Hidden by default; shows ONLY when Admin creates a poll) -->
+      <div class="card" id="publicPollCard" style="display:none;">
         <h2>🗳️ ग्राम सभा प्राथमिकता पोल</h2>
-        <p id="pollQuestionText" style="font-weight:700;margin-bottom:10px;color:#1e3a8a;">लोड हो रहा है...</p>
+        <p id="pollQuestionText" style="font-weight:700;margin-bottom:10px;color:#1e3a8a;"></p>
 
         <div class="poll-voter-box" id="pollVoterForm">
           <p class="small" style="color:#1e3a8a;font-weight:700;margin-bottom:4px;">
@@ -678,16 +678,18 @@
           <button class="btn btn-primary btn-sm" onclick="saveOfficeTiming()">समय सेव करें</button>
         </div>
 
-        <!-- GRAM SABHA POLL MANAGEMENT -->
+        <!-- GRAM SABHA POLL MANAGEMENT (CREATE / EDIT / DELETE) -->
         <div class="admin-section">
-          <h3>🗳️ ग्राम सभा पोल सेटिंग्स</h3>
+          <h3>🗳️ ग्राम सभा पोल (जब ज़रूरी हो तभी बनाएँ या हटाएँ)</h3>
+          <p class="small" id="adminPollStateBadge" style="margin-bottom:6px;font-weight:700;color:#475569;">स्थिति: अभी कोई पोल चालू नहीं है।</p>
           <input type="text" id="adminPollQ" placeholder="पोल का सवाल लिखें" />
           <input type="text" id="adminPollOpt1" placeholder="ऑप्शन 1" />
           <input type="text" id="adminPollOpt2" placeholder="ऑप्शन 2" />
-          <input type="text" id="adminPollOpt3" placeholder="ऑप्शन 3" />
-          <input type="text" id="adminPollOpt4" placeholder="ऑप्शन 4" />
-          <button class="btn btn-primary btn-sm" onclick="savePollSettings(false)">सवाल/ऑप्शन सेव करें</button>
-          <button class="btn btn-danger btn-sm" onclick="savePollSettings(true)">वोट 0 करके नया पोल शुरू करें</button>
+          <input type="text" id="adminPollOpt3" placeholder="ऑप्शन 3 (वैकल्पिक)" />
+          <input type="text" id="adminPollOpt4" placeholder="ऑप्शन 4 (वैकल्पिक)" />
+          <button class="btn btn-accent btn-sm" onclick="savePollSettings(true)">नया पोल बनाएँ / चालू करें</button>
+          <button class="btn btn-primary btn-sm" onclick="savePollSettings(false)">चालू पोल अपडेट करें</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteActivePoll()">पोल हटाएं / बंद करें</button>
         </div>
 
         <!-- POLL VOTERS LIST (Name, Number, Ward & Choice) -->
@@ -836,18 +838,6 @@
     const auth = getAuth(app);
 
     const DEFAULT_TIMING = "🏢 पंचायत कार्यालय समय: सुबह 10:00 से शाम 5:00 बजे तक (सोमवार–शनिवार)";
-    const DEFAULT_POLL = {
-      question: "आने वाली ग्राम सभा में सबसे पहले किस काम को प्राथमिकता दी जाए?",
-      options: [
-        "रास्ते / संपर्क मार्ग की मरम्मत",
-        "सोलर स्ट्रीट लाइट लगाना",
-        "पानी की टंकी / पाइपलाइन सुधार",
-        "डंगा (Retaining Wall) / नाली निर्माण"
-      ],
-      votes: [0, 0, 0, 0],
-      pollId: "p1"
-    };
-
     let ALL_WORKS_CACHE = [];
 
     const DEFAULT_DOCS = [
@@ -935,17 +925,44 @@
       alert("कार्यालय समय सेव हो गया!");
     };
 
-    // 2. Gram Sabha Poll (Name, 10-digit Phone & Ward Mandatory + Voter List for Admin)
+    // 2. Gram Sabha Poll (Shown ONLY when active; created/deleted by Admin)
     async function loadPoll() {
-      const pollRef = doc(db, "meta", "poll");
-      let data = DEFAULT_POLL;
+      const pollCard = document.getElementById("publicPollCard");
+      const homeGsTitle = document.getElementById("homeGsTitle");
+      const homeGsSub = document.getElementById("homeGsSub");
+      const stateBadge = document.getElementById("adminPollStateBadge");
+
+      let data = null;
       try {
-        const snap = await getDoc(pollRef);
-        if (snap.exists()) data = { ...DEFAULT_POLL, ...snap.data() };
+        const snap = await getDoc(doc(db, "meta", "poll"));
+        if (snap.exists() && snap.data().active === true && snap.data().question) {
+          data = snap.data();
+        }
       } catch (e) {}
 
-      const opts = data.options || DEFAULT_POLL.options;
-      const votes = data.votes || [0, 0, 0, 0];
+      if (!data) {
+        // No active poll -> Hide poll card from public
+        pollCard.style.display = "none";
+        if (homeGsTitle) homeGsTitle.textContent = "ग्राम सभा सुझाव / माँग";
+        if (homeGsSub) homeGsSub.textContent = "आने वाली ग्राम सभा के लिए अपना काम या सुझाव दर्ज करें";
+        if (stateBadge) {
+          stateBadge.textContent = "स्थिति: अभी कोई पोल चालू नहीं है (पब्लिक स्क्रीन से छुपा हुआ है)।";
+          stateBadge.style.color = "#475569";
+        }
+        return;
+      }
+
+      // Active poll -> Show poll card
+      pollCard.style.display = "block";
+      if (homeGsTitle) homeGsTitle.textContent = "ग्राम सभा सुझाव / माँग एवं लाइव पोल";
+      if (homeGsSub) homeGsSub.textContent = "अभी पोल चालू है — वोट करें या अपना सुझाव/माँग दर्ज करें";
+      if (stateBadge) {
+        stateBadge.textContent = "स्थिति: पोल अभी चालू है और पब्लिक स्क्रीन पर दिख रहा है।";
+        stateBadge.style.color = "#166534";
+      }
+
+      const opts = data.options || [];
+      const votes = data.votes || [];
       const total = votes.reduce((a, b) => a + (Number(b) || 0), 0);
       const votedId = localStorage.getItem("gk_voted_poll");
       const hasVoted = votedId === data.pollId;
@@ -962,7 +979,7 @@
         const pct = total > 0 ? Math.round((v / total) * 100) : 0;
         const safeOpt = opt.replace(/'/g, "\\'");
         container.innerHTML += `
-          <button class="poll-option-btn" onclick="castVote(${idx}, '${data.pollId || 'p1'}', '${safeOpt}')" ${hasVoted ? 'disabled' : ''}>
+          <button class="poll-option-btn" onclick="castVote(${idx}, '${data.pollId}', '${safeOpt}')" ${hasVoted ? 'disabled' : ''}>
             <div>${opt}</div>
             <div class="poll-bar-bg"><div class="poll-bar-fill" style="width:${pct}%"></div></div>
             <div class="poll-meta"><span>${v} वोट</span><span>${pct}%</span></div>
@@ -1006,7 +1023,6 @@
       }
 
       try {
-        // Check if this phone number already voted in this poll
         const dupQ = query(
           collection(db, "poll_votes"),
           where("pollId", "==", pollId),
@@ -1020,17 +1036,15 @@
           return;
         }
 
-        // Save voter details in poll_votes collection (visible only in Admin Panel)
         await addDoc(collection(db, "poll_votes"), {
           pollId, name, phone, ward, choiceIndex: idx, choice: choiceText,
           createdAt: new Date().toLocaleString("en-IN")
         });
 
-        // Update poll counts
         const pollRef = doc(db, "meta", "poll");
         const snap = await getDoc(pollRef);
-        const cur = snap.exists() ? snap.data() : { ...DEFAULT_POLL };
-        const votes = Array.isArray(cur.votes) ? [...cur.votes] : [0, 0, 0, 0];
+        const cur = snap.exists() ? snap.data() : {};
+        const votes = Array.isArray(cur.votes) ? [...cur.votes] : [];
         votes[idx] = (Number(votes[idx]) || 0) + 1;
         await setDoc(pollRef, { ...cur, votes }, { merge: true });
 
@@ -1042,7 +1056,7 @@
       }
     };
 
-    window.savePollSettings = async (resetVotes) => {
+    window.savePollSettings = async (isNew) => {
       const question = document.getElementById("adminPollQ").value.trim();
       const options = [
         document.getElementById("adminPollOpt1").value.trim(),
@@ -1056,13 +1070,30 @@
       }
       const pollRef = doc(db, "meta", "poll");
       const snap = await getDoc(pollRef);
-      const cur = snap.exists() ? snap.data() : DEFAULT_POLL;
-      const votes = resetVotes ? options.map(() => 0) : (cur.votes || options.map(() => 0));
-      const pollId = resetVotes ? "p_" + Date.now() : (cur.pollId || "p1");
-      await setDoc(pollRef, { question, options, votes, pollId }, { merge: true });
+      const cur = snap.exists() ? snap.data() : {};
+      const votes = isNew ? options.map(() => 0) : (cur.votes || options.map(() => 0));
+      const pollId = isNew ? "p_" + Date.now() : (cur.pollId || "p_" + Date.now());
+      await setDoc(pollRef, { active: true, question, options, votes, pollId });
       await loadPoll();
       await loadAdminPollVoters();
-      alert(resetVotes ? "नया पोल शुरू हो गया!" : "पोल अपडेट हो गया!");
+      alert(isNew ? "नया पोल चालू हो गया!" : "चालू पोल अपडेट हो गया!");
+    };
+
+    window.deleteActivePoll = async () => {
+      if (!confirm("क्या आप इस पोल को हटाना / बंद करना चाहते हैं?")) return;
+      try {
+        await deleteDoc(doc(db, "meta", "poll"));
+        document.getElementById("adminPollQ").value = "";
+        document.getElementById("adminPollOpt1").value = "";
+        document.getElementById("adminPollOpt2").value = "";
+        document.getElementById("adminPollOpt3").value = "";
+        document.getElementById("adminPollOpt4").value = "";
+        await loadPoll();
+        await loadAdminPollVoters();
+        alert("पोल हटा दिया गया है। अब यह पब्लिक स्क्रीन पर नहीं दिखेगा।");
+      } catch (e) {
+        alert("हटाने में समस्या आई: " + e.message);
+      }
     };
 
     async function loadAdminPollVoters() {
@@ -1070,12 +1101,16 @@
       if (!div) return;
       try {
         const pollSnap = await getDoc(doc(db, "meta", "poll"));
-        const curPollId = pollSnap.exists() ? (pollSnap.data().pollId || "p1") : "p1";
+        if (!pollSnap.exists() || !pollSnap.data().active) {
+          div.innerHTML = `<p class="small">अभी कोई पोल चालू नहीं है।</p>`;
+          return;
+        }
+        const curPollId = pollSnap.data().pollId;
         const snap = await getDocs(collection(db, "poll_votes"));
         const voters = [];
         snap.forEach(d => {
           const v = { id: d.id, ...d.data() };
-          if (!v.pollId || v.pollId === curPollId) voters.push(v);
+          if (v.pollId === curPollId) voters.push(v);
         });
         if (voters.length === 0) {
           div.innerHTML = `<p class="small">इस पोल में अभी किसी ने वोट नहीं दिया है।</p>`;
