@@ -169,6 +169,13 @@
     .action-tile .t-sub { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
 
     /* Poll Styles */
+    .poll-voter-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 12px;
+    }
     .poll-option-btn {
       display: block;
       width: 100%;
@@ -186,6 +193,7 @@
       overflow: hidden;
     }
     .poll-option-btn:hover { border-color: var(--primary); background: #effaf5; }
+    .poll-option-btn:disabled { cursor: default; opacity: 0.95; }
     .poll-bar-bg {
       height: 8px;
       background: #e2e8f0;
@@ -506,10 +514,27 @@
     <section id="screen-gramsabha" class="screen">
       <button class="back-btn" onclick="goHome()">← वापस होम पर जाएं</button>
 
-      <!-- Public Poll Card -->
+      <!-- Public Poll Card (Name, Phone & Ward Mandatory to Vote) -->
       <div class="card">
         <h2>🗳️ ग्राम सभा प्राथमिकता पोल</h2>
         <p id="pollQuestionText" style="font-weight:700;margin-bottom:10px;color:#1e3a8a;">लोड हो रहा है...</p>
+
+        <div class="poll-voter-box" id="pollVoterForm">
+          <p class="small" style="color:#1e3a8a;font-weight:700;margin-bottom:4px;">
+            वोट देने से पहले नाम, 10 अंकों का मोबाइल नंबर और वार्ड भरना अनिवार्य है (केवल एडमिन को दिखेगा):
+          </p>
+          <input type="text" id="pollVoterName" placeholder="आपका पूरा नाम *" />
+          <input type="tel" id="pollVoterPhone" maxlength="10" placeholder="मोबाइल नंबर (10 अंक) *" />
+          <select id="pollVoterWard">
+            <option value="">-- वार्ड चुनें * --</option>
+            <option value="वार्ड 1">वार्ड 1</option>
+            <option value="वार्ड 2">वार्ड 2</option>
+            <option value="वार्ड 3">वार्ड 3</option>
+            <option value="वार्ड 4">वार्ड 4</option>
+            <option value="वार्ड 5">वार्ड 5</option>
+          </select>
+        </div>
+
         <div id="pollOptionsContainer"></div>
         <p class="small" id="pollStatusMsg" style="margin-top:6px;"></p>
       </div>
@@ -665,6 +690,12 @@
           <button class="btn btn-danger btn-sm" onclick="savePollSettings(true)">वोट 0 करके नया पोल शुरू करें</button>
         </div>
 
+        <!-- POLL VOTERS LIST (Name, Number, Ward & Choice) -->
+        <div class="admin-section">
+          <h3>🧾 पोल में वोट देने वालों की सूची (नाम, नंबर व वार्ड)</h3>
+          <div id="adminPollVotersList" class="small">लोड हो रही है...</div>
+        </div>
+
         <!-- GRAM SABHA SUGGESTIONS / DEMANDS -->
         <div class="admin-section">
           <h3>💡 प्राप्त ग्राम सभा सुझाव / माँगें (नाम, नंबर व वार्ड सहित)</h3>
@@ -785,7 +816,7 @@
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
     import {
       getFirestore, collection, addDoc, getDocs, doc, getDoc, setDoc, updateDoc, deleteDoc,
-      increment
+      increment, query, where
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
     import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
@@ -904,7 +935,7 @@
       alert("कार्यालय समय सेव हो गया!");
     };
 
-    // 2. Gram Sabha Poll
+    // 2. Gram Sabha Poll (Name, 10-digit Phone & Ward Mandatory + Voter List for Admin)
     async function loadPoll() {
       const pollRef = doc(db, "meta", "poll");
       let data = DEFAULT_POLL;
@@ -920,6 +951,8 @@
       const hasVoted = votedId === data.pollId;
 
       document.getElementById("pollQuestionText").textContent = data.question;
+      document.getElementById("pollVoterForm").style.display = hasVoted ? "none" : "block";
+
       const container = document.getElementById("pollOptionsContainer");
       container.innerHTML = "";
 
@@ -927,8 +960,9 @@
         if (!opt || !opt.trim()) return;
         const v = Number(votes[idx]) || 0;
         const pct = total > 0 ? Math.round((v / total) * 100) : 0;
+        const safeOpt = opt.replace(/'/g, "\\'");
         container.innerHTML += `
-          <button class="poll-option-btn" onclick="castVote(${idx}, '${data.pollId || 'p1'}')" ${hasVoted ? 'disabled' : ''}>
+          <button class="poll-option-btn" onclick="castVote(${idx}, '${data.pollId || 'p1'}', '${safeOpt}')" ${hasVoted ? 'disabled' : ''}>
             <div>${opt}</div>
             <div class="poll-bar-bg"><div class="poll-bar-fill" style="width:${pct}%"></div></div>
             <div class="poll-meta"><span>${v} वोट</span><span>${pct}%</span></div>
@@ -936,8 +970,8 @@
       });
 
       document.getElementById("pollStatusMsg").textContent = hasVoted
-        ? `✅ आप इस पोल में वोट कर चुके हैं (कुल वोट: ${total})।`
-        : `अपनी पसंद के ऑप्शन पर टैप करके वोट दें (कुल वोट: ${total})।`;
+        ? `✅ आपका वोट दर्ज हो चुका है (कुल वोट: ${total})।`
+        : `ऊपर नाम, नंबर व वार्ड भरकर अपनी पसंद के ऑप्शन पर टैप करें (कुल वोट: ${total})।`;
 
       if (document.getElementById("adminPollQ")) {
         document.getElementById("adminPollQ").value = data.question || "";
@@ -948,17 +982,61 @@
       }
     }
 
-    window.castVote = async (idx, pollId) => {
+    window.castVote = async (idx, pollId, choiceText) => {
       if (localStorage.getItem("gk_voted_poll") === pollId) return;
-      const pollRef = doc(db, "meta", "poll");
+
+      const name = document.getElementById("pollVoterName").value.trim();
+      const phone = document.getElementById("pollVoterPhone").value.trim();
+      const ward = document.getElementById("pollVoterWard").value;
+
+      if (!name || name.length < 2) {
+        alert("वोट देने के लिए कृपया पहले अपना पूरा नाम भरें।");
+        document.getElementById("pollVoterName").focus();
+        return;
+      }
+      if (!/^[6-9]\d{9}$/.test(phone)) {
+        alert("कृपया सही 10 अंकों का मोबाइल नंबर डालें।");
+        document.getElementById("pollVoterPhone").focus();
+        return;
+      }
+      if (!ward) {
+        alert("कृपया अपना वार्ड चुनें।");
+        document.getElementById("pollVoterWard").focus();
+        return;
+      }
+
       try {
+        // Check if this phone number already voted in this poll
+        const dupQ = query(
+          collection(db, "poll_votes"),
+          where("pollId", "==", pollId),
+          where("phone", "==", phone)
+        );
+        const dupSnap = await getDocs(dupQ);
+        if (!dupSnap.empty) {
+          alert("इस मोबाइल नंबर से इस पोल में पहले ही वोट दिया जा चुका है।");
+          localStorage.setItem("gk_voted_poll", pollId);
+          await loadPoll();
+          return;
+        }
+
+        // Save voter details in poll_votes collection (visible only in Admin Panel)
+        await addDoc(collection(db, "poll_votes"), {
+          pollId, name, phone, ward, choiceIndex: idx, choice: choiceText,
+          createdAt: new Date().toLocaleString("en-IN")
+        });
+
+        // Update poll counts
+        const pollRef = doc(db, "meta", "poll");
         const snap = await getDoc(pollRef);
         const cur = snap.exists() ? snap.data() : { ...DEFAULT_POLL };
         const votes = Array.isArray(cur.votes) ? [...cur.votes] : [0, 0, 0, 0];
         votes[idx] = (Number(votes[idx]) || 0) + 1;
         await setDoc(pollRef, { ...cur, votes }, { merge: true });
+
         localStorage.setItem("gk_voted_poll", pollId);
         await loadPoll();
+        alert("आपका वोट सफलतापूर्वक दर्ज हो गया!");
       } catch (e) {
         alert("वोट दर्ज नहीं हुआ: " + e.message);
       }
@@ -983,8 +1061,39 @@
       const pollId = resetVotes ? "p_" + Date.now() : (cur.pollId || "p1");
       await setDoc(pollRef, { question, options, votes, pollId }, { merge: true });
       await loadPoll();
+      await loadAdminPollVoters();
       alert(resetVotes ? "नया पोल शुरू हो गया!" : "पोल अपडेट हो गया!");
     };
+
+    async function loadAdminPollVoters() {
+      const div = document.getElementById("adminPollVotersList");
+      if (!div) return;
+      try {
+        const pollSnap = await getDoc(doc(db, "meta", "poll"));
+        const curPollId = pollSnap.exists() ? (pollSnap.data().pollId || "p1") : "p1";
+        const snap = await getDocs(collection(db, "poll_votes"));
+        const voters = [];
+        snap.forEach(d => {
+          const v = { id: d.id, ...d.data() };
+          if (!v.pollId || v.pollId === curPollId) voters.push(v);
+        });
+        if (voters.length === 0) {
+          div.innerHTML = `<p class="small">इस पोल में अभी किसी ने वोट नहीं दिया है।</p>`;
+          return;
+        }
+        div.innerHTML = `<p class="small" style="margin-bottom:6px;"><strong>कुल वोटर: ${voters.length}</strong></p>`;
+        voters.forEach(v => {
+          const phoneClean = (v.phone || "").replace(/\D/g, "");
+          div.innerHTML += `<div class="admin-contact-box">
+            <strong>${v.name}</strong> (${v.ward || ''})<br>
+            <span class="small">📞 <a href="tel:${phoneClean}">${v.phone || ''}</a> • 📅 ${v.createdAt || ''}</span>
+            <div style="margin-top:4px;font-weight:700;color:#074f38;">पसंद: ${v.choice || ''}</div>
+          </div>`;
+        });
+      } catch (e) {
+        div.innerHTML = `<p class="small">लोड करने में समस्या आई।</p>`;
+      }
+    }
 
     // 3. Gram Sabha Suggestions / Demands (Name, 10-digit Phone & Ward Mandatory)
     document.getElementById("suggestionForm").addEventListener("submit", async (e) => {
@@ -1253,6 +1362,7 @@
       document.getElementById("adminPanelBox").style.display = user ? "block" : "none";
       if (user) {
         loadPoll();
+        loadAdminPollVoters();
         loadAdminSuggestions();
         loadAdminNotices();
         loadAdminWorks();
