@@ -11,17 +11,15 @@
       --primary-dark: #074f38;
       --accent: #18a558;
       --wa: #25D366;
-      --text: #ffffff;
-      --muted: rgba(255, 255, 255, 0.86);
-      --border: rgba(255, 255, 255, 0.25);
+      --bg: #f2f6f4;
+      --card: #ffffff;
+      --text: #163026;
+      --muted: #527065;
+      --border: #d8e6df;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body {
-      background-image: linear-gradient(rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.38)), url('bg.jpg');
-      background-size: cover;
-      background-position: center center;
-      background-attachment: fixed;
-      background-repeat: no-repeat;
+      background: var(--bg);
       color: var(--text);
       min-height: 100vh;
       width: 100%;
@@ -30,22 +28,19 @@
     }
 
     header {
-      background: rgba(7, 79, 56, 0.72);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+      background: linear-gradient(135deg, #074f38 0%, #0b6e4f 100%);
       color: #fff;
       text-align: center;
       padding: 13px 12px 11px;
       position: sticky;
       top: 0;
       z-index: 50;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.14);
       user-select: none;
       cursor: pointer;
     }
-    header h1 { font-size: 1.25rem; margin-bottom: 2px; text-shadow: 0 1px 4px rgba(0,0,0,0.4); }
-    header p { font-size: 0.8rem; opacity: 0.95; }
+    header h1 { font-size: 1.25rem; margin-bottom: 2px; }
+    header p { font-size: 0.8rem; opacity: 0.92; }
 
     main {
       width: 100%;
@@ -61,8 +56,8 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(255,255,255,0.92);
-      border: 1px solid rgba(255,255,255,0.4);
+      background: #fff;
+      border: 1px solid var(--border);
       color: var(--primary-dark);
       padding: 8px 14px;
       border-radius: 999px;
@@ -70,28 +65,25 @@
       font-weight: 700;
       cursor: pointer;
       margin-bottom: 12px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
     }
 
     .card {
-      background: rgba(15, 38, 30, 0.56);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: var(--card);
       border-radius: 16px;
       padding: 15px;
       margin-bottom: 12px;
       border: 1px solid var(--border);
-      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
-      color: #fff;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+      color: var(--text);
     }
     .card h2 {
       font-size: 1.02rem;
       margin-bottom: 10px;
-      color: #ffffff;
+      color: var(--primary-dark);
       display: flex;
       align-items: center;
       gap: 8px;
-      text-shadow: 0 1px 3px rgba(0,0,0,0.35);
     }
     .sec-logo {
       width: 34px;
@@ -107,22 +99,19 @@
     .logo-rep { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
 
     .welcome-card {
-      background: rgba(11, 110, 79, 0.48);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255,255,255,0.3);
+      background: linear-gradient(135deg, #0b6e4f 0%, #149369 100%);
+      color: #fff;
+      border: none;
       text-align: center;
       padding: 16px 14px;
     }
-    .welcome-card h2 { color: #fff; justify-content: center; margin-bottom: 4px; font-size: 1.15rem; }
-    .welcome-card p { font-size: 0.84rem; color: rgba(255,255,255,0.95); line-height: 1.4; }
+    .welcome-card h2 { color: #fff; justify-content: center; margin-bottom: 4px; font-size: 1.1rem; }
+    .welcome-card p { font-size: 0.82rem; opacity: 0.94; line-height: 1.4; }
 
     .timing-strip {
-      background: rgba(120, 53, 15, 0.62);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(253, 230, 138, 0.45);
-      color: #fef3c7;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
       border-radius: 12px;
       padding: 9px 12px;
       font-size: 0.8rem;
@@ -132,16 +121,13 @@
       line-height: 1.4;
     }
 
-    /* Home Screen Notice Card */
     .home-notice-card {
-      background: rgba(146, 64, 14, 0.62);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: #fffbeb;
       border: 1.5px solid #f59e0b;
       border-radius: 16px;
       padding: 13px 14px;
       margin-bottom: 12px;
-      box-shadow: 0 3px 12px rgba(0,0,0,0.2);
+      box-shadow: 0 3px 10px rgba(245, 158, 11, 0.14);
     }
     .home-notice-head {
       display: flex;
@@ -149,11 +135,11 @@
       align-items: center;
       margin-bottom: 8px;
     }
-    .home-notice-head strong { color: #fef3c7; font-size: 0.95rem; }
+    .home-notice-head strong { color: #92400e; font-size: 0.95rem; }
     .home-notice-head button {
       background: none;
       border: none;
-      color: #fde68a;
+      color: #b45309;
       font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
@@ -167,11 +153,14 @@
     }
     .stat-box {
       background: rgba(255,255,255,0.16);
-      border: 1px solid rgba(255,255,255,0.28);
+      border: 1px solid rgba(255,255,255,0.22);
       border-radius: 12px;
       padding: 8px 4px;
       text-align: center;
+      cursor: pointer;
+      transition: transform 0.1s ease;
     }
+    .stat-box:active { transform: scale(0.95); }
     .stat-box .num { font-size: 1.35rem; font-weight: 800; color: #fff; }
     .stat-box .lbl { font-size: 0.7rem; color: rgba(255,255,255,0.92); margin-top: 1px; }
 
@@ -181,10 +170,8 @@
       gap: 10px;
     }
     .action-tile {
-      background: rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: #f7fbf9;
+      border: 1px solid var(--border);
       border-radius: 14px;
       padding: 15px 10px;
       text-align: center;
@@ -194,8 +181,8 @@
     .action-tile:active { transform: scale(0.97); }
     .action-tile.poll-tile {
       grid-column: 1 / -1;
-      background: rgba(30, 64, 175, 0.45);
-      border-color: rgba(191, 219, 254, 0.45);
+      background: #eff6ff;
+      border-color: #bfdbfe;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -205,32 +192,32 @@
     }
     .action-tile .t-ico { font-size: 1.7rem; display: block; margin-bottom: 5px; }
     .action-tile.poll-tile .t-ico { margin-bottom: 0; font-size: 1.55rem; }
-    .action-tile .t-title { font-size: 0.92rem; font-weight: 700; color: #ffffff; }
-    .action-tile.poll-tile .t-title { color: #dbeafe; }
-    .action-tile .t-sub { font-size: 0.72rem; color: rgba(255,255,255,0.86); margin-top: 2px; }
+    .action-tile .t-title { font-size: 0.92rem; font-weight: 700; color: var(--primary-dark); }
+    .action-tile.poll-tile .t-title { color: #1e40af; }
+    .action-tile .t-sub { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
 
     /* Poll Styles */
     .poll-voter-box {
-      background: rgba(239, 246, 255, 0.94);
-      color: #1e3a8a;
+      background: #eff6ff;
       border: 1px solid #bfdbfe;
       border-radius: 12px;
       padding: 10px;
       margin-bottom: 12px;
+      color: #1e3a8a;
     }
     .poll-option-btn {
       display: block;
       width: 100%;
       text-align: left;
-      background: rgba(255, 255, 255, 0.94);
-      border: 1.5px solid #d8e6df;
+      background: #f8fbf9;
+      border: 1.5px solid var(--border);
       border-radius: 12px;
       padding: 10px 12px;
       margin-bottom: 8px;
       cursor: pointer;
       font-size: 0.9rem;
       font-weight: 600;
-      color: #163026;
+      color: var(--text);
       position: relative;
       overflow: hidden;
     }
@@ -253,7 +240,7 @@
       display: flex;
       justify-content: space-between;
       font-size: 0.78rem;
-      color: #527065;
+      color: var(--muted);
       margin-top: 4px;
     }
 
@@ -275,9 +262,9 @@
       text-decoration: none;
       padding: 12px 6px;
       border-radius: 14px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #ffffff;
+      background: #f7fbf9;
+      border: 1px solid var(--border);
+      color: var(--primary-dark);
       font-weight: 700;
       font-size: 0.82rem;
     }
@@ -291,32 +278,32 @@
       font-size: 1.45rem;
       margin-bottom: 6px;
       color: #fff;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+      box-shadow: 0 3px 8px rgba(0,0,0,0.12);
     }
-    .app-icon-sub { font-size: 0.68rem; font-weight: 500; color: rgba(255,255,255,0.82); margin-top: 2px; }
+    .app-icon-sub { font-size: 0.68rem; font-weight: 500; color: var(--muted); margin-top: 2px; }
 
     .notice-item {
-      background: rgba(255, 255, 255, 0.93);
-      color: #163026;
+      background: #ffffff;
       border-left: 4px solid #f59e0b;
       padding: 9px 11px;
       border-radius: 8px;
       margin-bottom: 7px;
       font-size: 0.88rem;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+      color: var(--text);
     }
     .notice-item:last-child { margin-bottom: 0; }
     .work-item, .contact-item, .doc-item {
-      background: rgba(255, 255, 255, 0.93);
-      color: #163026;
+      background: #f8fbf9;
       border-left: 4px solid var(--accent);
       padding: 10px 12px;
       border-radius: 8px;
       margin-bottom: 8px;
+      color: var(--text);
     }
     .doc-item { border-left-color: #2563eb; }
     .doc-item strong { color: var(--primary-dark); font-size: 0.94rem; }
-    .doc-item p { font-size: 0.84rem; color: #163026; margin-top: 4px; line-height: 1.45; }
+    .doc-item p { font-size: 0.84rem; color: var(--text); margin-top: 4px; line-height: 1.45; }
 
     .contact-item {
       border-left-color: var(--primary);
@@ -327,7 +314,7 @@
       flex-wrap: wrap;
     }
     .contact-item.emergency-row {
-      background: rgba(254, 242, 242, 0.95);
+      background: #fef2f2;
       border-left-color: #dc2626;
     }
     .contact-actions {
@@ -358,9 +345,31 @@
       gap: 8px;
       margin-bottom: 10px;
     }
+    .status-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .status-tab {
+      padding: 8px 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f4faf7;
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .status-tab.active {
+      background: var(--primary-dark);
+      color: #fff;
+      border-color: var(--primary-dark);
+    }
     .summary-strip {
-      background: rgba(230, 247, 239, 0.94);
-      border: 1px solid #d8e6df;
+      background: #e6f7ef;
+      border: 1px solid var(--border);
       border-radius: 10px;
       padding: 9px 10px;
       font-size: 0.84rem;
@@ -397,20 +406,18 @@
     .btn-primary { background: var(--primary-dark); color: #fff; }
     .btn-accent { background: var(--accent); color: #fff; }
     .btn-danger { background: #dc2626; color: #fff; }
-    .btn-outline { background: #eef7f3; color: var(--primary-dark); border: 1px solid #d8e6df; }
+    .btn-outline { background: #eef7f3; color: var(--primary-dark); border: 1px solid var(--border); }
 
-    label { display: block; font-size: 0.84rem; font-weight: 600; margin: 10px 0 3px; color: #e2f5ec; }
-    .modal label { color: var(--primary-dark); }
-    .req { color: #fca5a5; font-weight: 800; }
-    .modal .req { color: #dc2626; }
+    label { display: block; font-size: 0.84rem; font-weight: 600; margin: 10px 0 3px; color: var(--primary-dark); }
+    .req { color: #dc2626; font-weight: 800; }
     input, select, textarea {
       width: 100%;
       padding: 9px 10px;
-      border: 1px solid #d8e6df;
+      border: 1px solid var(--border);
       border-radius: 10px;
       font-size: 0.9rem;
       background: #fff;
-      color: #163026;
+      color: var(--text);
       margin-top: 3px;
     }
     textarea { min-height: 75px; resize: vertical; }
@@ -434,7 +441,7 @@
     .modal-bg {
       display: none;
       position: fixed; inset: 0;
-      background: rgba(0,0,0,0.65);
+      background: rgba(0,0,0,0.58);
       z-index: 100;
       align-items: center;
       justify-content: center;
@@ -443,7 +450,7 @@
     .modal-bg.open { display: flex; }
     .modal {
       background: #fff;
-      color: #163026;
+      color: var(--text);
       width: 100%;
       max-width: 520px;
       max-height: 90vh;
@@ -451,19 +458,17 @@
       border-radius: 16px;
       padding: 16px;
     }
-    .modal .muted, .modal .small { color: #527065; }
     .admin-section {
-      border-top: 1px solid #d8e6df;
+      border-top: 1px solid var(--border);
       margin-top: 14px;
       padding-top: 12px;
     }
     .admin-contact-box {
       background: #f4faf7;
-      border: 1px solid #d8e6df;
+      border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px;
       margin-bottom: 8px;
-      color: #163026;
     }
     .admin-contact-box.emg-box {
       background: #fef2f2;
@@ -471,15 +476,13 @@
     }
     .footer-info {
       text-align: center;
-      color: rgba(255,255,255,0.92);
-      text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+      color: var(--muted);
       font-size: 0.78rem;
-      padding: 10px 8px 4px;
+      padding: 8px 8px 4px;
       line-height: 1.5;
     }
     .muted { font-size: 0.85rem; color: var(--muted); }
     .small { font-size: 0.78rem; color: var(--muted); }
-    .work-item .small, .notice-item .small, .contact-item .small, .doc-item .small { color: #527065; }
   </style>
 </head>
 <body>
@@ -497,15 +500,15 @@
         <h2>🙏 स्वागत है</h2>
         <p>आपकी पंचायत के विकास कार्य, सूचनाएँ, ग्राम सभा सुझाव/माँग, और ज़रूरी संपर्क — एक ही जगह।</p>
         <div class="stats">
-          <div class="stat-box">
+          <div class="stat-box" onclick="openWorksByStatus('ALL')">
             <div class="num" id="statTotalWorks">0</div>
             <div class="lbl">कुल कार्य</div>
           </div>
-          <div class="stat-box">
+          <div class="stat-box" onclick="openWorksByStatus('पूर्ण')">
             <div class="num" id="statDoneWorks">0</div>
             <div class="lbl">पूर्ण कार्य</div>
           </div>
-          <div class="stat-box">
+          <div class="stat-box" style="cursor:default;">
             <div class="num" id="statVisitors">0</div>
             <div class="lbl">कुल विज़िटर</div>
           </div>
@@ -517,7 +520,7 @@
         🏢 पंचायत कार्यालय समय: सुबह 10:00 से शाम 5:00 बजे तक (सोमवार–शनिवार)
       </div>
 
-      <!-- LIVE NOTICE BOX ON HOME SCREEN (Shows automatically when any notice exists) -->
+      <!-- LIVE NOTICE BOX ON HOME SCREEN -->
       <div class="home-notice-card" id="homeNoticeBox" style="display:none;">
         <div class="home-notice-head">
           <strong>📢 ताज़ा सूचना एवं अलर्ट</strong>
@@ -536,7 +539,7 @@
               <div class="t-sub" id="homeGsSub">आने वाली ग्राम सभा के लिए अपना काम या सुझाव दर्ज करें</div>
             </div>
           </div>
-          <div class="action-tile" onclick="openScreen('works')">
+          <div class="action-tile" onclick="openWorksByStatus('ALL')">
             <span class="t-ico">🏗️</span>
             <div class="t-title">विकास कार्य</div>
             <div class="t-sub">वार्ड व फंड अनुसार देखें</div>
@@ -559,7 +562,7 @@
         </div>
       </div>
 
-      <!-- Fully Editable Dynamic Sarkari Portals (Bottom of Home Screen) -->
+      <!-- Fully Editable Dynamic Sarkari Portals -->
       <div class="card">
         <h2>🏛️ सरकारी पोर्टल</h2>
         <div class="app-icon-grid" id="portalsGrid">
@@ -573,14 +576,14 @@
       </div>
     </section>
 
-    <!-- ==================== 2. GRAM SABHA POLL (ONLY WHEN ACTIVE) & SUGGESTIONS SCREEN ==================== -->
+    <!-- ==================== 2. GRAM SABHA POLL & SUGGESTIONS SCREEN ==================== -->
     <section id="screen-gramsabha" class="screen">
       <button class="back-btn" onclick="goHome()">← वापस होम पर जाएं</button>
 
-      <!-- Public Poll Card (Hidden by default; shows ONLY when Admin creates a poll) -->
+      <!-- Public Poll Card (Hidden unless active) -->
       <div class="card" id="publicPollCard" style="display:none;">
         <h2>🗳️ ग्राम सभा प्राथमिकता पोल</h2>
-        <p id="pollQuestionText" style="font-weight:700;margin-bottom:10px;color:#dbeafe;"></p>
+        <p id="pollQuestionText" style="font-weight:700;margin-bottom:10px;color:#1e3a8a;"></p>
 
         <div class="poll-voter-box" id="pollVoterForm">
           <p class="small" style="color:#1e3a8a;font-weight:700;margin-bottom:4px;">
@@ -606,7 +609,7 @@
       <div class="card">
         <h2>💡 ग्राम सभा सुझाव / काम की माँग (Demand)</h2>
         <p class="muted" style="margin-bottom:6px;">
-          सुझाव या काम की माँग भेजने के लिए <strong>नाम, 10 अंकों का मोबाइल नंबर और वार्ड</strong> भरना अनिवार्य है। आपका मोबाइल नंबर केवल पंचायत एडमिन को दिखेगा।
+          सुझाव या काम की माँग भेजने के लिए <strong>नाम, 10 अंकों का मोबाइल नंबर और वार्ड</strong> भरना अनिवार्य है। आपका नाम व मोबाइल नंबर केवल पंचायत एडमिन को दिखेगा।
         </p>
         <form id="suggestionForm">
           <label>आपका पूरा नाम <span class="req">*</span></label>
@@ -636,14 +639,14 @@
         <div id="sugResult" style="margin-top:10px;"></div>
       </div>
 
-      <!-- Public Suggestions Status (No phone numbers shown publicly) -->
+      <!-- Public Suggestions Status (NO name/phone shown publicly) -->
       <div class="card">
         <h2>📋 प्राप्त प्रमुख सुझाव / माँगें एवं स्थिति</h2>
         <div id="publicSuggestionsList"><p class="muted">अभी कोई सुझाव दर्ज नहीं हुआ है।</p></div>
       </div>
     </section>
 
-    <!-- ==================== 3. WORKS SCREEN ==================== -->
+    <!-- ==================== 3. WORKS SCREEN (WITH SEPARATE TABS) ==================== -->
     <section id="screen-works" class="screen">
       <button class="back-btn" onclick="goHome()">← वापस होम पर जाएं</button>
       <div class="card">
@@ -673,9 +676,17 @@
             </select>
           </div>
         </div>
+
+        <div class="status-tabs">
+          <button class="status-tab active" id="tab-ALL" onclick="setWorkStatusTab('ALL')">सभी</button>
+          <button class="status-tab" id="tab-स्वीकृत" onclick="setWorkStatusTab('स्वीकृत')">स्वीकृत</button>
+          <button class="status-tab" id="tab-चालू" onclick="setWorkStatusTab('चालू')">चालू</button>
+          <button class="status-tab" id="tab-पूर्ण" onclick="setWorkStatusTab('पूर्ण')">पूर्ण</button>
+        </div>
+
         <div class="summary-strip" id="worksFilterSummary">
-          <span>कुल: 0</span>
-          <span>चालू/स्वीकृत: 0</span>
+          <span>स्वीकृत: 0</span>
+          <span>चालू: 0</span>
           <span>पूर्ण: 0</span>
         </div>
         <div id="worksList"><p class="muted">डेटा लोड हो रहा है...</p></div>
@@ -741,7 +752,7 @@
           <button class="btn btn-primary btn-sm" onclick="saveOfficeTiming()">समय सेव करें</button>
         </div>
 
-        <!-- GRAM SABHA POLL MANAGEMENT (CREATE / EDIT / DELETE) -->
+        <!-- GRAM SABHA POLL MANAGEMENT -->
         <div class="admin-section">
           <h3>🗳️ ग्राम सभा पोल (जब ज़रूरी हो तभी बनाएँ या हटाएँ)</h3>
           <p class="small" id="adminPollStateBadge" style="margin-bottom:6px;font-weight:700;color:#475569;">स्थिति: अभी कोई पोल चालू नहीं है।</p>
@@ -755,7 +766,7 @@
           <button class="btn btn-danger btn-sm" onclick="deleteActivePoll()">पोल हटाएं / बंद करें</button>
         </div>
 
-        <!-- POLL VOTERS LIST (Name, Number, Ward & Choice) -->
+        <!-- POLL VOTERS LIST -->
         <div class="admin-section">
           <h3>🧾 पोल में वोट देने वालों की सूची (नाम, नंबर व वार्ड)</h3>
           <div id="adminPollVotersList" class="small">लोड हो रही है...</div>
@@ -767,7 +778,7 @@
           <div id="adminSuggestionsList" class="small">लोड हो रहे हैं...</div>
         </div>
 
-        <!-- NOTICES WITH CATEGORY -->
+        <!-- NOTICES -->
         <div class="admin-section">
           <h3>📢 नई सूचना / अलर्ट जोड़ें</h3>
           <select id="newNoticeCat">
@@ -783,7 +794,7 @@
           <div id="adminNoticesList" class="small" style="margin-top:8px;"></div>
         </div>
 
-        <!-- WORKS WITH PHOTO LINK -->
+        <!-- WORKS -->
         <div class="admin-section">
           <h3>🏗️ नया विकास कार्य जोड़ें / एडिट करें</h3>
           <input type="text" id="newWorkTitle" placeholder="कार्य का नाम" />
@@ -816,7 +827,7 @@
           <div id="adminWorksList" class="small" style="margin-top:10px;"></div>
         </div>
 
-        <!-- EDITABLE DOCUMENT CHECKLIST -->
+        <!-- DOCUMENT CHECKLIST -->
         <div class="admin-section">
           <h3>📋 कागज़ात चेकलिस्ट एडिट करें</h3>
           <div id="adminDocsList"><p class="small">लोड हो रहा है...</p></div>
@@ -828,7 +839,7 @@
           </div>
         </div>
 
-        <!-- EDITABLE SARKARI PORTALS -->
+        <!-- SARKARI PORTALS -->
         <div class="admin-section">
           <h3>🏛️ सरकारी पोर्टल एडिट करें / नया जोड़ें</h3>
           <div id="adminPortalsList"><p class="small">लोड हो रहे हैं...</p></div>
@@ -849,7 +860,7 @@
           </div>
         </div>
 
-        <!-- EDITABLE EMERGENCY & REP CONTACTS -->
+        <!-- CONTACTS -->
         <div class="admin-section">
           <h3>🚨 आपातकालीन एवं स्थानीय नंबर एडिट करें</h3>
           <div id="adminEmergencyList"><p class="small">लोड हो रहे हैं...</p></div>
@@ -902,6 +913,7 @@
 
     const DEFAULT_TIMING = "🏢 पंचायत कार्यालय समय: सुबह 10:00 से शाम 5:00 बजे तक (सोमवार–शनिवार)";
     let ALL_WORKS_CACHE = [];
+    let CURRENT_STATUS_TAB = "ALL";
 
     const DEFAULT_DOCS = [
       { id: "d1", order: 1, title: "परिवार रजिस्टर नकल", detail: "आधार कार्ड, परिवार के मुखिया का नाम व पुराना नकल नंबर (यदि हो)।" },
@@ -942,6 +954,19 @@
       document.getElementById('screen-' + name).classList.add('active');
       if (!fromBack) history.pushState({ screen: name }, "", "#" + name);
       window.scrollTo({ top: 0, behavior: "instant" });
+    };
+
+    window.openWorksByStatus = (status) => {
+      window.openScreen('works');
+      window.setWorkStatusTab(status);
+    };
+
+    window.setWorkStatusTab = (status) => {
+      CURRENT_STATUS_TAB = status;
+      document.querySelectorAll('.status-tab').forEach(b => b.classList.remove('active'));
+      const activeBtn = document.getElementById('tab-' + status);
+      if (activeBtn) activeBtn.classList.add('active');
+      window.renderFilteredWorks();
     };
 
     window.goHome = () => {
@@ -1191,7 +1216,7 @@
       }
     }
 
-    // 3. Gram Sabha Suggestions / Demands
+    // 3. Gram Sabha Suggestions / Demands (Public View + Private Name/Phone)
     document.getElementById("suggestionForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const name = document.getElementById("sugName").value.trim();
@@ -1210,11 +1235,16 @@
       btn.textContent = "दर्ज हो रहा है...";
 
       try {
-        await addDoc(collection(db, "suggestions"), {
-          name, phone, ward, place, text,
-          status: "नया",
-          createdAt: new Date().toLocaleDateString("en-IN")
+        const createdAt = new Date().toLocaleDateString("en-IN");
+        // Public copy (NO Name, NO Phone)
+        const pubRef = await addDoc(collection(db, "suggestions_public"), {
+          ward, place, text, status: "नया", createdAt
         });
+        // Private copy (With Name & Phone - Admin Only)
+        await addDoc(collection(db, "suggestions_private"), {
+          pubId: pubRef.id, name, phone, ward, place, text, status: "नया", createdAt
+        });
+
         document.getElementById("sugResult").innerHTML = `
           <div class="work-item">✅ आपका सुझाव / माँग सफलतापूर्वक ग्राम सभा सूची में जुड़ गई है!</div>`;
         e.target.reset();
@@ -1229,7 +1259,7 @@
 
     async function loadPublicSuggestions() {
       try {
-        const snap = await getDocs(collection(db, "suggestions"));
+        const snap = await getDocs(collection(db, "suggestions_public"));
         const div = document.getElementById("publicSuggestionsList");
         if (snap.empty) {
           div.innerHTML = `<p class="muted">अभी कोई सुझाव दर्ज नहीं हुआ है।</p>`;
@@ -1250,7 +1280,7 @@
     }
 
     async function loadAdminSuggestions() {
-      const snap = await getDocs(collection(db, "suggestions"));
+      const snap = await getDocs(collection(db, "suggestions_private"));
       const div = document.getElementById("adminSuggestionsList");
       div.innerHTML = snap.empty ? `<p class="small">अभी कोई सुझाव नहीं आया है।</p>` : "";
       snap.forEach(d => {
@@ -1261,21 +1291,23 @@
           <span class="small">📞 <a href="tel:${phoneClean}">${s.phone || ''}</a> • 📅 ${s.createdAt || ''}</span>
           <div style="margin:5px 0;font-weight:600;">${s.text}</div>
           <div class="small">स्थान: ${s.place || '-'} | स्थिति: <strong>${s.status || 'नया'}</strong></div>
-          <button class="btn btn-accent btn-sm" onclick="updateSugStatus('${d.id}','प्रस्ताव पास')">प्रस्ताव पास</button>
-          <button class="btn btn-primary btn-sm" onclick="updateSugStatus('${d.id}','पेंडिंग')">पेंडिंग</button>
-          <button class="btn btn-danger btn-sm" onclick="deleteSug('${d.id}')">हटाएं</button>
+          <button class="btn btn-accent btn-sm" onclick="updateSugStatus('${d.id}','${s.pubId || ''}','प्रस्ताव पास')">प्रस्ताव पास</button>
+          <button class="btn btn-primary btn-sm" onclick="updateSugStatus('${d.id}','${s.pubId || ''}','पेंडिंग')">पेंडिंग</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteSug('${d.id}','${s.pubId || ''}')">हटाएं</button>
         </div>`;
       });
     }
 
-    window.updateSugStatus = async (id, status) => {
-      await updateDoc(doc(db, "suggestions", id), { status });
+    window.updateSugStatus = async (privId, pubId, status) => {
+      await updateDoc(doc(db, "suggestions_private", privId), { status });
+      if (pubId) await updateDoc(doc(db, "suggestions_public", pubId), { status });
       loadPublicSuggestions();
       loadAdminSuggestions();
     };
-    window.deleteSug = async (id) => {
+    window.deleteSug = async (privId, pubId) => {
       if (!confirm("यह सुझाव हटाएं?")) return;
-      await deleteDoc(doc(db, "suggestions", id));
+      await deleteDoc(doc(db, "suggestions_private", privId));
+      if (pubId) await deleteDoc(doc(db, "suggestions_public", pubId));
       loadPublicSuggestions();
       loadAdminSuggestions();
     };
@@ -1377,24 +1409,39 @@
       });
     }
 
-    // 7. Notices (Shown BOTH on Home Screen & Notices Screen) & Works
+    // 7. Notices & Works (With Separate Tabs)
     window.renderFilteredWorks = () => {
       const wardF = document.getElementById("filterWard").value;
       const headF = document.getElementById("filterHead").value;
       const wDiv = document.getElementById("worksList");
-      const filtered = ALL_WORKS_CACHE.filter(w => {
+
+      const baseFiltered = ALL_WORKS_CACHE.filter(w => {
         const wWard = (w.ward || "सामान्य / सभी").trim();
         const wHead = (w.head || "अन्य").trim();
         return ((wardF === "ALL") || (wWard === wardF)) && ((headF === "ALL") || (wHead === headF));
       });
-      const total = filtered.length, done = filtered.filter(w => w.status === "पूर्ण").length;
-      document.getElementById("worksFilterSummary").innerHTML = `<span>कुल: ${total}</span><span>चालू/स्वीकृत: ${total - done}</span><span>पूर्ण: ${done}</span>`;
-      if (filtered.length === 0) {
-        wDiv.innerHTML = `<p class="muted">इस फ़िल्टर के लिए अभी कोई विकास कार्य नहीं है।</p>`;
+
+      const approved = baseFiltered.filter(w => w.status === "स्वीकृत");
+      const ongoing = baseFiltered.filter(w => w.status === "चालू");
+      const done = baseFiltered.filter(w => w.status === "पूर्ण");
+
+      document.getElementById("worksFilterSummary").innerHTML = `
+        <span>स्वीकृत: ${approved.length}</span>
+        <span>चालू: ${ongoing.length}</span>
+        <span>पूर्ण: ${done.length}</span>`;
+
+      let finalList = baseFiltered;
+      if (CURRENT_STATUS_TAB === "स्वीकृत") finalList = approved;
+      else if (CURRENT_STATUS_TAB === "चालू") finalList = ongoing;
+      else if (CURRENT_STATUS_TAB === "पूर्ण") finalList = done;
+
+      if (finalList.length === 0) {
+        wDiv.innerHTML = `<p class="muted">इस श्रेणी में अभी कोई विकास कार्य नहीं है।</p>`;
         return;
       }
+
       wDiv.innerHTML = "";
-      filtered.forEach(w => {
+      finalList.forEach(w => {
         const badgeClass = w.status === "पूर्ण" ? "done" : (w.status === "चालू" ? "progress" : "");
         const photoBtn = w.photoUrl ? `<a class="btn btn-outline btn-sm" href="${w.photoUrl}" target="_blank">📸 फ़ोटो देखें</a>` : "";
         wDiv.innerHTML += `<div class="work-item">
