@@ -836,7 +836,7 @@
           <div id="adminNoticesList" class="small" style="margin-top:8px;"></div>
         </div>
 
-        <!-- WORKS -->
+        <!-- WORKS (WITH CUSTOM HEAD OPTION) -->
         <div class="admin-section">
           <h3>🏗️ नया विकास कार्य जोड़ें / एडिट करें</h3>
           <input type="text" id="newWorkTitle" placeholder="कार्य का नाम" />
@@ -852,13 +852,15 @@
             <option value="सामान्य / सभी">सामान्य / सभी</option>
           </select>
           <label>फंड / हेड चुनें</label>
-          <select id="newWorkHead">
+          <select id="newWorkHead" onchange="toggleCustomHead('newWorkHead', 'newWorkCustomHead')">
             <option value="VB-G RAM G">VB-G RAM G</option>
             <option value="15th Finance Commission">15th Finance Commission</option>
             <option value="State Finance Commission">State Finance Commission</option>
             <option value="MPLAD / MLALAD">MPLAD / MLALAD</option>
             <option value="अन्य">अन्य</option>
+            <option value="CUSTOM">➕ नया हेड खुद लिखें...</option>
           </select>
+          <input type="text" id="newWorkCustomHead" placeholder="नए फंड/हेड का नाम लिखें (जैसे: CSR Fund)" style="display:none;margin-top:6px;" />
           <label>स्थिति (Status)</label>
           <select id="newWorkStatus">
             <option value="स्वीकृत">स्वीकृत</option>
@@ -1487,7 +1489,7 @@
       });
     }
 
-    // 7. Notices & Works (With Separate Tabs)
+    // 7. Notices & Works (With Separate Tabs & Auto Custom Heads)
     window.renderFilteredWorks = () => {
       const wardF = document.getElementById("filterWard").value;
       const headF = document.getElementById("filterHead").value;
@@ -1568,6 +1570,21 @@
         });
         document.getElementById("statTotalWorks").textContent = total;
         document.getElementById("statDoneWorks").textContent = done;
+
+        // Auto-add custom heads to public filter dropdown
+        const headSelect = document.getElementById("filterHead");
+        if (headSelect) {
+          const defaultHeads = ["VB-G RAM G", "15th Finance Commission", "State Finance Commission", "MPLAD / MLALAD", "अन्य"];
+          const currentVal = headSelect.value;
+          const allHeads = new Set(defaultHeads);
+          ALL_WORKS_CACHE.forEach(w => { if (w.head && w.head.trim()) allHeads.add(w.head.trim()); });
+          headSelect.innerHTML = `<option value="ALL">सभी हेड</option>`;
+          allHeads.forEach(h => {
+            headSelect.innerHTML += `<option value="${h}">${h}</option>`;
+          });
+          headSelect.value = allHeads.has(currentVal) ? currentVal : "ALL";
+        }
+
         window.renderFilteredWorks();
       } catch (e) {}
     }
@@ -1628,25 +1645,61 @@
     }
     window.deleteNotice = async (id) => { if (!confirm("सूचना हटाएं?")) return; await deleteDoc(doc(db, "notices", id)); loadPublicData(); loadAdminNotices(); };
 
+    window.toggleCustomHead = (selectId, inputId) => {
+      const sel = document.getElementById(selectId);
+      const inp = document.getElementById(inputId);
+      if (sel.value === "CUSTOM") {
+        inp.style.display = "block";
+        inp.focus();
+      } else {
+        inp.style.display = "none";
+        inp.value = "";
+      }
+    };
+
     window.addWork = async () => {
       const title = document.getElementById("newWorkTitle").value.trim();
       if (!title) return;
+      let headVal = document.getElementById("newWorkHead").value;
+      if (headVal === "CUSTOM") {
+        const customHead = document.getElementById("newWorkCustomHead").value.trim();
+        if (!customHead) {
+          alert("कृपया नए हेड का नाम लिखें।");
+          document.getElementById("newWorkCustomHead").focus();
+          return;
+        }
+        headVal = customHead;
+      }
       await addDoc(collection(db, "works"), {
-        title, budget: document.getElementById("newWorkBudget").value.trim(),
+        title,
+        budget: document.getElementById("newWorkBudget").value.trim(),
         photoUrl: document.getElementById("newWorkPhoto").value.trim(),
         ward: document.getElementById("newWorkWard").value,
-        head: document.getElementById("newWorkHead").value,
+        head: headVal,
         status: document.getElementById("newWorkStatus").value
       });
-      document.getElementById("newWorkTitle").value = ""; document.getElementById("newWorkBudget").value = ""; document.getElementById("newWorkPhoto").value = "";
-      loadPublicData(); loadAdminWorks(); alert("विकास कार्य जुड़ गया!");
+      document.getElementById("newWorkTitle").value = "";
+      document.getElementById("newWorkBudget").value = "";
+      document.getElementById("newWorkPhoto").value = "";
+      document.getElementById("newWorkCustomHead").value = "";
+      document.getElementById("newWorkCustomHead").style.display = "none";
+      document.getElementById("newWorkHead").value = "VB-G RAM G";
+      loadPublicData();
+      loadAdminWorks();
+      alert("विकास कार्य जुड़ गया!");
     };
+
     async function loadAdminWorks() {
       const snap = await getDocs(collection(db, "works"));
       const div = document.getElementById("adminWorksList");
       div.innerHTML = snap.empty ? `<p class="small">अभी कोई विकास कार्य नहीं है।</p>` : "";
       snap.forEach(d => {
         const w = d.data(), curWard = w.ward || "सामान्य / सभी", curHead = w.head || "अन्य";
+        const defaultHeads = ["VB-G RAM G", "15th Finance Commission", "State Finance Commission", "MPLAD / MLALAD", "अन्य"];
+        const isCustom = !defaultHeads.includes(curHead);
+        let headOpts = defaultHeads.map(h => `<option value="${h}" ${curHead===h?'selected':''}>${h}</option>`).join("");
+        if (isCustom) headOpts += `<option value="${curHead}" selected>${curHead}</option>`;
+
         div.innerHTML += `<div class="admin-contact-box">
           <input type="text" id="wtitle-${d.id}" value="${(w.title||'').replace(/"/g,'&quot;')}" placeholder="कार्य का नाम" />
           <input type="text" id="wbudget-${d.id}" value="${(w.budget||'').replace(/"/g,'&quot;')}" placeholder="बजट (₹)" />
@@ -1659,13 +1712,7 @@
             <option value="वार्ड 5" ${curWard==='वार्ड 5'?'selected':''}>वार्ड 5</option>
             <option value="सामान्य / सभी" ${curWard==='सामान्य / सभी'?'selected':''}>सामान्य / सभी</option>
           </select>
-          <select id="whead-${d.id}">
-            <option value="VB-G RAM G" ${curHead==='VB-G RAM G'?'selected':''}>VB-G RAM G</option>
-            <option value="15th Finance Commission" ${curHead==='15th Finance Commission'?'selected':''}>15th Finance Commission</option>
-            <option value="State Finance Commission" ${curHead==='State Finance Commission'?'selected':''}>State Finance Commission</option>
-            <option value="MPLAD / MLALAD" ${curHead==='MPLAD / MLALAD'?'selected':''}>MPLAD / MLALAD</option>
-            <option value="अन्य" ${curHead==='अन्य'?'selected':''}>अन्य</option>
-          </select>
+          <select id="whead-${d.id}">${headOpts}</select>
           <select id="wstatus-${d.id}">
             <option value="स्वीकृत" ${w.status==='स्वीकृत'?'selected':''}>स्वीकृत</option>
             <option value="चालू" ${w.status==='चालू'?'selected':''}>चालू</option>
@@ -1766,14 +1813,23 @@
       loadContacts(); loadAdminContacts(); alert("जुड़ गया!");
     };
 
-    // Live Date on Screen & PDF
-    const todayStr = new Date().toLocaleDateString("hi-IN", {
-      weekday: "long", day: "numeric", month: "long", year: "numeric"
-    });
-    const liveDateEl = document.getElementById("liveDateText");
-    if (liveDateEl) liveDateEl.textContent = "📅 " + todayStr;
-    const sugDateEl = document.getElementById("sugPrintDate");
-    if (sugDateEl) sugDateEl.textContent = "ग्राम पंचायत घाट कुम्हाला | दिनांक: " + todayStr;
+    // Live Date & Time on Screen & PDF
+    function updateLiveDateTime() {
+      const now = new Date();
+      const dateStr = now.toLocaleDateString("hi-IN", {
+        weekday: "long", day: "numeric", month: "long", year: "numeric"
+      });
+      const timeStr = now.toLocaleTimeString("hi-IN", {
+        hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true
+      });
+      const liveDateEl = document.getElementById("liveDateText");
+      if (liveDateEl) liveDateEl.textContent = `📅 ${dateStr} | ⏰ ${timeStr}`;
+
+      const sugDateEl = document.getElementById("sugPrintDate");
+      if (sugDateEl) sugDateEl.textContent = `ग्राम पंचायत घाट कुम्हाला | दिनांक: ${dateStr}, समय: ${timeStr}`;
+    }
+    updateLiveDateTime();
+    setInterval(updateLiveDateTime, 1000);
 
     // Start
     handleVisitorAndTiming();
