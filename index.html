@@ -25,7 +25,6 @@
       width: 100%;
       overflow-x: hidden;
       padding-bottom: 24px;
-      top: 0px !important;
     }
 
     header {
@@ -42,27 +41,6 @@
     }
     header h1 { font-size: 1.25rem; margin-bottom: 2px; }
     header p { font-size: 0.8rem; opacity: 0.92; }
-
-    /* Language Selector Styling */
-    .lang-bar {
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 12px 0;
-      max-width: 780px;
-      margin: 0 auto;
-    }
-    #google_translate_element select {
-      padding: 5px 8px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--primary-dark);
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
-    .goog-te-banner-frame.skiptranslate { display: none !important; }
 
     main {
       width: 100%;
@@ -545,18 +523,12 @@
     <p id="liveDateText" style="font-size:0.75rem;margin-top:3px;opacity:0.95;font-weight:600;"></p>
   </header>
 
-  <!-- Language Selector Bar -->
-  <div class="lang-bar no-print">
-    <span class="small" style="font-weight:600;color:var(--primary-dark);">🌐 भाषा:</span>
-    <div id="google_translate_element"></div>
-  </div>
-
   <main>
     <!-- ==================== 1. CLEAN HOME SCREEN ==================== -->
     <section id="screen-home" class="screen active">
       <div class="card welcome-card">
-        <h2>🙏 स्वागत है</h2>
-        <p>आपकी पंचायत के विकास कार्य, सूचनाएँ, ग्राम सभा सुझाव/माँग, और ज़रूरी संपर्क — एक ही जगह।</p>
+        <h2>ग्राम पंचायत घाट कुम्हाला</h2>
+        <p>आपकी पंचायत के विकास कार्य, इमरजेंसी नंबर, पंचायत प्रतिनिधियों के संपर्क और ऑनलाइन सुझाव — अब एक ही जगह।</p>
         <div class="stats">
           <div class="stat-box" onclick="openWorksByStatus('ALL')">
             <div class="num" id="statTotalWorks">0</div>
@@ -1804,17 +1776,5 @@
     loadPublicData();
     loadContacts();
   </script>
-
-  <!-- Google Translate Script for Multiple Languages -->
-  <script type="text/javascript">
-    function googleTranslateElementInit() {
-      new google.translate.TranslateElement({
-        pageLanguage: 'hi',
-        includedLanguages: 'hi,en,pa,ur,ne',
-        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
-      }, 'google_translate_element');
-    }
-  </script>
-  <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
