@@ -25,6 +25,7 @@
       width: 100%;
       overflow-x: hidden;
       padding-bottom: 24px;
+      top: 0px !important;
     }
 
     header {
@@ -41,6 +42,27 @@
     }
     header h1 { font-size: 1.25rem; margin-bottom: 2px; }
     header p { font-size: 0.8rem; opacity: 0.92; }
+
+    /* Language Selector Styling */
+    .lang-bar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px 0;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    #google_translate_element select {
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--primary-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .goog-te-banner-frame.skiptranslate { display: none !important; }
 
     main {
       width: 100%;
@@ -484,31 +506,32 @@
     .muted { font-size: 0.85rem; color: var(--muted); }
     .small { font-size: 0.78rem; color: var(--muted); }
 
-    /* Print / PDF Save Styling */
+    /* Print / PDF Save Styling: Sirf Sujhav List Print Hogi */
     @media print {
-      header, .back-btn, .filter-row, .status-tabs, .btn, .footer-info, .no-print {
+      body * {
+        visibility: hidden !important;
+      }
+      #adminSugPrintArea, #adminSugPrintArea * {
+        visibility: visible !important;
+      }
+      #adminSugPrintArea {
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        background: #fff !important;
+        color: #000 !important;
+        padding: 16px !important;
+      }
+      #adminSugPrintArea .btn,
+      #adminSugPrintArea .no-print {
         display: none !important;
       }
-      body {
-        background: #ffffff !important;
-        padding: 0 !important;
-      }
-      .card, .work-item, .notice-item {
-        box-shadow: none !important;
-        border: 1px solid #ccc !important;
-        break-inside: avoid;
-      }
-      .modal-bg.open {
-        position: static !important;
-        background: none !important;
-        display: block !important;
-        padding: 0 !important;
-      }
-      .modal {
-        max-height: none !important;
-        overflow: visible !important;
-        max-width: 100% !important;
-        padding: 0 !important;
+      .admin-contact-box {
+        border: 1px solid #999 !important;
+        page-break-inside: avoid;
+        margin-bottom: 10px !important;
+        padding: 8px !important;
       }
     }
   </style>
@@ -519,7 +542,14 @@
   <header id="appHeader">
     <h1>ग्राम पंचायत घाट कुम्हाला</h1>
     <p>विकास खंड कंडाघाट, जिला सोलन (हि.प्र.)</p>
+    <p id="liveDateText" style="font-size:0.75rem;margin-top:3px;opacity:0.95;font-weight:600;"></p>
   </header>
+
+  <!-- Language Selector Bar -->
+  <div class="lang-bar no-print">
+    <span class="small" style="font-weight:600;color:var(--primary-dark);">🌐 भाषा:</span>
+    <div id="google_translate_element"></div>
+  </div>
 
   <main>
     <!-- ==================== 1. CLEAN HOME SCREEN ==================== -->
@@ -674,7 +704,7 @@
       </div>
     </section>
 
-    <!-- ==================== 3. WORKS SCREEN (WITH SEPARATE TABS & PDF) ==================== -->
+    <!-- ==================== 3. WORKS SCREEN (WITH SEPARATE TABS) ==================== -->
     <section id="screen-works" class="screen">
       <button class="back-btn" onclick="goHome()">← वापस होम पर जाएं</button>
       <div class="card">
@@ -711,10 +741,6 @@
           <button class="status-tab" id="tab-चालू" onclick="setWorkStatusTab('चालू')">चालू</button>
           <button class="status-tab" id="tab-पूर्ण" onclick="setWorkStatusTab('पूर्ण')">पूर्ण</button>
         </div>
-
-        <button class="btn btn-outline btn-sm no-print" onclick="window.print()" style="margin-bottom:10px;">
-          🖨️ यह सूची Print / PDF सेव करें
-        </button>
 
         <div class="summary-strip" id="worksFilterSummary">
           <span>स्वीकृत: 0</span>
@@ -804,11 +830,12 @@
           <div id="adminPollVotersList" class="small">लोड हो रही है...</div>
         </div>
 
-        <!-- GRAM SABHA SUGGESTIONS / DEMANDS -->
-        <div class="admin-section">
-          <h3>💡 प्राप्त ग्राम सभा सुझाव / माँगें (नाम, नंबर व वार्ड सहित)</h3>
+        <!-- GRAM SABHA SUGGESTIONS / DEMANDS (ONLY THIS PRINTS AS PDF) -->
+        <div class="admin-section" id="adminSugPrintArea">
+          <h3 style="margin-bottom:4px;">💡 प्राप्त ग्राम सभा सुझाव / माँगें (नाम, नंबर व वार्ड सहित)</h3>
+          <p class="small" id="sugPrintDate" style="margin-bottom:8px;font-weight:600;color:#074f38;"></p>
           <button class="btn btn-outline btn-sm no-print" onclick="window.print()" style="margin-bottom:8px;">
-            🖨️ सुझाव सूची Print / PDF सेव करें
+            🖨️ केवल सुझाव सूची Print / PDF सेव करें
           </button>
           <div id="adminSuggestionsList" class="small">लोड हो रहे हैं...</div>
         </div>
@@ -1060,7 +1087,7 @@
       alert("कार्यालय समय सेव हो गया!");
     };
 
-    // 2. Gram Sabha Poll (Shown ONLY when active; created/deleted by Admin)
+    // 2. Gram Sabha Poll
     async function loadPoll() {
       const pollCard = document.getElementById("publicPollCard");
       const homeGsTitle = document.getElementById("homeGsTitle");
@@ -1283,11 +1310,9 @@
 
       try {
         const createdAt = new Date().toLocaleDateString("en-IN");
-        // Public copy (NO Name, NO Phone)
         const pubRef = await addDoc(collection(db, "suggestions_public"), {
           ward, place, text, status: "नया", createdAt
         });
-        // Private copy (With Name & Phone - Admin Only)
         await addDoc(collection(db, "suggestions_private"), {
           pubId: pubRef.id, name, phone, ward, place, text, status: "नया", createdAt
         });
@@ -1404,16 +1429,37 @@
       });
     }
 
-    // 6. Contacts (Separate Emergency & Representatives + WhatsApp)
+    // 6. Contacts (Firebase + Default Emergency Numbers Merged)
     async function fetchContactsList() {
       try {
         const snap = await getDocs(collection(db, "contacts"));
         if (snap.empty) return DEFAULT_CONTACTS;
+
         const list = [];
-        snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+        const existingPhones = new Set();
+
+        snap.forEach(d => {
+          const data = { id: d.id, ...d.data() };
+          list.push(data);
+          if (data.phone) {
+            existingPhones.add(String(data.phone).replace(/\D/g, ""));
+          }
+        });
+
+        DEFAULT_CONTACTS.forEach(dc => {
+          if (dc.category === "emergency" && dc.phone) {
+            const cleanDefPhone = String(dc.phone).replace(/\D/g, "");
+            if (!existingPhones.has(cleanDefPhone)) {
+              list.push(dc);
+            }
+          }
+        });
+
         list.sort((a, b) => (a.order || 99) - (b.order || 99));
         return list;
-      } catch (e) { return DEFAULT_CONTACTS; }
+      } catch (e) {
+        return DEFAULT_CONTACTS;
+      }
     }
     function detectCategory(c) {
       if (c.category === "emergency" || c.category === "rep") return c.category;
@@ -1740,6 +1786,15 @@
       loadContacts(); loadAdminContacts(); alert("जुड़ गया!");
     };
 
+    // Live Date on Screen & PDF
+    const todayStr = new Date().toLocaleDateString("hi-IN", {
+      weekday: "long", day: "numeric", month: "long", year: "numeric"
+    });
+    const liveDateEl = document.getElementById("liveDateText");
+    if (liveDateEl) liveDateEl.textContent = "📅 " + todayStr;
+    const sugDateEl = document.getElementById("sugPrintDate");
+    if (sugDateEl) sugDateEl.textContent = "ग्राम पंचायत घाट कुम्हाला | दिनांक: " + todayStr;
+
     // Start
     handleVisitorAndTiming();
     loadPoll();
@@ -1749,5 +1804,17 @@
     loadPublicData();
     loadContacts();
   </script>
+
+  <!-- Google Translate Script for Multiple Languages -->
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'hi',
+        includedLanguages: 'hi,en,pa,ur,ne',
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+      }, 'google_translate_element');
+    }
+  </script>
+  <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
