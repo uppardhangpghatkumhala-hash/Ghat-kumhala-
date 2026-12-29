@@ -483,6 +483,34 @@
     }
     .muted { font-size: 0.85rem; color: var(--muted); }
     .small { font-size: 0.78rem; color: var(--muted); }
+
+    /* Print / PDF Save Styling */
+    @media print {
+      header, .back-btn, .filter-row, .status-tabs, .btn, .footer-info, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      .card, .work-item, .notice-item {
+        box-shadow: none !important;
+        border: 1px solid #ccc !important;
+        break-inside: avoid;
+      }
+      .modal-bg.open {
+        position: static !important;
+        background: none !important;
+        display: block !important;
+        padding: 0 !important;
+      }
+      .modal {
+        max-height: none !important;
+        overflow: visible !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -497,8 +525,8 @@
     <!-- ==================== 1. CLEAN HOME SCREEN ==================== -->
     <section id="screen-home" class="screen active">
       <div class="card welcome-card">
-      <h2>🙏 ग्राम पंचायत घाट कुम्हाला में आपका स्वागत है</h2>
-        <p>हमारी पंचायत, हमारा विकास — सभी जानकारी, सुझाव और संपर्क अब एक ही मंच पर।</p>
+        <h2>🙏 स्वागत है</h2>
+        <p>आपकी पंचायत के विकास कार्य, सूचनाएँ, ग्राम सभा सुझाव/माँग, और ज़रूरी संपर्क — एक ही जगह।</p>
         <div class="stats">
           <div class="stat-box" onclick="openWorksByStatus('ALL')">
             <div class="num" id="statTotalWorks">0</div>
@@ -646,7 +674,7 @@
       </div>
     </section>
 
-    <!-- ==================== 3. WORKS SCREEN (WITH SEPARATE TABS) ==================== -->
+    <!-- ==================== 3. WORKS SCREEN (WITH SEPARATE TABS & PDF) ==================== -->
     <section id="screen-works" class="screen">
       <button class="back-btn" onclick="goHome()">← वापस होम पर जाएं</button>
       <div class="card">
@@ -683,6 +711,10 @@
           <button class="status-tab" id="tab-चालू" onclick="setWorkStatusTab('चालू')">चालू</button>
           <button class="status-tab" id="tab-पूर्ण" onclick="setWorkStatusTab('पूर्ण')">पूर्ण</button>
         </div>
+
+        <button class="btn btn-outline btn-sm no-print" onclick="window.print()" style="margin-bottom:10px;">
+          🖨️ यह सूची Print / PDF सेव करें
+        </button>
 
         <div class="summary-strip" id="worksFilterSummary">
           <span>स्वीकृत: 0</span>
@@ -775,6 +807,9 @@
         <!-- GRAM SABHA SUGGESTIONS / DEMANDS -->
         <div class="admin-section">
           <h3>💡 प्राप्त ग्राम सभा सुझाव / माँगें (नाम, नंबर व वार्ड सहित)</h3>
+          <button class="btn btn-outline btn-sm no-print" onclick="window.print()" style="margin-bottom:8px;">
+            🖨️ सुझाव सूची Print / PDF सेव करें
+          </button>
           <div id="adminSuggestionsList" class="small">लोड हो रहे हैं...</div>
         </div>
 
@@ -930,6 +965,7 @@
     ];
 
     const DEFAULT_CONTACTS = [
+      // पंचायत प्रतिनिधि
       { id: "r1", category: "rep", order: 1, name: "प्रधान (Pradhan)", role: "ग्राम पंचायत घाट कुम्हाला", phone: "" },
       { id: "r2", category: "rep", order: 2, name: "रणजीत कुमार", role: "उप-प्रधान / डेवलपर, ग्राम पंचायत घाट कुम्हाला", phone: "8219041518" },
       { id: "r3", category: "rep", order: 3, name: "पंचायत सचिव (Secretary)", role: "ग्राम पंचायत घाट कुम्हाला", phone: "" },
@@ -938,14 +974,25 @@
       { id: "r6", category: "rep", order: 6, name: "वार्ड सदस्य - वार्ड 3", role: "वार्ड 3, घाट कुम्हाला", phone: "" },
       { id: "r7", category: "rep", order: 7, name: "वार्ड सदस्य - वार्ड 4", role: "वार्ड 4, घाट कुम्हाला", phone: "" },
       { id: "r8", category: "rep", order: 8, name: "वार्ड सदस्य - वार्ड 5", role: "वार्ड 5, घाट कुम्हाला", phone: "" },
-      { id: "e1", category: "emergency", order: 1, name: "एम्बुलेंस (108)", role: "24x7 फ्री स्वास्थ्य सेवा", phone: "108" },
-      { id: "e2", category: "emergency", order: 2, name: "पुलिस / इमरजेंसी (112)", role: "24x7 सहायता", phone: "112" },
-      { id: "e3", category: "emergency", order: 3, name: "फायर ब्रिगेड (101)", role: "आग लगने पर", phone: "101" },
-      { id: "e4", category: "emergency", order: 4, name: "बिजली शिकायत (1912)", role: "HPSEBL टोल-फ्री", phone: "1912" },
-      { id: "e5", category: "emergency", order: 5, name: "PHC / स्वास्थ्य केंद्र", role: "कंडाघाट (नज़दीकी अस्पताल)", phone: "" },
-      { id: "e6", category: "emergency", order: 6, name: "थाना कंडाघाट", role: "पुलिस स्टेशन", phone: "" },
-      { id: "e7", category: "emergency", order: 7, name: "Forest Guard", role: "वन रक्षक", phone: "" },
-      { id: "e8", category: "emergency", order: 8, name: "Lineman (HPSEBL)", role: "बिजली विभाग", phone: "" }
+
+      // हिमाचल प्रदेश एवं राष्ट्रीय आपातकालीन नंबर
+      { id: "e1", category: "emergency", order: 1, name: "एम्बुलेंस (108)", role: "24x7 फ्री स्वास्थ्य एवं आपात सेवा", phone: "108" },
+      { id: "e2", category: "emergency", order: 2, name: "मातृ-शिशु एम्बुलेंस (102)", role: "गर्भवती महिलाओं व नवजात शिशु (JSSK)", phone: "102" },
+      { id: "e3", category: "emergency", order: 3, name: "पुलिस / इमरजेंसी (112)", role: "24x7 पुलिस, फायर व एम्बुलेंस सहायता", phone: "112" },
+      { id: "e4", category: "emergency", order: 4, name: "फायर ब्रिगेड (101)", role: "आग लगने पर", phone: "101" },
+      { id: "e5", category: "emergency", order: 5, name: "आपदा प्रबंधन (1077)", role: "जिला सोलन / भूस्खलन व बाढ़ नियंत्रण कक्ष", phone: "1077" },
+      { id: "e6", category: "emergency", order: 6, name: "सीएम सेवा संकल्प (1100)", role: "हिमाचल प्रदेश शिकायत व सहायता हेल्पलाइन", phone: "1100" },
+      { id: "e7", category: "emergency", order: 7, name: "महिला हेल्पलाइन (181 / 1091)", role: "महिला सुरक्षा व सहायता", phone: "181" },
+      { id: "e8", category: "emergency", order: 8, name: "चाइल्ड हेल्पलाइन (1098)", role: "बच्चों की सुरक्षा व सहायता", phone: "1098" },
+      { id: "e9", category: "emergency", order: 9, name: "बिजली शिकायत (1912)", role: "HPSEBL टोल-फ्री (24x7)", phone: "1912" },
+      { id: "e10", category: "emergency", order: 10, name: "HPSEBL कस्टमर केयर", role: "टोल-फ्री सहायता", phone: "18001808060" },
+      { id: "e11", category: "emergency", order: 11, name: "साइबर क्राइम (1930)", role: "ऑनलाइन ठगी / फ्रॉड शिकायत", phone: "1930" },
+      { id: "e12", category: "emergency", order: 12, name: "सड़क सुरक्षा / हाईवे (1033)", role: "NH आपातकालीन सहायता", phone: "1033" },
+      { id: "e13", category: "emergency", order: 13, name: "वरिष्ठ नागरिक (14567)", role: "एल्डर लाइन (बुज़ुर्गों की सहायता)", phone: "14567" },
+      { id: "e14", category: "emergency", order: 14, name: "PHC / स्वास्थ्य केंद्र", role: "कंडाघाट (नज़दीकी अस्पताल)", phone: "" },
+      { id: "e15", category: "emergency", order: 15, name: "थाना कंडाघाट", role: "स्थानीय पुलिस स्टेशन", phone: "" },
+      { id: "e16", category: "emergency", order: 16, name: "Forest Guard", role: "वन रक्षक", phone: "" },
+      { id: "e17", category: "emergency", order: 17, name: "Lineman (HPSEBL)", role: "बिजली विभाग", phone: "" }
     ];
 
     // Navigation with Phone Back Button Support
@@ -1372,11 +1419,16 @@
       if (c.category === "emergency" || c.category === "rep") return c.category;
       const text = ((c.name || "") + " " + (c.role || "")).toLowerCase();
       if (
-        text.includes("108") || text.includes("112") || text.includes("101") || text.includes("1912") ||
+        text.includes("108") || text.includes("102") || text.includes("112") ||
+        text.includes("101") || text.includes("1912") || text.includes("1077") ||
+        text.includes("1100") || text.includes("181") || text.includes("1091") ||
+        text.includes("1098") || text.includes("1930") || text.includes("1033") ||
+        text.includes("14567") || text.includes("18001808060") ||
         text.includes("phc") || text.includes("chc") || text.includes("अस्पताल") ||
         text.includes("थाना") || text.includes("police") || text.includes("forest") ||
         text.includes("lineman") || text.includes("बिजली") || text.includes("एम्बुलेंस") ||
-        text.includes("फायर") || text.includes("स्वास्थ्य") || text.includes("वन")
+        text.includes("फायर") || text.includes("स्वास्थ्य") || text.includes("वन") ||
+        text.includes("हेल्पलाइन") || text.includes("आपदा")
       ) return "emergency";
       return "rep";
     }
@@ -1393,7 +1445,7 @@
         if (phoneClean) {
           const callBtn = `<a class="icon-btn ${isEmg ? 'btn-call-emg' : 'btn-call'}" href="tel:${phoneClean}">📞 कॉल</a>`;
           let waBtn = "";
-          if (digitsOnly.length >= 10) {
+          if (digitsOnly.length >= 10 && !phoneClean.startsWith("1800")) {
             const waNum = digitsOnly.length === 10 ? "91" + digitsOnly : digitsOnly;
             waBtn = `<a class="icon-btn btn-wa" href="https://wa.me/${waNum}" target="_blank">💬 WhatsApp</a>`;
           }
