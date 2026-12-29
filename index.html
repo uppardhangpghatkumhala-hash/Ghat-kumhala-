@@ -584,10 +584,15 @@
             <div class="t-title">कागज़ात चेकलिस्ट</div>
             <div class="t-sub">परिवार नकल, जन्म/मृत्यु, जॉब कार्ड</div>
           </div>
-          <div class="action-tile" onclick="openScreen('contacts')">
-            <span class="t-ico">📞</span>
-            <div class="t-title">संपर्क / 108</div>
-            <div class="t-sub">इमरजेंसी व प्रतिनिधि नंबर</div>
+          <div class="action-tile" onclick="openScreen('emergency')">
+            <span class="t-ico">🚨</span>
+            <div class="t-title">इमरजेंसी नंबर</div>
+            <div class="t-sub">108, 102, 112, 1077, 1912</div>
+          </div>
+          <div class="action-tile" onclick="openScreen('representatives')" style="grid-column: 1 / -1;">
+            <span class="t-ico">👥</span>
+            <div class="t-title">पंचायत प्रतिनिधि</div>
+            <div class="t-sub">प्रधान, उप-प्रधान, सचिव व वार्ड सदस्य</div>
           </div>
         </div>
       </div>
@@ -732,15 +737,18 @@
       </div>
     </section>
 
-    <!-- ==================== 5. CONTACTS SCREEN ==================== -->
-    <section id="screen-contacts" class="screen">
+    <!-- ==================== 5A. EMERGENCY NUMBERS SCREEN ==================== -->
+    <section id="screen-emergency" class="screen">
       <button class="back-btn" onclick="goHome()">← वापस होम पर जाएं</button>
-
       <div class="card">
         <h2><span class="sec-logo logo-emg">🚨</span> आपातकालीन एवं स्थानीय नंबर</h2>
         <div id="emergencyList"><p class="muted">लोड हो रहे हैं...</p></div>
       </div>
+    </section>
 
+    <!-- ==================== 5B. PANCHAYAT REPRESENTATIVES SCREEN ==================== -->
+    <section id="screen-representatives" class="screen">
+      <button class="back-btn" onclick="goHome()">← वापस होम पर जाएं</button>
       <div class="card">
         <h2><span class="sec-logo logo-rep">👥</span> पंचायत प्रतिनिधि (प्रधान, सचिव व वार्ड)</h2>
         <div id="representativesList"><p class="muted">लोड हो रहे हैं...</p></div>
