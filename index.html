@@ -96,6 +96,7 @@
       flex-shrink: 0;
     }
     .logo-emg { background: #fee2e2; color: #dc2626; border: 1px solid #fecaca; }
+    .logo-local { background: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe; }
     .logo-rep { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
 
     .welcome-card {
@@ -177,6 +178,8 @@
       text-align: center;
       cursor: pointer;
       transition: transform 0.1s ease;
+      text-decoration: none;
+      display: block;
     }
     .action-tile:active { transform: scale(0.97); }
     .action-tile.poll-tile {
@@ -317,6 +320,10 @@
       background: #fef2f2;
       border-left-color: #dc2626;
     }
+    .contact-item.local-row {
+      background: #eff6ff;
+      border-left-color: #2563eb;
+    }
     .contact-actions {
       display: flex;
       gap: 6px;
@@ -337,6 +344,7 @@
     }
     .btn-call { background: var(--accent); }
     .btn-call-emg { background: #dc2626; }
+    .btn-call-local { background: #2563eb; }
     .btn-wa { background: var(--wa); color: #063d1b; }
 
     .filter-row {
@@ -474,6 +482,10 @@
       background: #fef2f2;
       border-color: #fecaca;
     }
+    .admin-contact-box.local-box {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+    }
     .footer-info {
       text-align: center;
       color: var(--muted);
@@ -561,7 +573,7 @@
 
       <div class="card">
         <h2>⚡ पंचायत सेवाएं</h2>
-        <div class="tile-grid">
+        <div class="tile-grid" id="homeServicesGrid">
           <div class="action-tile poll-tile" onclick="openScreen('gramsabha')">
             <span class="t-ico">💡</span>
             <div>
@@ -589,12 +601,19 @@
             <div class="t-title">इमरजेंसी नंबर</div>
             <div class="t-sub">108, 102, 112, 1077, 1912</div>
           </div>
-          <div class="action-tile" onclick="openScreen('representatives')" style="grid-column: 1 / -1;">
+          <div class="action-tile" onclick="openScreen('local')">
+            <span class="t-ico">🏥</span>
+            <div class="t-title">थाना व स्वास्थ्य</div>
+            <div class="t-sub">PHC, थाना कंडाघाट, बिजली, वन</div>
+          </div>
+          <div class="action-tile" onclick="openScreen('representatives')">
             <span class="t-ico">👥</span>
             <div class="t-title">पंचायत प्रतिनिधि</div>
-            <div class="t-sub">प्रधान, उप-प्रधान, सचिव व वार्ड सदस्य</div>
+            <div class="t-sub">प्रधान, उप-प्रधान, सचिव व वार्ड</div>
           </div>
         </div>
+        <!-- Admin Panel se jode gaye naye Custom Home Icons yahan dikhenge -->
+        <div class="tile-grid" id="customHomeTiles" style="margin-top:10px;"></div>
       </div>
 
       <!-- Fully Editable Dynamic Sarkari Portals -->
@@ -741,12 +760,21 @@
     <section id="screen-emergency" class="screen">
       <button class="back-btn" onclick="goHome()">← वापस होम पर जाएं</button>
       <div class="card">
-        <h2><span class="sec-logo logo-emg">🚨</span> आपातकालीन एवं स्थानीय नंबर</h2>
+        <h2><span class="sec-logo logo-emg">🚨</span> आपातकालीन एवं हेल्पलाइन नंबर</h2>
         <div id="emergencyList"><p class="muted">लोड हो रहे हैं...</p></div>
       </div>
     </section>
 
-    <!-- ==================== 5B. PANCHAYAT REPRESENTATIVES SCREEN ==================== -->
+    <!-- ==================== 5B. THANA, HEALTH & LOCAL SERVICES SCREEN ==================== -->
+    <section id="screen-local" class="screen">
+      <button class="back-btn" onclick="goHome()">← वापस होम पर जाएं</button>
+      <div class="card">
+        <h2><span class="sec-logo logo-local">🏥</span> थाना, स्वास्थ्य व स्थानीय विभाग</h2>
+        <div id="localList"><p class="muted">लोड हो रहे हैं...</p></div>
+      </div>
+    </section>
+
+    <!-- ==================== 5C. PANCHAYAT REPRESENTATIVES SCREEN ==================== -->
     <section id="screen-representatives" class="screen">
       <button class="back-btn" onclick="goHome()">← वापस होम पर जाएं</button>
       <div class="card">
@@ -788,6 +816,21 @@
           <h3>🏢 पंचायत कार्यालय समय</h3>
           <input type="text" id="adminOfficeTiming" placeholder="जैसे: सुबह 10:00 से शाम 5:00 बजे तक (सोम–शनि)" />
           <button class="btn btn-primary btn-sm" onclick="saveOfficeTiming()">समय सेव करें</button>
+        </div>
+
+        <!-- CUSTOM HOME ICONS / SERVICES (FULLY EDITABLE) -->
+        <div class="admin-section">
+          <h3>✨ होम स्क्रीन पर नए आइकन / सेवाएँ जोड़ें</h3>
+          <p class="small" style="margin-bottom:6px;">यहाँ से कोई भी नया बटन/आइकन (जैसे WhatsApp ग्रुप, मैप लोकेशन, YouTube या नया फॉर्म) सीधे होम स्क्रीन पर जोड़ें या एडिट करें:</p>
+          <div id="adminCustomTilesList"><p class="small">लोड हो रहा है...</p></div>
+          <div class="admin-contact-box" style="margin-top:8px;">
+            <strong class="small">➕ नया होम आइकन जोड़ें</strong>
+            <input type="text" id="addTileTitle" placeholder="आइकन का नाम (जैसे: पंचायत लोकेशन)" />
+            <input type="text" id="addTileSub" placeholder="छोटा विवरण (जैसे: Google Maps पर देखें)" />
+            <input type="text" id="addTileIcon" placeholder="इमोजी / आइकन (जैसे: 📍)" value="🔗" />
+            <input type="url" id="addTileUrl" placeholder="लिंक (https://...)" />
+            <button class="btn btn-accent btn-sm" onclick="addNewCustomTile()">होम स्क्रीन पर जोड़ें</button>
+          </div>
         </div>
 
         <!-- GRAM SABHA POLL MANAGEMENT -->
@@ -904,10 +947,14 @@
           </div>
         </div>
 
-        <!-- CONTACTS -->
+        <!-- CONTACTS (3 SEPARATE SECTIONS) -->
         <div class="admin-section">
-          <h3>🚨 आपातकालीन एवं स्थानीय नंबर एडिट करें</h3>
+          <h3>🚨 आपातकालीन हेल्पलाइन नंबर एडिट करें</h3>
           <div id="adminEmergencyList"><p class="small">लोड हो रहे हैं...</p></div>
+        </div>
+        <div class="admin-section">
+          <h3>🏥 थाना, स्वास्थ्य व स्थानीय विभाग एडिट करें</h3>
+          <div id="adminLocalList"><p class="small">लोड हो रहे हैं...</p></div>
         </div>
         <div class="admin-section">
           <h3>👥 पंचायत प्रतिनिधि नंबर एडिट करें</h3>
@@ -917,7 +964,8 @@
           <strong class="small">➕ नया संपर्क / इमरजेंसी नंबर जोड़ें</strong>
           <select id="addContactCat">
             <option value="rep">👥 पंचायत प्रतिनिधि</option>
-            <option value="emergency">🚨 आपातकालीन / स्थानीय सेवा</option>
+            <option value="emergency">🚨 आपातकालीन हेल्पलाइन (108/112)</option>
+            <option value="local">🏥 थाना, स्वास्थ्य व स्थानीय विभाग</option>
           </select>
           <input type="text" id="addContactName" placeholder="नाम" />
           <input type="text" id="addContactRole" placeholder="पद / विवरण" />
@@ -984,7 +1032,7 @@
       { id: "r7", category: "rep", order: 7, name: "वार्ड सदस्य - वार्ड 4", role: "वार्ड 4, घाट कुम्हाला", phone: "" },
       { id: "r8", category: "rep", order: 8, name: "वार्ड सदस्य - वार्ड 5", role: "वार्ड 5, घाट कुम्हाला", phone: "" },
 
-      // हिमाचल प्रदेश एवं राष्ट्रीय आपातकालीन नंबर
+      // आपातकालीन हेल्पलाइन नंबर (हिमाचल प्रदेश एवं राष्ट्रीय)
       { id: "e1", category: "emergency", order: 1, name: "एम्बुलेंस (108)", role: "24x7 फ्री स्वास्थ्य एवं आपात सेवा", phone: "108" },
       { id: "e2", category: "emergency", order: 2, name: "मातृ-शिशु एम्बुलेंस (102)", role: "गर्भवती महिलाओं व नवजात शिशु (JSSK)", phone: "102" },
       { id: "e3", category: "emergency", order: 3, name: "पुलिस / इमरजेंसी (112)", role: "24x7 पुलिस, फायर व एम्बुलेंस सहायता", phone: "112" },
@@ -998,10 +1046,12 @@
       { id: "e11", category: "emergency", order: 11, name: "साइबर क्राइम (1930)", role: "ऑनलाइन ठगी / फ्रॉड शिकायत", phone: "1930" },
       { id: "e12", category: "emergency", order: 12, name: "सड़क सुरक्षा / हाईवे (1033)", role: "NH आपातकालीन सहायता", phone: "1033" },
       { id: "e13", category: "emergency", order: 13, name: "वरिष्ठ नागरिक (14567)", role: "एल्डर लाइन (बुज़ुर्गों की सहायता)", phone: "14567" },
-      { id: "e14", category: "emergency", order: 14, name: "PHC / स्वास्थ्य केंद्र", role: "कंडाघाट (नज़दीकी अस्पताल)", phone: "" },
-      { id: "e15", category: "emergency", order: 15, name: "थाना कंडाघाट", role: "स्थानीय पुलिस स्टेशन", phone: "" },
-      { id: "e16", category: "emergency", order: 16, name: "Forest Guard", role: "वन रक्षक", phone: "" },
-      { id: "e17", category: "emergency", order: 17, name: "Lineman (HPSEBL)", role: "बिजली विभाग", phone: "" }
+
+      // थाना, स्वास्थ्य व स्थानीय विभाग
+      { id: "l1", category: "local", order: 1, name: "PHC / स्वास्थ्य केंद्र", role: "कंडाघाट (नज़दीकी अस्पताल)", phone: "" },
+      { id: "l2", category: "local", order: 2, name: "थाना कंडाघाट", role: "स्थानीय पुलिस स्टेशन", phone: "" },
+      { id: "l3", category: "local", order: 3, name: "Forest Guard", role: "वन रक्षक", phone: "" },
+      { id: "l4", category: "local", order: 4, name: "Lineman (HPSEBL)", role: "बिजली विभाग", phone: "" }
     ];
 
     // Navigation with Phone Back Button Support
@@ -1067,6 +1117,92 @@
       await setDoc(doc(db, "meta", "stats"), { officeTiming: timing }, { merge: true });
       document.getElementById("officeTimingText").textContent = timing;
       alert("कार्यालय समय सेव हो गया!");
+    };
+
+    // 1B. Custom Home Screen Icons / Services (Add/Edit/Delete from Admin)
+    async function loadCustomTiles() {
+      try {
+        const snap = await getDocs(collection(db, "custom_tiles"));
+        const div = document.getElementById("customHomeTiles");
+        if (!div) return;
+        div.innerHTML = "";
+        const list = [];
+        snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+        list.sort((a, b) => (a.order || 99) - (b.order || 99));
+        list.forEach(t => {
+          div.innerHTML += `
+            <a class="action-tile" href="${t.url || '#'}" target="_blank">
+              <span class="t-ico">${t.icon || '🔗'}</span>
+              <div class="t-title">${t.title || ''}</div>
+              <div class="t-sub">${t.sub || ''}</div>
+            </a>`;
+        });
+      } catch (e) {}
+    }
+
+    async function loadAdminCustomTiles() {
+      const div = document.getElementById("adminCustomTilesList");
+      if (!div) return;
+      try {
+        const snap = await getDocs(collection(db, "custom_tiles"));
+        if (snap.empty) {
+          div.innerHTML = `<p class="small">अभी कोई अतिरिक्त आइकन नहीं जोड़ा गया है।</p>`;
+          return;
+        }
+        div.innerHTML = "";
+        snap.forEach(d => {
+          const t = d.data();
+          div.innerHTML += `<div class="admin-contact-box">
+            <input type="text" id="ttitle-${d.id}" value="${(t.title||'').replace(/"/g,'&quot;')}" placeholder="नाम" />
+            <input type="text" id="tsub-${d.id}" value="${(t.sub||'').replace(/"/g,'&quot;')}" placeholder="विवरण" />
+            <input type="text" id="ticon-${d.id}" value="${(t.icon||'🔗').replace(/"/g,'&quot;')}" placeholder="इमोजी" />
+            <input type="url" id="turl-${d.id}" value="${(t.url||'').replace(/"/g,'&quot;')}" placeholder="लिंक" />
+            <button class="btn btn-primary btn-sm" onclick="saveCustomTile('${d.id}')">सेव</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteCustomTile('${d.id}')">हटाएं</button>
+          </div>`;
+        });
+      } catch (e) {}
+    }
+
+    window.addNewCustomTile = async () => {
+      const title = document.getElementById("addTileTitle").value.trim();
+      const url = document.getElementById("addTileUrl").value.trim();
+      if (!title || !url) {
+        alert("कृपया आइकन का नाम और लिंक दोनों भरें।");
+        return;
+      }
+      await addDoc(collection(db, "custom_tiles"), {
+        title,
+        sub: document.getElementById("addTileSub").value.trim(),
+        icon: document.getElementById("addTileIcon").value.trim() || "🔗",
+        url,
+        order: 50
+      });
+      document.getElementById("addTileTitle").value = "";
+      document.getElementById("addTileSub").value = "";
+      document.getElementById("addTileUrl").value = "";
+      loadCustomTiles();
+      loadAdminCustomTiles();
+      alert("नया आइकन होम स्क्रीन पर जुड़ गया!");
+    };
+
+    window.saveCustomTile = async (id) => {
+      await setDoc(doc(db, "custom_tiles", id), {
+        title: document.getElementById(`ttitle-${id}`).value.trim(),
+        sub: document.getElementById(`tsub-${id}`).value.trim(),
+        icon: document.getElementById(`ticon-${id}`).value.trim() || "🔗",
+        url: document.getElementById(`turl-${id}`).value.trim()
+      }, { merge: true });
+      loadCustomTiles();
+      loadAdminCustomTiles();
+      alert("अपडेट हो गया!");
+    };
+
+    window.deleteCustomTile = async (id) => {
+      if (!confirm("यह होम आइकन हटाएं?")) return;
+      await deleteDoc(doc(db, "custom_tiles", id));
+      loadCustomTiles();
+      loadAdminCustomTiles();
     };
 
     // 2. Gram Sabha Poll
@@ -1411,7 +1547,7 @@
       });
     }
 
-    // 6. Contacts (Firebase + Default Emergency Numbers Merged)
+    // 6. Contacts (3 Categories: Emergency, Local/Thana/Health, Representatives)
     async function fetchContactsList() {
       try {
         const snap = await getDocs(collection(db, "contacts"));
@@ -1419,21 +1555,21 @@
 
         const list = [];
         const existingPhones = new Set();
+        const existingNames = new Set();
 
         snap.forEach(d => {
           const data = { id: d.id, ...d.data() };
           list.push(data);
-          if (data.phone) {
-            existingPhones.add(String(data.phone).replace(/\D/g, ""));
-          }
+          if (data.phone) existingPhones.add(String(data.phone).replace(/\D/g, ""));
+          if (data.name) existingNames.add(String(data.name).trim().toLowerCase());
         });
 
         DEFAULT_CONTACTS.forEach(dc => {
           if (dc.category === "emergency" && dc.phone) {
             const cleanDefPhone = String(dc.phone).replace(/\D/g, "");
-            if (!existingPhones.has(cleanDefPhone)) {
-              list.push(dc);
-            }
+            if (!existingPhones.has(cleanDefPhone)) list.push(dc);
+          } else if (dc.category === "local" && dc.name) {
+            if (!existingNames.has(dc.name.trim().toLowerCase())) list.push(dc);
           }
         });
 
@@ -1443,35 +1579,42 @@
         return DEFAULT_CONTACTS;
       }
     }
+
     function detectCategory(c) {
-      if (c.category === "emergency" || c.category === "rep") return c.category;
+      if (c.category === "emergency" || c.category === "local" || c.category === "rep") return c.category;
       const text = ((c.name || "") + " " + (c.role || "")).toLowerCase();
+      if (
+        text.includes("phc") || text.includes("chc") || text.includes("अस्पताल") ||
+        text.includes("स्वास्थ्य") || text.includes("थाना") || text.includes("police station") ||
+        text.includes("forest") || text.includes("वन") || text.includes("lineman") ||
+        text.includes("बिजली विभाग") || text.includes("कंडाघाट")
+      ) return "local";
       if (
         text.includes("108") || text.includes("102") || text.includes("112") ||
         text.includes("101") || text.includes("1912") || text.includes("1077") ||
         text.includes("1100") || text.includes("181") || text.includes("1091") ||
         text.includes("1098") || text.includes("1930") || text.includes("1033") ||
         text.includes("14567") || text.includes("18001808060") ||
-        text.includes("phc") || text.includes("chc") || text.includes("अस्पताल") ||
-        text.includes("थाना") || text.includes("police") || text.includes("forest") ||
-        text.includes("lineman") || text.includes("बिजली") || text.includes("एम्बुलेंस") ||
-        text.includes("फायर") || text.includes("स्वास्थ्य") || text.includes("वन") ||
-        text.includes("हेल्पलाइन") || text.includes("आपदा")
+        text.includes("एम्बुलेंस") || text.includes("फायर") || text.includes("हेल्पलाइन") || text.includes("आपदा")
       ) return "emergency";
       return "rep";
     }
+
     async function loadContacts() {
       const list = await fetchContactsList();
       const eDiv = document.getElementById("emergencyList");
+      const lDiv = document.getElementById("localList");
       const rDiv = document.getElementById("representativesList");
-      eDiv.innerHTML = ""; rDiv.innerHTML = "";
+      eDiv.innerHTML = ""; lDiv.innerHTML = ""; rDiv.innerHTML = "";
+
       list.forEach(c => {
-        const isEmg = detectCategory(c) === "emergency";
+        const cat = detectCategory(c);
         const phoneClean = (c.phone || "").trim();
         const digitsOnly = phoneClean.replace(/\D/g, "");
         let actionsHtml = `<span class="small">नंबर अपडेट नहीं</span>`;
         if (phoneClean) {
-          const callBtn = `<a class="icon-btn ${isEmg ? 'btn-call-emg' : 'btn-call'}" href="tel:${phoneClean}">📞 कॉल</a>`;
+          const btnClass = cat === "emergency" ? "btn-call-emg" : (cat === "local" ? "btn-call-local" : "btn-call");
+          const callBtn = `<a class="icon-btn ${btnClass}" href="tel:${phoneClean}">📞 कॉल</a>`;
           let waBtn = "";
           if (digitsOnly.length >= 10 && !phoneClean.startsWith("1800")) {
             const waNum = digitsOnly.length === 10 ? "91" + digitsOnly : digitsOnly;
@@ -1479,13 +1622,20 @@
           }
           actionsHtml = `<div class="contact-actions">${callBtn}${waBtn}</div>`;
         }
-        const html = `<div class="contact-item ${isEmg ? 'emergency-row' : ''}">
+        const rowClass = cat === "emergency" ? "emergency-row" : (cat === "local" ? "local-row" : "");
+        const ico = cat === "emergency" ? "🚨 " : (cat === "local" ? "🏥 " : "👤 ");
+        const numColor = cat === "emergency" ? "#991b1b" : (cat === "local" ? "#1e40af" : "#074f38");
+
+        const html = `<div class="contact-item ${rowClass}">
           <div style="min-width:140px;flex:1;">
-            <strong>${isEmg ? '🚨 ' : '👤 '}${c.name || ""}</strong>
+            <strong>${ico}${c.name || ""}</strong>
             <div class="small">${c.role || ""}</div>
-            ${phoneClean ? `<div class="small" style="color:${isEmg ? '#991b1b' : '#074f38'};font-weight:700;">${phoneClean}</div>` : ""}
+            ${phoneClean ? `<div class="small" style="color:${numColor};font-weight:700;">${phoneClean}</div>` : ""}
           </div>${actionsHtml}</div>`;
-        if (isEmg) eDiv.innerHTML += html; else rDiv.innerHTML += html;
+
+        if (cat === "emergency") eDiv.innerHTML += html;
+        else if (cat === "local") lDiv.innerHTML += html;
+        else rDiv.innerHTML += html;
       });
     }
 
@@ -1615,6 +1765,7 @@
       document.getElementById("adminLoginBox").style.display = user ? "none" : "block";
       document.getElementById("adminPanelBox").style.display = user ? "block" : "none";
       if (user) {
+        loadAdminCustomTiles();
         loadPoll();
         loadAdminPollVoters();
         loadAdminSuggestions();
@@ -1788,19 +1939,29 @@
     };
 
     async function loadAdminContacts() {
-      const list = await fetchContactsList(), eDiv = document.getElementById("adminEmergencyList"), rDiv = document.getElementById("adminRepresentativesList");
-      eDiv.innerHTML = ""; rDiv.innerHTML = "";
+      const list = await fetchContactsList();
+      const eDiv = document.getElementById("adminEmergencyList");
+      const lDiv = document.getElementById("adminLocalList");
+      const rDiv = document.getElementById("adminRepresentativesList");
+      eDiv.innerHTML = ""; lDiv.innerHTML = ""; rDiv.innerHTML = "";
       list.forEach(c => {
-        const isEmg = detectCategory(c) === "emergency";
-        const boxHtml = `<div class="admin-contact-box ${isEmg?'emg-box':''}">
-          <select id="ccat-${c.id}"><option value="rep" ${!isEmg?'selected':''}>👥 प्रतिनिधि</option><option value="emergency" ${isEmg?'selected':''}>🚨 इमरजेंसी</option></select>
+        const cat = detectCategory(c);
+        const boxClass = cat === "emergency" ? "emg-box" : (cat === "local" ? "local-box" : "");
+        const boxHtml = `<div class="admin-contact-box ${boxClass}">
+          <select id="ccat-${c.id}">
+            <option value="rep" ${cat==='rep'?'selected':''}>👥 प्रतिनिधि</option>
+            <option value="emergency" ${cat==='emergency'?'selected':''}>🚨 इमरजेंसी</option>
+            <option value="local" ${cat==='local'?'selected':''}>🏥 थाना व स्वास्थ्य / स्थानीय</option>
+          </select>
           <input type="text" id="cname-${c.id}" value="${(c.name||'').replace(/"/g,'&quot;')}" />
           <input type="text" id="crole-${c.id}" value="${(c.role||'').replace(/"/g,'&quot;')}" />
           <input type="tel" id="cphone-${c.id}" value="${(c.phone||'').replace(/"/g,'&quot;')}" />
           <button class="btn btn-primary btn-sm" onclick="saveContact('${c.id}', ${c.order||50})">सेव</button>
           <button class="btn btn-danger btn-sm" onclick="deleteContact('${c.id}')">हटाएं</button>
         </div>`;
-        if (isEmg) eDiv.innerHTML += boxHtml; else rDiv.innerHTML += boxHtml;
+        if (cat === "emergency") eDiv.innerHTML += boxHtml;
+        else if (cat === "local") lDiv.innerHTML += boxHtml;
+        else rDiv.innerHTML += boxHtml;
       });
     }
     window.saveContact = async (id, order) => { await setDoc(doc(db, "contacts", id), { category: document.getElementById(`ccat-${id}`).value, name: document.getElementById(`cname-${id}`).value.trim(), role: document.getElementById(`crole-${id}`).value.trim(), phone: document.getElementById(`cphone-${id}`).value.trim(), order }, { merge: true }); loadContacts(); loadAdminContacts(); alert("सेव हो गया!"); };
@@ -1833,6 +1994,7 @@
 
     // Start
     handleVisitorAndTiming();
+    loadCustomTiles();
     loadPoll();
     loadPublicSuggestions();
     loadDocs();
