@@ -602,9 +602,9 @@
             <div class="t-sub">108, 102, 112, 1077, 1912</div>
           </div>
           <div class="action-tile" onclick="openScreen('local')">
-            <span class="t-ico">🏥</span>
-            <div class="t-title">थाना व स्वास्थ्य</div>
-            <div class="t-sub">PHC, थाना कंडाघाट, बिजली, वन</div>
+            <span class="t-ico">👷</span>
+            <div class="t-title">कर्मचारी कॉर्नर</div>
+            <div class="t-sub">पटवारी, लाइनमैन, स्वास्थ्य, वन आदि</div>
           </div>
           <div class="action-tile" onclick="openScreen('representatives')">
             <span class="t-ico">👥</span>
@@ -765,11 +765,11 @@
       </div>
     </section>
 
-    <!-- ==================== 5B. THANA, HEALTH & LOCAL SERVICES SCREEN ==================== -->
+    <!-- ==================== 5B. EMPLOYEES CORNER SCREEN ==================== -->
     <section id="screen-local" class="screen">
       <button class="back-btn" onclick="goHome()">← वापस होम पर जाएं</button>
       <div class="card">
-        <h2><span class="sec-logo logo-local">🏥</span> थाना, स्वास्थ्य व स्थानीय विभाग</h2>
+        <h2><span class="sec-logo logo-local">👷</span> कर्मचारी कॉर्नर (Employees)</h2>
         <div id="localList"><p class="muted">लोड हो रहे हैं...</p></div>
       </div>
     </section>
@@ -953,7 +953,7 @@
           <div id="adminEmergencyList"><p class="small">लोड हो रहे हैं...</p></div>
         </div>
         <div class="admin-section">
-          <h3>🏥 थाना, स्वास्थ्य व स्थानीय विभाग एडिट करें</h3>
+          <h3>👷 कर्मचारी कॉर्नर (Employees) एडिट करें</h3>
           <div id="adminLocalList"><p class="small">लोड हो रहे हैं...</p></div>
         </div>
         <div class="admin-section">
@@ -965,7 +965,7 @@
           <select id="addContactCat">
             <option value="rep">👥 पंचायत प्रतिनिधि</option>
             <option value="emergency">🚨 आपातकालीन हेल्पलाइन (108/112)</option>
-            <option value="local">🏥 थाना, स्वास्थ्य व स्थानीय विभाग</option>
+            <option value="local">👷 कर्मचारी कॉर्नर (Employees)</option>
           </select>
           <input type="text" id="addContactName" placeholder="नाम" />
           <input type="text" id="addContactRole" placeholder="पद / विवरण" />
@@ -1047,11 +1047,15 @@
       { id: "e12", category: "emergency", order: 12, name: "सड़क सुरक्षा / हाईवे (1033)", role: "NH आपातकालीन सहायता", phone: "1033" },
       { id: "e13", category: "emergency", order: 13, name: "वरिष्ठ नागरिक (14567)", role: "एल्डर लाइन (बुज़ुर्गों की सहायता)", phone: "14567" },
 
-      // थाना, स्वास्थ्य व स्थानीय विभाग
-      { id: "l1", category: "local", order: 1, name: "PHC / स्वास्थ्य केंद्र", role: "कंडाघाट (नज़दीकी अस्पताल)", phone: "" },
-      { id: "l2", category: "local", order: 2, name: "थाना कंडाघाट", role: "स्थानीय पुलिस स्टेशन", phone: "" },
-      { id: "l3", category: "local", order: 3, name: "Forest Guard", role: "वन रक्षक", phone: "" },
-      { id: "l4", category: "local", order: 4, name: "Lineman (HPSEBL)", role: "बिजली विभाग", phone: "" }
+      // कर्मचारी कॉर्नर (Employees)
+      { id: "l1", category: "local", order: 1, name: "पटवारी (Patwari)", role: "राजस्व विभाग", phone: "" },
+      { id: "l2", category: "local", order: 2, name: "स्वास्थ्य कर्मचारी / CHO / ANM", role: "स्वास्थ्य केंद्र / PHC", phone: "" },
+      { id: "l3", category: "local", order: 3, name: "आंगनबाड़ी कार्यकर्ता", role: "आंगनबाड़ी केंद्र", phone: "" },
+      { id: "l4", category: "local", order: 4, name: "आशा वर्कर (ASHA)", role: "स्वास्थ्य विभाग", phone: "" },
+      { id: "l5", category: "local", order: 5, name: "Forest Guard", role: "वन रक्षक", phone: "" },
+      { id: "l6", category: "local", order: 6, name: "Lineman (HPSEBL)", role: "बिजली विभाग", phone: "" },
+      { id: "l7", category: "local", order: 7, name: "जल रक्षक / पंप ऑपरेटर", role: "जल शक्ति विभाग", phone: "" },
+      { id: "l8", category: "local", order: 8, name: "थाना कंडाघाट", role: "स्थानीय पुलिस स्टेशन", phone: "" }
     ];
 
     // Navigation with Phone Back Button Support
@@ -1553,7 +1557,7 @@
       });
     }
 
-    // 6. Contacts (3 Categories: Emergency, Local/Thana/Health, Representatives)
+    // 6. Contacts (3 Categories: Emergency, Employees Corner, Representatives)
     async function fetchContactsList() {
       try {
         const snap = await getDocs(collection(db, "contacts"));
@@ -1590,10 +1594,13 @@
       if (c.category === "emergency" || c.category === "local" || c.category === "rep") return c.category;
       const text = ((c.name || "") + " " + (c.role || "")).toLowerCase();
       if (
-        text.includes("phc") || text.includes("chc") || text.includes("अस्पताल") ||
-        text.includes("स्वास्थ्य") || text.includes("थाना") || text.includes("police station") ||
-        text.includes("forest") || text.includes("वन") || text.includes("lineman") ||
-        text.includes("बिजली विभाग") || text.includes("कंडाघाट")
+        text.includes("पटवारी") || text.includes("patwari") || text.includes("आंगनबाड़ी") ||
+        text.includes("आशा") || text.includes("asha") || text.includes("cho") || text.includes("anm") ||
+        text.includes("जल रक्षक") || text.includes("पंप ऑपरेटर") || text.includes("phc") ||
+        text.includes("chc") || text.includes("अस्पताल") || text.includes("स्वास्थ्य") ||
+        text.includes("थाना") || text.includes("police station") || text.includes("forest") ||
+        text.includes("वन") || text.includes("lineman") || text.includes("बिजली विभाग") ||
+        text.includes("कंडाघाट")
       ) return "local";
       if (
         text.includes("108") || text.includes("102") || text.includes("112") ||
@@ -1629,7 +1636,7 @@
           actionsHtml = `<div class="contact-actions">${callBtn}${waBtn}</div>`;
         }
         const rowClass = cat === "emergency" ? "emergency-row" : (cat === "local" ? "local-row" : "");
-        const ico = cat === "emergency" ? "🚨 " : (cat === "local" ? "🏥 " : "👤 ");
+        const ico = cat === "emergency" ? "🚨 " : (cat === "local" ? "👷 " : "👤 ");
         const numColor = cat === "emergency" ? "#991b1b" : (cat === "local" ? "#1e40af" : "#074f38");
 
         const html = `<div class="contact-item ${rowClass}">
@@ -1957,7 +1964,7 @@
           <select id="ccat-${c.id}">
             <option value="rep" ${cat==='rep'?'selected':''}>👥 प्रतिनिधि</option>
             <option value="emergency" ${cat==='emergency'?'selected':''}>🚨 इमरजेंसी</option>
-            <option value="local" ${cat==='local'?'selected':''}>🏥 थाना व स्वास्थ्य / स्थानीय</option>
+            <option value="local" ${cat==='local'?'selected':''}>👷 कर्मचारी कॉर्नर</option>
           </select>
           <input type="text" id="cname-${c.id}" value="${(c.name||'').replace(/"/g,'&quot;')}" />
           <input type="text" id="crole-${c.id}" value="${(c.role||'').replace(/"/g,'&quot;')}" />
