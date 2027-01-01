@@ -1408,7 +1408,7 @@
       }
     }
 
-    // 3. Gram Sabha Suggestions / Demands (Public View + Private Name/Phone)
+    // 3. Gram Sabha Suggestions / Demands (Public View + Private Name/Phone + WhatsApp Reply)
     document.getElementById("suggestionForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const name = document.getElementById("sugName").value.trim();
@@ -1476,9 +1476,15 @@
       snap.forEach(d => {
         const s = d.data();
         const phoneClean = (s.phone || "").replace(/\D/g, "");
+        const waNum = phoneClean.length === 10 ? "91" + phoneClean : phoneClean;
+        const waMsg = `नमस्ते ${s.name || ''} जी,\nग्राम पंचायत घाट कुम्हाला को आपके सुझाव ("${s.text || ''}") के लिए धन्यवाद।\nस्थिति: ${s.status || 'नया'}\n`;
+        const waBtn = waNum.length >= 10
+          ? `<a class="icon-btn btn-wa no-print" href="https://wa.me/${waNum}?text=${encodeURIComponent(waMsg)}" target="_blank" style="margin-left:6px;padding:4px 8px;font-size:0.75rem;">💬 WhatsApp</a>`
+          : "";
+
         div.innerHTML += `<div class="admin-contact-box">
           <strong>${s.name}</strong> (${s.ward})<br>
-          <span class="small">📞 <a href="tel:${phoneClean}">${s.phone || ''}</a> • 📅 ${s.createdAt || ''}</span>
+          <span class="small">📞 <a href="tel:${phoneClean}">${s.phone || ''}</a>${waBtn} • 📅 ${s.createdAt || ''}</span>
           <div style="margin:5px 0;font-weight:600;">${s.text}</div>
           <div class="small">स्थान: ${s.place || '-'} | स्थिति: <strong>${s.status || 'नया'}</strong></div>
           <button class="btn btn-accent btn-sm" onclick="updateSugStatus('${d.id}','${s.pubId || ''}','प्रस्ताव पास')">प्रस्ताव पास</button>
