@@ -24,7 +24,7 @@
       min-height: 100vh;
       width: 100%;
       overflow-x: hidden;
-      padding-bottom: 24px;
+      padding-bottom: 80px;
     }
 
     header {
@@ -496,6 +496,74 @@
     .muted { font-size: 0.85rem; color: var(--muted); }
     .small { font-size: 0.78rem; color: var(--muted); }
 
+    /* Floating AI Panchayat Assistant */
+    .ai-fab {
+      position: fixed;
+      right: 16px;
+      bottom: 18px;
+      z-index: 80;
+      background: linear-gradient(135deg, #074f38 0%, #18a558 100%);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 4px 16px rgba(11, 110, 79, 0.35);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ai-fab:active { transform: scale(0.95); }
+    .ai-chat-box {
+      max-height: 300px;
+      overflow-y: auto;
+      background: #f4faf7;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin: 10px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ai-msg {
+      padding: 8px 11px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      max-width: 90%;
+      white-space: pre-wrap;
+    }
+    .ai-msg.bot {
+      background: #fff;
+      border: 1px solid var(--border);
+      align-self: flex-start;
+      color: var(--text);
+    }
+    .ai-msg.user {
+      background: var(--primary-dark);
+      color: #fff;
+      align-self: flex-end;
+    }
+    .ai-quick-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .ai-chip {
+      background: #e6f7ef;
+      border: 1px solid var(--border);
+      color: var(--primary-dark);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
     /* Print / PDF Save Styling: Sirf Sujhav List Print Hogi */
     @media print {
       body * {
@@ -794,6 +862,41 @@
     </section>
   </main>
 
+  <!-- Floating AI Assistant Button -->
+  <button class="ai-fab no-print" onclick="openAiModal()">🤖 पूछें</button>
+
+  <!-- AI Panchayat Assistant Modal -->
+  <div class="modal-bg" id="aiModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <h2>🤖 पंचायत सहायक (AI)</h2>
+        <button onclick="closeAiModal()" style="border:none;background:none;font-size:1.3rem;cursor:pointer;">✖</button>
+      </div>
+      <p class="small">पंचायत के काम, कागज़ात, समय या इमरजेंसी नंबर के बारे में नीचे लिखकर या बोलकर कुछ भी पूछें:</p>
+
+      <div class="ai-chat-box" id="aiChatBox">
+        <div class="ai-msg bot">नमस्ते! मैं ग्राम पंचायत घाट कुम्हाला का स्मार्ट सहायक हूँ। आप मुझसे कार्यालय समय, विकास कार्य, कागज़ात (जॉब कार्ड, परिवार नकल), या इमरजेंसी नंबर पूछ सकते हैं।</div>
+      </div>
+
+      <div class="ai-quick-row">
+        <button class="ai-chip" onclick="askAiQuick('ऑफिस कब खुलता है?')">ऑफिस समय</button>
+        <button class="ai-chip" onclick="askAiQuick('कितने विकास कार्य हैं?')">विकास कार्य</button>
+        <button class="ai-chip" onclick="askAiQuick('जॉब कार्ड के कागज़')">जॉब कार्ड</button>
+        <button class="ai-chip" onclick="askAiQuick('इमरजेंसी नंबर बताओ')">108 / 112</button>
+      </div>
+
+      <form onsubmit="handleAiSubmit(event)" style="display:flex;gap:6px;margin-top:6px;">
+        <input type="text" id="aiInput" placeholder="अपना सवाल लिखें या बोलें..." style="margin-top:0;flex:1;" />
+        <button type="button" id="aiMicBtn" onclick="startVoiceAsk()" class="btn btn-outline" style="width:auto;margin-top:0;padding:9px 12px;" title="बोलकर पूछें">🎤</button>
+        <button type="submit" class="btn btn-primary" style="width:auto;margin-top:0;padding:9px 14px;">भेजें</button>
+      </form>
+
+      <a class="btn btn-outline" href="https://gemini.google.com/" target="_blank" style="margin-top:10px;font-size:0.84rem;padding:9px;">
+        ✨ पंचायत से बाहर का कुछ भी पूछें (Gemini AI खोलें)
+      </a>
+    </div>
+  </div>
+
   <!-- Hidden Admin Modal (5 taps on header) -->
   <div class="modal-bg" id="adminModal">
     <div class="modal">
@@ -1005,6 +1108,7 @@
 
     const DEFAULT_TIMING = "🏢 पंचायत कार्यालय समय: सुबह 10:00 से शाम 5:00 बजे तक (सोमवार–शनिवार)";
     let ALL_WORKS_CACHE = [];
+    let ALL_DOCS_CACHE = [];
     let CURRENT_STATUS_TAB = "ALL";
 
     const DEFAULT_DOCS = [
@@ -1082,9 +1186,107 @@
         adminModal.classList.remove("open");
         return;
       }
+      const aiModal = document.getElementById("aiModal");
+      if (aiModal && aiModal.classList.contains("open")) {
+        aiModal.classList.remove("open");
+        return;
+      }
       const target = (e.state && e.state.screen) ? e.state.screen : "home";
       window.openScreen(target, true);
     });
+
+    // AI Assistant Functions
+    window.openAiModal = () => {
+      document.getElementById("aiModal").classList.add("open");
+      history.pushState({ modal: "ai" }, "", "#ai");
+    };
+    window.closeAiModal = () => {
+      document.getElementById("aiModal").classList.remove("open");
+      if (location.hash === "#ai") history.back();
+    };
+    function addAiMsg(text, who) {
+      const box = document.getElementById("aiChatBox");
+      const div = document.createElement("div");
+      div.className = "ai-msg " + who;
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+    window.askAiQuick = (q) => {
+      document.getElementById("aiInput").value = q;
+      window.handleAiSubmit(new Event("submit"));
+    };
+
+    // Voice Command (Speech to Text - Hindi)
+    window.startVoiceAsk = () => {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        alert("आपके ब्राउज़र में बोलकर पूछने (Voice) की सुविधा उपलब्ध नहीं है। कृपया Google Chrome इस्तेमाल करें।");
+        return;
+      }
+      const micBtn = document.getElementById("aiMicBtn");
+      const rec = new SR();
+      rec.lang = "hi-IN";
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+
+      micBtn.textContent = "🔴";
+      rec.onresult = (event) => {
+        const spokenText = event.results[0][0].transcript;
+        document.getElementById("aiInput").value = spokenText;
+        window.handleAiSubmit(new Event("submit"));
+      };
+      rec.onerror = () => {
+        micBtn.textContent = "🎤";
+        alert("आवाज़ साफ़ नहीं सुनी गई, कृपया दोबारा बोलें।");
+      };
+      rec.onend = () => {
+        micBtn.textContent = "🎤";
+      };
+      rec.start();
+    };
+
+    window.handleAiSubmit = (e) => {
+      e.preventDefault();
+      const inp = document.getElementById("aiInput");
+      const q = inp.value.trim();
+      if (!q) return;
+      addAiMsg(q, "user");
+      inp.value = "";
+      const ql = q.toLowerCase();
+      let reply = "";
+
+      if (ql.includes("समय") || ql.includes("कब खुलता") || ql.includes("टाइम") || ql.includes("timing") || ql.includes("office")) {
+        reply = document.getElementById("officeTimingText").textContent;
+      } else if (ql.includes("काम") || ql.includes("कार्य") || ql.includes("विकास") || ql.includes("work")) {
+        const done = ALL_WORKS_CACHE.filter(w => w.status === "पूर्ण").length;
+        const ongoing = ALL_WORKS_CACHE.filter(w => w.status === "चालू").length;
+        const approved = ALL_WORKS_CACHE.filter(w => w.status === "स्वीकृत").length;
+        reply = `पंचायत विकास कार्य स्थिति:\n• कुल कार्य: ${ALL_WORKS_CACHE.length}\n• स्वीकृत: ${approved}\n• चालू: ${ongoing}\n• पूर्ण: ${done}\nपूरी सूची देखने के लिए होम स्क्रीन पर "विकास कार्य" खोलें।`;
+      } else if (ql.includes("जॉब कार्ड") || ql.includes("job card") || ql.includes("मनरेगा") || ql.includes("ram g")) {
+        const d = ALL_DOCS_CACHE.find(x => (x.title || "").includes("जॉब कार्ड"));
+        reply = d ? `📄 ${d.title}:\n${d.detail}` : "आधार कार्ड, बैंक पासबुक की कॉपी और पासपोर्ट साइज़ फ़ोटो साथ लाएँ।";
+      } else if (ql.includes("नकल") || ql.includes("परिवार") || ql.includes("parivar")) {
+        const d = ALL_DOCS_CACHE.find(x => (x.title || "").includes("परिवार"));
+        reply = d ? `📄 ${d.title}:\n${d.detail}` : "आधार कार्ड, परिवार के मुखिया का नाम व पुराना नकल नंबर (यदि हो)।";
+      } else if (ql.includes("जन्म") || ql.includes("मृत्यु") || ql.includes("birth") || ql.includes("death")) {
+        const d = ALL_DOCS_CACHE.find(x => (x.title || "").includes("जन्म"));
+        reply = d ? `📄 ${d.title}:\n${d.detail}` : "अस्पताल की पर्ची/रिपोर्ट, माता-पिता का आधार कार्ड और परिवार रजिस्टर नकल।";
+      } else if (ql.includes("कागज़") || ql.includes("document") || ql.includes("प्रमाण पत्र")) {
+        reply = "कागज़ात की पूरी जानकारी के लिए होम स्क्रीन पर '📋 कागज़ात चेकलिस्ट' खोलें।";
+      } else if (ql.includes("108") || ql.includes("112") || ql.includes("102") || ql.includes("1912") || ql.includes("इमरजेंसी") || ql.includes("एम्बुलेंस") || ql.includes("बिजली")) {
+        reply = "प्रमुख इमरजेंसी नंबर:\n• एम्बुलेंस: 108\n• मातृ-शिशु एम्बुलेंस: 102\n• पुलिस/इमरजेंसी: 112\n• आपदा प्रबंधन: 1077\n• बिजली शिकायत: 1912\n• सीएम हेल्पलाइन: 1100";
+      } else if (ql.includes("सुझाव") || ql.includes("माँग") || ql.includes("demand") || ql.includes("ग्राम सभा")) {
+        reply = "अपना सुझाव या काम की माँग दर्ज करने के लिए होम स्क्रीन पर '💡 ग्राम सभा सुझाव / माँग' पर टैप करें।";
+      } else if (ql.includes("प्रतिनिधि") || ql.includes("प्रधान") || ql.includes("उप-प्रधान") || ql.includes("सचिव")) {
+        reply = "प्रधान, उप-प्रधान (रणजीत कुमार: 8219041518), सचिव और वार्ड सदस्यों के नंबर देखने के लिए '👥 पंचायत प्रतिनिधि' खोलें।";
+      } else if (ql.includes("कर्मचारी") || ql.includes("पटवारी") || ql.includes("लाइनमैन")) {
+        reply = "स्थानीय कर्मचारियों के नंबर देखने के लिए होम स्क्रीन पर '👷 कर्मचारी कॉर्नर' खोलें।";
+      } else {
+        reply = "इस सवाल की सीधी जानकारी मेरे पास अभी नहीं है। पंचायत से जुड़े किसी काम के लिए आप 'ग्राम सभा सुझाव / माँग' में लिख सकते हैं — या कोई अन्य सवाल पूछने के लिए नीचे '✨ Gemini AI खोलें' बटन दबाएँ।";
+      }
+      setTimeout(() => addAiMsg(reply, "bot"), 250);
+    };
 
     // 1. Live Visitor Counter & Office Timing
     async function handleVisitorAndTiming() {
@@ -1515,6 +1717,7 @@
     }
     async function loadDocs() {
       const list = await fetchDocsList();
+      ALL_DOCS_CACHE = list;
       const div = document.getElementById("docsList");
       div.innerHTML = "";
       list.forEach(d => {
