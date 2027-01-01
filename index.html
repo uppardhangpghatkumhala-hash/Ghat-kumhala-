@@ -1045,17 +1045,7 @@
       { id: "e10", category: "emergency", order: 10, name: "HPSEBL कस्टमर केयर", role: "टोल-फ्री सहायता", phone: "18001808060" },
       { id: "e11", category: "emergency", order: 11, name: "साइबर क्राइम (1930)", role: "ऑनलाइन ठगी / फ्रॉड शिकायत", phone: "1930" },
       { id: "e12", category: "emergency", order: 12, name: "सड़क सुरक्षा / हाईवे (1033)", role: "NH आपातकालीन सहायता", phone: "1033" },
-      { id: "e13", category: "emergency", order: 13, name: "वरिष्ठ नागरिक (14567)", role: "एल्डर लाइन (बुज़ुर्गों की सहायता)", phone: "14567" },
-
-      // कर्मचारी कॉर्नर (Employees)
-      { id: "l1", category: "local", order: 1, name: "पटवारी (Patwari)", role: "राजस्व विभाग", phone: "" },
-      { id: "l2", category: "local", order: 2, name: "स्वास्थ्य कर्मचारी / CHO / ANM", role: "स्वास्थ्य केंद्र / PHC", phone: "" },
-      { id: "l3", category: "local", order: 3, name: "आंगनबाड़ी कार्यकर्ता", role: "आंगनबाड़ी केंद्र", phone: "" },
-      { id: "l4", category: "local", order: 4, name: "आशा वर्कर (ASHA)", role: "स्वास्थ्य विभाग", phone: "" },
-      { id: "l5", category: "local", order: 5, name: "Forest Guard", role: "वन रक्षक", phone: "" },
-      { id: "l6", category: "local", order: 6, name: "Lineman (HPSEBL)", role: "बिजली विभाग", phone: "" },
-      { id: "l7", category: "local", order: 7, name: "जल रक्षक / पंप ऑपरेटर", role: "जल शक्ति विभाग", phone: "" },
-      { id: "l8", category: "local", order: 8, name: "थाना कंडाघाट", role: "स्थानीय पुलिस स्टेशन", phone: "" }
+      { id: "e13", category: "emergency", order: 13, name: "वरिष्ठ नागरिक (14567)", role: "एल्डर लाइन (बुज़ुर्गों की सहायता)", phone: "14567" }
     ];
 
     // Navigation with Phone Back Button Support
@@ -1557,7 +1547,7 @@
       });
     }
 
-    // 6. Contacts (3 Categories: Emergency, Employees Corner, Representatives)
+    // 6. Contacts (3 Categories: Emergency, Employees Corner [Blank by default], Representatives)
     async function fetchContactsList() {
       try {
         const snap = await getDocs(collection(db, "contacts"));
@@ -1565,21 +1555,17 @@
 
         const list = [];
         const existingPhones = new Set();
-        const existingNames = new Set();
 
         snap.forEach(d => {
           const data = { id: d.id, ...d.data() };
           list.push(data);
           if (data.phone) existingPhones.add(String(data.phone).replace(/\D/g, ""));
-          if (data.name) existingNames.add(String(data.name).trim().toLowerCase());
         });
 
         DEFAULT_CONTACTS.forEach(dc => {
           if (dc.category === "emergency" && dc.phone) {
             const cleanDefPhone = String(dc.phone).replace(/\D/g, "");
             if (!existingPhones.has(cleanDefPhone)) list.push(dc);
-          } else if (dc.category === "local" && dc.name) {
-            if (!existingNames.has(dc.name.trim().toLowerCase())) list.push(dc);
           }
         });
 
@@ -1650,6 +1636,9 @@
         else if (cat === "local") lDiv.innerHTML += html;
         else rDiv.innerHTML += html;
       });
+
+      if (!lDiv.innerHTML.trim()) lDiv.innerHTML = `<p class="muted">अभी कोई कर्मचारी नंबर दर्ज नहीं है।</p>`;
+      if (!rDiv.innerHTML.trim()) rDiv.innerHTML = `<p class="muted">अभी कोई प्रतिनिधि नंबर दर्ज नहीं है।</p>`;
     }
 
     // 7. Notices & Works (With Separate Tabs & Auto Custom Heads)
@@ -1976,6 +1965,7 @@
         else if (cat === "local") lDiv.innerHTML += boxHtml;
         else rDiv.innerHTML += boxHtml;
       });
+      if (!lDiv.innerHTML.trim()) lDiv.innerHTML = `<p class="small">अभी कोई कर्मचारी नहीं जोड़ा गया है। नीचे से जोड़ें।</p>`;
     }
     window.saveContact = async (id, order) => { await setDoc(doc(db, "contacts", id), { category: document.getElementById(`ccat-${id}`).value, name: document.getElementById(`cname-${id}`).value.trim(), role: document.getElementById(`crole-${id}`).value.trim(), phone: document.getElementById(`cphone-${id}`).value.trim(), order }, { merge: true }); loadContacts(); loadAdminContacts(); alert("सेव हो गया!"); };
     window.deleteContact = async (id) => { if (!confirm("हटाएं?")) return; await deleteDoc(doc(db, "contacts", id)); loadContacts(); loadAdminContacts(); };
